@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "runner": "8fbdf515e80536956999dda796fed963c908e77d",
+  "scope": "embedded audio integrity and synchronous fusion only",
+  "checked": [
+    {
+      "dataset": {
+        "id": "fleurs-smoke",
+        "version": "1.0.0",
+        "sha256": "fdfdfe1bbe45c0cb96ce50efa3b6b3d5ddb5c20995e22d074d5f924b314826b0",
+        "commit": "4110f397e421551c528e88a18335fab47a170680"
+      },
+      "cases": 8,
+      "tracks": 8
+    },
+    {
+      "dataset": {
+        "id": "fleurs-dutch",
+        "version": "1.0.0",
+        "sha256": "f51aef9c6e698621498f1452e8cb66990fb8928295eaf8de54f0c96fa4145ab3",
+        "commit": "4110f397e421551c528e88a18335fab47a170680"
+      },
+      "cases": 2,
+      "tracks": 2
+    },
+    {
+      "dataset": {
+        "id": "room-pair",
+        "version": "1.0.0",
+        "sha256": "8985dfe0ff1d01db8a6ab83a2178a97a72bcc1db322222905bc14bbc3c6e91ff",
+        "commit": "4110f397e421551c528e88a18335fab47a170680"
+      },
+      "cases": 1,
+      "tracks": 2
+    },
+    {
+      "dataset": {
+        "id": "silence",
+        "version": "1.0.0",
+        "sha256": "e4c4c5a0ab4e8eb3f2bf9e39957f12568fce8aafe388a21fbfde4d21b9031db4",
+        "commit": "4110f397e421551c528e88a18335fab47a170680"
+      },
+      "cases": 1,
+      "tracks": 1
+    },
+    {
+      "dataset": {
+        "id": "clock-pair",
+        "version": "1.0.0",
+        "sha256": "331793f32761ad707fe85bd822fb424c8188f3ce87791221da2ec19fb72f7076",
+        "commit": "4110f397e421551c528e88a18335fab47a170680"
+      },
+      "cases": 1,
+      "tracks": 2
+    }
+  ]
+}

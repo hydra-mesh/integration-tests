@@ -1,0 +1,354 @@
+{
+  "schemaVersion": 1,
+  "id": "01d3a11c-d618-4fc6-bdc2-bd235a0646e4",
+  "date": "2026-12-26T16:56:19.746Z",
+  "task": "speech-transcription",
+  "code": "8fbdf515e80536956999dda796fed963c908e77d",
+  "dirty": false,
+  "transcription": "a891f583470084638c1050cd9057136f9eeac2f9",
+  "versions": {
+    "@huggingface/transformers": "4.3.1",
+    "@hydra-mesh/audio-fusion": "https://codeload.github.com/hydra-mesh/audio-fusion/tar.gz/6daa4dc4feeca9144a597feb6b330b07e4ca9e2f",
+    "@hydra-mesh/device-profiler": "github:hydra-mesh/device-profiler#db0b7c611b1d6fe9c0fa213b931fc396cd3a56ed",
+    "@types/node": "24.19.5",
+    "playwright-core": "1.66.1",
+    "prettier": "3.10.3",
+    "typescript": "5.9.3",
+    "zod": "4.6.7"
+  },
+  "scorer": "unicode-1",
+  "hardware": "linux-x64-headless",
+  "load": "no injected load",
+  "status": "ok",
+  "observedBackend": "WASM",
+  "requestedBackend": "wasm",
+  "scope": "diagnostic",
+  "context": "none",
+  "modelAssets": "f1fe778fe0dde92e07e395d2212a77a2248322c66d504a5ca272788b9f30b1fd",
+  "runtimePackage": "transformers.js 4.3.1",
+  "config": {
+    "dataset": {
+      "id": "silence",
+      "version": "1.0.0",
+      "commit": "e281cf0f5f74e087abe5b8b512ee0485a1e4fd0f",
+      "sha256": "e4c4c5a0ab4e8eb3f2bf9e39957f12568fce8aafe388a21fbfde4d21b9031db4"
+    },
+    "split": "smoke",
+    "backend": "wasm",
+    "model": "tiny",
+    "audioFusion": {
+      "suppression": 0
+    },
+    "transcription": {
+      "timestamps": true
+    },
+    "profiler": {
+      "budgets": []
+    },
+    "matrix": [
+      {
+        "gain": 1,
+        "noise": 0,
+        "secondTrack": false
+      }
+    ],
+    "cache": false,
+    "paced": true
+  },
+  "mode": "paced 20 ms frames",
+  "groups": [
+    {
+      "effect": {
+        "gain": 1,
+        "noise": 0,
+        "secondTrack": false
+      },
+      "rows": [
+        {
+          "key": "d8400d95e36943b40ecd4eda0bc327cce54790f31eb6d9ece33736d48c1210a7",
+          "language": "nl",
+          "content": "a6772cd651e6b2401893fd641ba6114014427fe32248436cd333adf1ee1ab62a",
+          "results": {
+            "A": {
+              "outputWords": 8,
+              "words": null,
+              "chars": null,
+              "maxFeedSlipMs": 47.455000000074506,
+              "peakBacklogMs": 12000,
+              "audioFusion": {
+                "output": "mixed",
+                "latencyMs": 160,
+                "suppression": 0.8,
+                "dominance": 3
+              },
+              "hit": false,
+              "windows": [
+                {
+                  "startSample": 0,
+                  "endSample": 192000,
+                  "ms": 2459.310000000056
+                }
+              ],
+              "samples": 192000,
+              "fusionMs": 279.3800000001211,
+              "rtf": 0.2294716666666791,
+              "backlogMs": [
+                0
+              ],
+              "p95WindowLagMs": 2655.2950000001583,
+              "p95CommitMs": null,
+              "settings": {
+                "audioFusion": {},
+                "transcription": {},
+                "decoder": {
+                  "timestamps": false,
+                  "windowMs": 30000,
+                  "overlapMs": 0
+                }
+              },
+              "status": "ok"
+            },
+            "B": {
+              "outputWords": 8,
+              "words": null,
+              "chars": null,
+              "maxFeedSlipMs": 2.390000000130385,
+              "peakBacklogMs": 12000,
+              "audioFusion": {
+                "output": "mixed",
+                "latencyMs": 160,
+                "suppression": 0,
+                "dominance": 3
+              },
+              "hit": false,
+              "windows": [
+                {
+                  "startSample": 0,
+                  "endSample": 192000,
+                  "ms": 2371.6350000000093
+                }
+              ],
+              "samples": 192000,
+              "fusionMs": 116.07499999576248,
+              "rtf": 0.20766249999964687,
+              "backlogMs": [
+                0
+              ],
+              "p95WindowLagMs": 2556.094999999972,
+              "p95CommitMs": null,
+              "settings": {
+                "audioFusion": {
+                  "suppression": 0
+                },
+                "transcription": {},
+                "decoder": {
+                  "timestamps": false,
+                  "windowMs": 30000,
+                  "overlapMs": 0
+                }
+              },
+              "status": "ok"
+            },
+            "C": {
+              "outputWords": 0,
+              "words": null,
+              "chars": null,
+              "maxFeedSlipMs": 22.979999999981374,
+              "peakBacklogMs": 12000,
+              "audioFusion": {
+                "output": "mixed",
+                "latencyMs": 160,
+                "suppression": 0.8,
+                "dominance": 3
+              },
+              "hit": false,
+              "windows": [
+                {
+                  "startSample": 0,
+                  "endSample": 192000,
+                  "ms": 2760.9250000000466
+                }
+              ],
+              "samples": 192000,
+              "fusionMs": 228.6249999993015,
+              "rtf": 0.25118958333326735,
+              "backlogMs": [
+                0
+              ],
+              "p95WindowLagMs": 2970.4500000001863,
+              "p95CommitMs": null,
+              "settings": {
+                "audioFusion": {},
+                "transcription": {
+                  "timestamps": true
+                },
+                "decoder": {
+                  "timestamps": true,
+                  "windowMs": 30000,
+                  "overlapMs": 0
+                }
+              },
+              "status": "ok"
+            },
+            "D": {
+              "outputWords": 0,
+              "words": null,
+              "chars": null,
+              "maxFeedSlipMs": 8.159999999916181,
+              "peakBacklogMs": 12000,
+              "audioFusion": {
+                "output": "mixed",
+                "latencyMs": 160,
+                "suppression": 0,
+                "dominance": 3
+              },
+              "hit": false,
+              "windows": [
+                {
+                  "startSample": 0,
+                  "endSample": 192000,
+                  "ms": 2097.1149999999907
+                }
+              ],
+              "samples": 192000,
+              "fusionMs": 170.91500000446104,
+              "rtf": 0.18931458333371362,
+              "backlogMs": [
+                0
+              ],
+              "p95WindowLagMs": 2280.4199999999255,
+              "p95CommitMs": null,
+              "settings": {
+                "audioFusion": {
+                  "suppression": 0
+                },
+                "transcription": {
+                  "timestamps": true
+                },
+                "decoder": {
+                  "timestamps": true,
+                  "windowMs": 30000,
+                  "overlapMs": 0
+                }
+              },
+              "status": "ok"
+            }
+          }
+        }
+      ],
+      "summary": [
+        {
+          "language": "nl",
+          "total": 1,
+          "paired": 0,
+          "excluded": 1,
+          "totals": [
+            {
+              "e": 0,
+              "n": 0
+            },
+            {
+              "e": 0,
+              "n": 0
+            },
+            {
+              "e": 0,
+              "n": 0
+            },
+            {
+              "e": 0,
+              "n": 0
+            }
+          ],
+          "wer": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "delta": null,
+          "interaction": null
+        },
+        {
+          "language": "en",
+          "total": 0,
+          "paired": 0,
+          "excluded": 0,
+          "totals": [
+            {
+              "e": 0,
+              "n": 0
+            },
+            {
+              "e": 0,
+              "n": 0
+            },
+            {
+              "e": 0,
+              "n": 0
+            },
+            {
+              "e": 0,
+              "n": 0
+            }
+          ],
+          "wer": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "delta": null,
+          "interaction": null
+        },
+        {
+          "language": "macro",
+          "wer": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "delta": null,
+          "interaction": null
+        }
+      ]
+    }
+  ],
+  "starts": [
+    {
+      "revision": "5332fcc35e32a33b86612b9a57a89be7906102b1",
+      "graphsBefore": 0,
+      "graphsAfter": 2,
+      "provider": "WASM",
+      "ms": 2249.399999999907,
+      "settings": {
+        "engine": "transformers",
+        "model": "tiny",
+        "device": "wasm",
+        "threads": 1,
+        "dtype": "q8",
+        "decoding": "plain"
+      }
+    },
+    {
+      "revision": "5332fcc35e32a33b86612b9a57a89be7906102b1",
+      "graphsBefore": 2,
+      "graphsAfter": 2,
+      "provider": "WASM",
+      "ms": 1783.530000000028,
+      "settings": {
+        "engine": "transformers",
+        "model": "tiny",
+        "device": "wasm",
+        "threads": 1,
+        "dtype": "q8",
+        "decoding": "segments"
+      }
+    }
+  ],
+  "profiles": [],
+  "failures": [],
+  "revision": "5332fcc35e32a33b86612b9a57a89be7906102b1",
+  "runtime": "Chromium 156.0.8078.79"
+}

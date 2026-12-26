@@ -4,14 +4,17 @@ Reviewed public counts from one Linux x64 cloud environment (quota equivalent to
 
 | Experiment | Results | Interpretation |
 |---|---|---|
+| [Tiny, package input](../examples/smoke.json) | [Report](package-smoke.md) · [JSON](package-smoke.json) | Diagnostic, eight original FLEURS tracks from the installed package. |
 | [Tiny, paired and sustained](https://github.com/hydra-mesh/integration-tests/blob/caa0c39992b2b6e249f25b83f6d6bf1c36772db7/examples/profile.json) | [Report](tiny.md) · [JSON](tiny.json) | Diagnostic, four Dutch and four US English FLEURS recordings with a delayed derived channel. |
 | [Large V3 Turbo](https://github.com/hydra-mesh/integration-tests/blob/caa0c39992b2b6e249f25b83f6d6bf1c36772db7/examples/turbo.json) | [Report](turbo.md) · [JSON](turbo.json) | First NL and EN recordings only, delayed derived channel, Q8 WASM. |
 | [Room](https://github.com/hydra-mesh/integration-tests/blob/caa0c39992b2b6e249f25b83f6d6bf1c36772db7/examples/room.json) | [Report](room.md) · [JSON](room.json) | Tiny, two simulated microphones, no valid word order. PCM cache enabled. |
 | [Silence](https://github.com/hydra-mesh/integration-tests/blob/caa0c39992b2b6e249f25b83f6d6bf1c36772db7/examples/silence.json) | [Report](silence.md) · [JSON](silence.json) | Tiny, 12 seconds of zero samples, paced input. |
 
+The package run completed all 32 cells. The fourth Dutch baseline produced 201 insertions, driving Dutch WER above 100%. The earlier two-track run used an additional delayed channel. The change in scores cannot be attributed to the loader.
+
 Turbo completed all eight cells. Suppression alone left word error counts unchanged. Requesting timestamps added one English deletion with either fusion setting. D − A was +2.63 macro percentage points with zero observed interaction. Aggregate RTF ranged from 6.06 to 6.38 across arms. This small feasibility test did not sustain real time. Full Large V3, physical WebGPU and concurrent LLM workloads remain untested. The different sample counts rule out comparing the two model averages directly.
 
-Tiny completed all 32 cells. D lowered macro WER by 13.44 points versus A. The fourth Dutch case alone had 199 insertions in B and 244 in C. That explains the extreme interaction. Averages from these inputs cannot justify changing either library. The 10, 30 and 60 s repeat probes all finished, with no missing measurements or false admissions in three comparisons. They use the same warm Dutch clip to predict its next pass. More devices, independent sessions, interleaved repetitions and documented competing loads are needed to select a budget.
+With the delayed channel, Tiny completed all 32 cells. D lowered macro WER by 13.44 points versus A. The fourth Dutch case alone had 199 insertions in B and 244 in C. That explains the extreme interaction. Averages from these inputs cannot justify changing either library. The 10, 30 and 60 s repeat probes all finished, with no missing measurements or false admissions in three comparisons. They use the same warm Dutch clip to predict its next pass. More devices, independent sessions, interleaved repetitions and documented competing loads are needed to select a budget.
 
 With two simulated microphones, Tiny produced 18 words in A and 444 in each other arm over 6.482 seconds. Treat the latter as a warning. Without a trusted reference sequence this cannot quantify repetitions or speaker losses. The C and D cache hits have no end-to-end speed score.
 

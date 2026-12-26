@@ -11,7 +11,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { execFileSync } from "node:child_process";
 import { dataset, hash, wav } from "../src/data.ts";
-import { fuse } from "../src/fuse.ts";
+import { fuse, blocks, windows } from "../src/fuse.ts";
 import { config, plan } from "../src/config.ts";
 import { calibration, checkpoint } from "../src/report.ts";
 import { score, normalize, summary } from "../src/score.ts";
@@ -207,4 +207,21 @@ test("signed prediction error and false admission", () => {
     absolute: 0.5,
     falseRealtime: true,
   });
+});
+test("scheduled blocks match offline PCM including lead-in, seed and drain", () => {
+  const source = [
+    { start: 22, samples: [1, 0, -1, ...Array(1024).fill(0.25)] },
+  ];
+  const effect = { gain: 0.8, noise: 0.01, secondTrack: true };
+  const steps = [...blocks(source, {}, effect)];
+  assert.equal(steps[0].at, -2880);
+  assert.equal(steps[9].at, 0);
+  assert.equal(steps.at(-1)?.written, 1177);
+  assert.deepEqual(steps.at(-1)?.pcm, fuse(source, {}, effect));
+  assert.deepEqual(windows(33000, 1000, 250), [
+    { at: 0, end: 16000 },
+    { at: 12000, end: 28000 },
+    { at: 24000, end: 33000 },
+  ]);
+  assert.throws(() => windows(1, 1000, 1000));
 });

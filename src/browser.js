@@ -1,4 +1,4 @@
-import { fuse } from "./fuse.js";
+import { fuse, blocks, windows as spans } from "./fuse.js";
 import { speechSettings } from "./speech.js";
 import { profileDevice } from "./profiler.js";
 const now = () => performance.now();
@@ -52,22 +52,18 @@ window.api = {
     const audioFusion = speechSettings(plan.audioFusion);
     const begin = now();
     const hit = cacheEnabled && cache.has(key);
-    const pcm = hit ? cache.get(key) : fuse(tracks, plan.audioFusion, effect);
-    if (cacheEnabled && !hit) cache.set(key, pcm);
-    const fusionMs = now() - begin;
-    let text = [],
-      busy = fusionMs,
+    let pcm,
+      fusionMs = 0,
+      busy = 0,
       peakBacklogMs = 0,
+      feedSlipMs = 0;
+    const text = [],
       backlog = [],
       lags = [],
       windows = [];
-    const delay = audioFusion.latencyMs + 20;
-    for (let at = 0; at < pcm.length; at += (windowMs - overlapMs) * 16) {
-      const end = Math.min(at + windowMs * 16, pcm.length);
-      if (paced)
-        await new Promise((r) =>
-          setTimeout(r, Math.max(0, begin + end / 16 + delay - now())),
-        );
+    let queue = Promise.resolve(),
+      failure;
+    async function decode({ at, end }) {
       const t = now();
       const r = await request({ pcm: pcm.slice(at, end), language });
       busy += now() - t;
@@ -89,9 +85,52 @@ window.api = {
           Math.max(0, Math.min(pcm.length / 16, now() - begin) - end / 16),
         );
       }
-      if (end === pcm.length) break;
     }
+    if (!paced) {
+      pcm = hit ? cache.get(key) : fuse(tracks, plan.audioFusion, effect);
+      if (cacheEnabled && !hit) cache.set(key, pcm);
+      fusionMs = now() - begin;
+      for (const span of spans(pcm.length, windowMs, overlapMs))
+        await decode(span);
+    } else {
+      // The decoder worker may lag while the main thread continues to feed microphones.
+      const source = blocks(tracks, plan.audioFusion, effect);
+      let pending,
+        index = 0;
+      for (let due = begin + 20; ; due += 20) {
+        await new Promise((resolve) =>
+          setTimeout(resolve, Math.max(0, due - now())),
+        );
+        if (failure) throw failure;
+        const tick = now();
+        feedSlipMs = Math.max(feedSlipMs, tick - due);
+        const step = source.next();
+        if (step.done) throw Error("early drain");
+        pcm = step.value.pcm;
+        pending ??= spans(pcm.length, windowMs, overlapMs);
+        while (
+          index < pending.length &&
+          pending[index].end <= step.value.written
+        ) {
+          const span = pending[index++];
+          queue = queue
+            .then(() => (failure ? undefined : decode(span)))
+            .catch((e) => {
+              failure = e;
+            });
+        }
+        fusionMs += now() - tick;
+        if (step.value.written === pcm.length) {
+          source.next();
+          break;
+        }
+      }
+      await queue;
+      if (failure) throw failure;
+    }
+    busy += fusionMs;
     return {
+      maxFeedSlipMs: paced ? feedSlipMs : null,
       peakBacklogMs: paced ? peakBacklogMs : null,
       text: text.join(" "),
       audioFusion,

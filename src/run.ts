@@ -49,7 +49,7 @@ async function main() {
   Object.assign(run, {
     config: c,
     requestedBackend: c.backend,
-    mode: c.paced ? "paced window replay" : "offline",
+    mode: c.paced ? "paced 20 ms frames" : "offline",
   });
   for (const m of c.matrix) plan(c, m, "D");
   stage = "dataset";

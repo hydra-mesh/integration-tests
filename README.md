@@ -1,1 +1,89 @@
 # integration-tests
+
+Compare local Hydra pipelines on the same recordings. [Reference runs](reports/README.md) include raw counts and separate quality and speed tables. These are phase 1 experiments. The libraries own their defaults. The application and workload scheduler choose devices, headroom and allowed real-time factor (RTF).
+
+## Run locally
+
+Use a Git checkout, Node.js 24 and npm. From this directory run the fast checks with
+
+```sh
+npm ci
+npm test
+```
+
+This type-checks the runner and exercises real speech fusion, local fixtures, scoring and failures. CI needs no recordings, model weights, GPU or browser. npm installs the browser runtime and builds the pinned device profiler. The npm configuration skips optional native ONNX downloads.
+
+For real inference install Chromium and curl. Set `CHROMIUM` to an absolute executable path if it differs from `/usr/bin/chromium`. Use a separate data checkout. The root argument is the directory containing catalog.json.
+
+```sh
+git clone https://github.com/hydra-mesh/benchmark-data.git ../bench-inputs
+git -C ../bench-inputs checkout --detach 7cda989cf66093f63bf5edc0386a76bc1dc09055
+npm run chain -- examples/smoke.json ../bench-inputs
+```
+
+The [smoke config](examples/smoke.json) runs 32 real Chromium inferences on eight FLEURS recordings. Tiny is a **diagnostic only**. Choose each heavier experiment explicitly.
+
+```sh
+npm run chain -- examples/profile.json ../bench-inputs
+npm run chain -- examples/turbo.json ../bench-inputs
+npm run chain -- examples/sweep.json ../bench-inputs
+```
+
+- [Profile](examples/profile.json) adds three warm sustained trials before continuing the matrix.
+- [Turbo](examples/turbo.json) selects multilingual Whisper Large V3 Turbo Q8, first case per language. This is separate from full Large V3. There is no automatic model or backend fallback.
+- [Sweep](examples/sweep.json) compares two input conditions with PCM reuse. The second also changes windowing. Interpret the decoder change as a bundle.
+- The [room](examples/room.json) and [silence](examples/silence.json) examples use a later catalog. Use the same checkout after the first experiments.
+
+```sh
+git -C ../bench-inputs checkout --detach e281cf0f5f74e087abe5b8b512ee0485a1e4fd0f
+npm run chain -- examples/room.json ../bench-inputs
+npm run chain -- examples/silence.json ../bench-inputs
+```
+
+Cold downloads beyond npm and the data checkout are about 43.6 MB for Tiny or 1.09 GB for Turbo, plus the small pinned [worker](https://github.com/hydra-mesh/transcription/blob/a891f583470084638c1050cd9057136f9eeac2f9/bench/worker.js). Allow several GB of RAM. [SHA-256 pins](assets.sha256) cover every download. A valid file in .cache is reused across runs. Startup measures worker initialization with local assets, including browser loading and session creation. The browser has a fresh origin each run. Its graph cache is best effort. Browser fetches stay on loopback. No native ASR or remote speech service runs.
+
+Each command prints a JSON path. To render a report, substitute the printed path below.
+
+```sh
+npm run --silent report -- runs/RUN-ID.json > runs/comparison.md
+```
+
+## Input contract
+
+Use [benchmark-data](https://github.com/hydra-mesh/benchmark-data) for canonical schema, preparation and licensing. Keep downloaded and embedded files beside their manifest at the same relative paths. For a private local fixture use `dataset.commit: null`, an exact dataset id and version and the SHA-256 of the manifest bytes. Shared results require a clean pinned catalog and tracked manifests at the specified Git commit. All selected files are checked for containment, byte count and hash. Metadata from sibling manifests checks shared origins and file digests across splits without downloading their audio.
+
+- Catalog v1 maps id and version to a root-relative manifest. For speech each case needs an id, split, language (nl or en), ordered inputs and a UTF-8 reference file or null. File records contain path, bytes and lowercase sha256. Tracks contain startSample and sampleRateHz on a common 16 kHz timeline. Use mono PCM16 WAV. Declared samples must match. The published speech-transcription schema uses one input and audio-fusion uses two. Both feed the same pipeline. The minimal local fixture reader also accepts multiple synchronized speech inputs.
+- Keep origins stable across derived clips and include session identity for independent validation. Local recordingId and sessionId are also recognized. Evaluation must share no lineage or audio digest with development cases. A runner cannot identify undeclared relatives. Use the same catalog across studies, tune on tuning only, then freeze the recipe before opening independent evaluation sessions. Never optimize defaults from these smoke reports.
+- The browser receives only samples, timing, language and experiment options. No reference, case label, personal context or vocabulary enters decoding. No approved prompt interface exists on this adapter. Requested context, glossary and unknown settings return unsupported.
+
+## Paired experiments
+
+The strict [configuration](src/config.ts) accepts empty objects. Each matrix row starts fresh. Its audioFusion and transcription fields override the corresponding top-level fields for the changed arms. Lists like matrix and profiler.budgets are complete replacements. Zero and false are preserved. Each row runs all four arms in order on exactly the same examples.
+
+| Arm | Speech fusion | Decoder |
+|---|---|---|
+| A | Library defaults | Experimental baseline |
+| B | Overrides | Experimental baseline |
+| C | Library defaults | Overrides |
+| D | Overrides | Overrides |
+
+[Speech fusion](https://github.com/hydra-mesh/audio-fusion/blob/6daa4dc4feeca9144a597feb6b330b07e4ca9e2f/docs/SPEECH.md) receives only requested options. The pinned build's speechSettings resolves effective settings for logging. Empty options produce mixed output, latency 160 ms, suppression 0.8 and dominance 3. Test suppression from 0 to 1 or latency from 0 to 2000 ms in whole 20 ms hops. The runner aligns by sample index, pads partial frames, advances through gaps, checks every returned timestamp and drains the latency and final analysis hop. Only the original timeline is scored.
+
+Input effects are separate from library overrides. Gain multiplies samples, noise adds uniform amplitude with a fixed seed of 42 and samples clamp to ±1. secondTrack adds a copy of the first input at 65% gain delayed by 128 samples. This exercises multi-source processing without claiming physical microphone diversity. The room example instead uses both supplied tracks.
+
+[Transcription](https://github.com/hydra-mesh/transcription/blob/a891f583470084638c1050cd9057136f9eeac2f9/docs/INTEGRATION.md) has no production defaults. The explicit baseline uses Transformers.js 4.3.1 on one WASM thread, Q8, forced case language, greedy transcription, no hints, plain text, 30 s windows and zero overlap. The suite mirrors the pinned worker's model host locally and observes the options passed to its pipeline. Tiny alone substitutes a diagnostic model id and revision. Every inference checks language and return_timestamps. The worker returns text only. Segment mode changes decoding but exposes no commit stream. Window and overlap are runner policies. The runner concatenates window outputs and counts repeated words, with no reference-assisted stitching.
+
+Missing public controls limit experiments. Audio fusion needs a supported resolved-settings API and independent low-cut, gain and noise-floor controls for finer studies. Separated channels require an attribution policy. Transcription needs approved vocabulary/context, revision and effective-option reporting, timestamped commits and a streaming window policy. Device-profiler needs a public sustained work loop and effective active durations. Its timeBudgetMs is a bounded deadline (maximum 15 s), with no ASR predictor.
+
+## Measurement protocol
+
+- Scorer unicode-1 uses NFC, lower case and runs of Unicode letters, marks or numbers. Punctuation separates words. No numeral expansion or accent folding. CER uses Unicode code points after joining words without spaces. Unit-cost Levenshtein ties prefer substitution, deletion, insertion. JSON retains S, D, I, edits and reference lengths. WER and CER are percentages. Insertions can push either above 100%. For empty truth WER is undefined. Null truth disables both error rates. Always count output words.
+- Compare complete A/B/C/D pairs with nonempty references only. Per language sum edits and divide by summed reference words. Macro averages NL and EN equally when both exist. Report D − A and (D − B) − (C − A) in percentage points. Negative means fewer errors for the contrast. CER pools characters. Missing cases remain in denominators for coverage. Names, worst speaker, overlap retention, duplicates and quiet-turn misses are unavailable without labels and aligned output.
+- RTF divides fusion and all decoder work by new audio duration, counting overlap again only in the numerator. The report weights by new samples. Startup, disk reads, fixture transfer, scoring and intentional waits are excluded. Offline has no live backlog. Paced replay supplies 20 ms microphone frames on the common clock while a worker decodes available windows. It sums fusion and decoder service times even when they overlap. See maxFeedSlipMs for the largest late tick. It measures pending audio, peak backlog including in-flight work and nearest-rank p95 window completion lag from the scheduled audio end. It does not emulate live microphone capture. Final commit latency stays null. PCM cache mode keys on ordered input content, offsets, effects and fusion settings within the page. Timing comparisons are disabled with caching.
+- Profile mode runs a separate quick device profile with GPU and storage probes disabled. To measure sustained **task** throughput it repeats uncached A on the first input until active work covers each requested budget, finishing the last pass. Predict the next matched warm RTF from total busy time divided by total new audio. Compare to a fresh pass on that same example. Signed error is prediction minus observation. A false realtime estimate means prediction ≤1 and observation >1. Missing probes stay missing. This checks short-term repeatability on one host. It cannot predict another speaker, device or load. No correction or scheduling rule follows.
+
+## Storage and extensions
+
+Version 1 JSON uses a UUID, UTC date, task, runner and dependency revisions, config with dataset pins, runtime, requested and observed backend, load, hardware class, starts, groups, profiles and status. Atomic checkpoints under runs/ remain interrupted until completion. A failed stage exits nonzero. Inspect failures and incomplete rows before comparing. Keep private datasets outside Git. Only publish reviewed public summaries and counts. No telemetry, audio, prompts, device identifiers or transcripts belong in the index. Keep historical and native evidence in separate collections.
+
+For a peer-network experiment use the same catalog and hash checks with peer-frames (task network-frames). Dispatch verified binary input by kind and sequence instead of decoding WAV. Retain the same run envelope and per-case keys. Store bytes sent, delivered frames, drops and latency in results, omit speech scores and calculate paired loss rates. No plugin registry is required.

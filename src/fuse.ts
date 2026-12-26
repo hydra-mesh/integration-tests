@@ -1,7 +1,7 @@
 import { createSpeechFusion } from "@hydra-mesh/audio-fusion";
 import type { plan } from "./config.ts";
 type Track = { start: number; samples: number[] };
-export function fuse(
+export function* blocks(
   tracks: Track[],
   options: ReturnType<typeof plan>["audioFusion"],
   effect: { gain: number; noise: number; secondTrack: boolean },
@@ -47,7 +47,26 @@ export function fuse(
       pcm.set(slice, at);
       written += slice.length;
     }
+    yield { pcm, written, at };
   }
   audio.stop();
   return pcm;
+}
+
+export function fuse(...args: Parameters<typeof blocks>) {
+  const stream = blocks(...args);
+  while (true) {
+    const step = stream.next();
+    if (step.done) return step.value;
+  }
+}
+export function windows(length: number, windowMs: number, overlapMs: number) {
+  if (overlapMs < 0 || overlapMs >= windowMs) throw Error("stride");
+  const spans = [];
+  for (let at = 0; at < length; at += (windowMs - overlapMs) * 16) {
+    const end = Math.min(at + windowMs * 16, length);
+    spans.push({ at, end });
+    if (end === length) break;
+  }
+  return spans;
 }

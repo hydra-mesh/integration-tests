@@ -32,7 +32,20 @@ const save = () => checkpoint(path, run);
 let stage = "configuration";
 async function main() {
   const [file, root] = process.argv.slice(2);
-  const c = config.parse(JSON.parse(readFileSync(file, "utf8")));
+  const raw = JSON.parse(readFileSync(file, "utf8"));
+  run.requestedBackend = ["wasm", "webgpu", "webnn-cpu", "webnn-gpu"].includes(
+    raw.backend,
+  )
+    ? raw.backend
+    : raw.backend === undefined
+      ? "wasm"
+      : "unknown";
+  const c = config.parse(raw);
+  run.scope = c.model === "tiny" ? "diagnostic" : "phase-1";
+  run.context = "none";
+  run.modelAssets = hash(readFileSync("assets.sha256"));
+  run.runtimePackage =
+    "transformers.js " + pkg.devDependencies["@huggingface/transformers"];
   Object.assign(run, {
     config: c,
     requestedBackend: c.backend,
@@ -47,6 +60,23 @@ async function main() {
       ++counts[x.language] <= (c.perLanguage ?? Infinity),
   );
   if (!examples.length) throw Error();
+  stage = "configuration";
+  for (const effect of c.matrix) {
+    const { overlapMs, windowMs } = plan(c, effect, "D").decoder;
+    if (
+      overlapMs &&
+      !examples.some((x) =>
+        x.tracks.some(
+          (t, i) =>
+            t.start +
+              t.samples.length +
+              (effect.secondTrack && i === 0 ? 128 : 0) >
+            windowMs * 16,
+        ),
+      )
+    )
+      throw Error("unsupported");
+  }
   const groups = c.matrix.map((effect) => ({
     effect,
     rows: examples.map(
@@ -148,6 +178,8 @@ async function main() {
                   const trial = await measure();
                   sample.activeMs += (trial.rtf * trial.samples) / 16;
                   sample.probes++;
+                  sample.elapsedMs = performance.now() - begin;
+                  save();
                 }
                 sample.elapsedMs = performance.now() - begin;
                 const actual = await measure();
@@ -162,9 +194,14 @@ async function main() {
                 save();
               }
             }
-          } catch {
+          } catch (error) {
+            if (
+              error instanceof Error &&
+              /ignored|unsupported/.test(error.message)
+            )
+              stage = "unsupported";
             failures.push({ stage, cell, i });
-            if (stage === "inference") {
+            if (stage !== "profile") {
               group.summary = comparison(group.rows);
               throw Error();
             }
@@ -175,6 +212,7 @@ async function main() {
       }
     }
     run.status = failures.length ? "partial" : "ok";
+    if (failures.length) process.exitCode = 1;
   } finally {
     server.close();
     await browser.close();
@@ -185,7 +223,12 @@ try {
   await main();
 } catch (e) {
   run.status =
-    stage === "configuration" || stage === "browser" ? "unsupported" : "failed";
+    stage === "configuration" ||
+    stage === "browser" ||
+    stage === "unsupported" ||
+    (e instanceof Error && /ignored|unsupported/.test(e.message))
+      ? "unsupported"
+      : "failed";
   run.stage = stage;
   console.error(run.status, stage);
   process.exitCode = 1;

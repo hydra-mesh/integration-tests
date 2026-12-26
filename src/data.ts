@@ -114,8 +114,41 @@ export function dataset(root: string, pin: Pin) {
     if (b.length !== f.bytes || hash(b) !== f.sha256) throw Error("integrity");
     return b;
   }
-  const groups = new Map<string, string>(),
-    seen = new Set();
+  const groups = new Map<string, string>();
+  // Metadata for external siblings is enough to detect split leaks.
+  for (const entry of catalog.datasets) {
+    const other =
+      entry === entries[0] ? m : JSON.parse(tracked(entry.manifest).toString());
+    if (
+      other.id !== entry.id ||
+      other.version !== entry.version ||
+      other.schemaVersion !== 1
+    )
+      throw Error("catalog identity");
+    for (const c of other.cases) {
+      if (
+        c.split !== "smoke" &&
+        !c.origins?.length &&
+        !c.sessionId &&
+        !c.recordingId
+      )
+        throw Error("lineage required");
+      for (const token of [
+        ...(c.origins ?? []),
+        c.sessionId,
+        c.recordingId,
+        ...c.inputs.map((f: { sha256: string }) => f.sha256),
+      ]) {
+        if (!token) continue;
+        const heldOut = c.split === "evaluation";
+        const kind = heldOut ? "held-out" : "development";
+        if (groups.has(token) && groups.get(token) !== kind)
+          throw Error("split leak");
+        groups.set(token, kind);
+      }
+    }
+  }
+  const seen = new Set();
   return m.cases.map((c) => {
     if (seen.has(c.id)) throw Error("duplicate");
     seen.add(c.id);
@@ -127,27 +160,16 @@ export function dataset(root: string, pin: Pin) {
       const n = c.inputs[i].samples;
       if (n && n !== t.samples.length) throw Error("samples");
     });
-    {
-      if (c.split !== "smoke" && !c.origins && !c.recordingId && !c.sessionId)
-        throw Error("lineage required");
-      for (const key of [
-        ...(c.origins ?? []),
-        c.sessionId,
-        c.recordingId,
-        ...c.inputs.map((x) => x.sha256),
-      ])
-        if (key) {
-          if (groups.has(key) && groups.get(key) !== c.split)
-            throw Error("split leak");
-          groups.set(key, c.split);
-        }
-    }
     return {
       key: hash(c.id),
       language: c.language,
       split: c.split,
       tracks,
-      content: hash(JSON.stringify(c.inputs)),
+      content: hash(
+        JSON.stringify(
+          c.inputs.map((f) => [f.sha256, f.startSample, f.sampleRateHz]),
+        ),
+      ),
       ref: c.reference
         ? new TextDecoder("utf-8", { fatal: true }).decode(get(c.reference))
         : null,

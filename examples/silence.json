@@ -1,0 +1,22 @@
+{
+  "dataset": {
+    "id": "silence",
+    "version": "1.0.0",
+    "commit": "e281cf0f5f74e087abe5b8b512ee0485a1e4fd0f",
+    "sha256": "e4c4c5a0ab4e8eb3f2bf9e39957f12568fce8aafe388a21fbfde4d21b9031db4"
+  },
+  "audioFusion": {
+    "suppression": 0
+  },
+  "transcription": {
+    "timestamps": true
+  },
+  "profiler": {
+    "budgets": []
+  },
+  "matrix": [
+    {}
+  ],
+  "cache": false,
+  "paced": true
+}

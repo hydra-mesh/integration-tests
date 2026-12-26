@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "test": "tsc --noEmit && node --test test/*.ts",
-    "chain": "node src/run.ts"
+    "chain": "node src/run.ts",
+    "report": "node src/markdown.ts"
   },
   "devDependencies": {
     "@huggingface/transformers": "4.3.1",

@@ -1,0 +1,194 @@
+import { readFileSync, mkdirSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { randomUUID } from "node:crypto";
+import { chromium } from "playwright-core";
+import { once } from "node:events";
+import { dataset, hash } from "./data.ts";
+import { config, plan } from "./config.ts";
+import { host, transcription } from "./host.ts";
+import { cells, score } from "./score.ts";
+import { checkpoint, comparison, calibration, type Row } from "./report.ts";
+import pkg from "../package.json" with { type: "json" };
+const id = randomUUID(),
+  path = "runs/" + id + ".json";
+mkdirSync("runs", { recursive: true });
+const git = (...args: string[]) => execFileSync("git", args).toString().trim();
+const run: Record<string, unknown> = {
+  schemaVersion: 1,
+  id,
+  date: new Date().toISOString(),
+  task: "speech-transcription",
+  code: git("rev-parse", "HEAD"),
+  dirty: !!git("status", "--porcelain"),
+  transcription,
+  versions: pkg.devDependencies,
+  scorer: "unicode-1",
+  hardware: process.platform + "-" + process.arch + "-headless",
+  load: "no injected load",
+  status: "interrupted",
+  observedBackend: null,
+};
+const save = () => checkpoint(path, run);
+let stage = "configuration";
+async function main() {
+  const [file, root] = process.argv.slice(2);
+  const c = config.parse(JSON.parse(readFileSync(file, "utf8")));
+  Object.assign(run, {
+    config: c,
+    requestedBackend: c.backend,
+    mode: c.paced ? "paced window replay" : "offline",
+  });
+  for (const m of c.matrix) plan(c, m, "D");
+  stage = "dataset";
+  const counts = { nl: 0, en: 0 };
+  const examples = dataset(root, c.dataset).filter(
+    (x) =>
+      x.split === c.split &&
+      ++counts[x.language] <= (c.perLanguage ?? Infinity),
+  );
+  if (!examples.length) throw Error();
+  const groups = c.matrix.map((effect) => ({
+    effect,
+    rows: examples.map(
+      ({ key, language, content }) =>
+        ({ key, language, content, results: {} }) as Row,
+    ),
+    summary: comparison(
+      examples.map((x) => ({ language: x.language, key: x.key, results: {} })),
+    ),
+  }));
+  const starts: unknown[] = [],
+    profiles: unknown[] = [],
+    failures: unknown[] = [];
+  Object.assign(run, { groups, starts, profiles, failures });
+  save();
+  stage = "assets";
+  const { server, revision } = host(c.model);
+  run.revision = revision;
+  stage = "browser";
+  const browser = await chromium.launch({
+    executablePath: process.env.CHROMIUM ?? "/usr/bin/chromium",
+  });
+  try {
+    run.runtime = "Chromium " + browser.version();
+    server.listen(0, "127.0.0.1");
+    await once(server, "listening");
+    const page = await browser.newPage();
+    await page.route("**/*", (r) =>
+      new URL(r.request().url()).hostname === "127.0.0.1"
+        ? r.continue()
+        : r.abort(),
+    );
+    await page.goto(
+      "http://127.0.0.1:" + (server.address() as { port: number }).port,
+    );
+    const call = (name: string, args?: unknown) =>
+      page.evaluate(
+        ([method, data]) => (window as any).api[method as string](data),
+        [name, args],
+      );
+    let active: boolean | undefined;
+    for (const group of groups) {
+      const effect = group.effect;
+      for (const cell of cells) {
+        const settings = plan(c, effect, cell);
+        const { timestamps } = settings.decoder;
+        stage = "model";
+        if (active !== timestamps) {
+          const start = await call("start", { model: c.model, timestamps });
+          if (start.revision !== revision) throw Error();
+          starts.push(start);
+          active = timestamps;
+          save();
+        }
+        for (const [i, x] of examples.entries()) {
+          stage = "inference";
+          try {
+            await call("input", { tracks: x.tracks, language: x.language });
+            const key = hash(
+              JSON.stringify([x.content, effect, settings.audioFusion]),
+            );
+            const measure = () =>
+              call("measure", {
+                key,
+                plan: settings,
+                effect,
+                cacheEnabled: c.cache,
+                paced: c.paced,
+              });
+            const { text, ...details } = await measure();
+            run.observedBackend = "WASM";
+            group.rows[i].results[cell] = {
+              ...score(x.ref, text),
+              ...details,
+              settings,
+              status: "ok",
+            };
+            console.log(cell, x.language, i, "ok");
+            if (
+              cell === "A" &&
+              i === 0 &&
+              group === groups[0] &&
+              c.profiler.budgets.length
+            ) {
+              stage = "profile";
+              run.deviceProfiler = await call("profile");
+              for (const seconds of c.profiler.budgets) {
+                const sample = {
+                  seconds,
+                  status: "missing",
+                  probes: 0,
+                  activeMs: 0,
+                  elapsedMs: 0,
+                };
+                profiles.push(sample);
+                save();
+                const begin = performance.now();
+                while (sample.activeMs < seconds * 1000) {
+                  const trial = await measure();
+                  sample.activeMs += (trial.rtf * trial.samples) / 16;
+                  sample.probes++;
+                }
+                sample.elapsedMs = performance.now() - begin;
+                const actual = await measure();
+                Object.assign(
+                  sample,
+                  calibration(
+                    (sample.activeMs * 16) / (sample.probes * actual.samples),
+                    actual.rtf,
+                  ),
+                  { status: "ok" },
+                );
+                save();
+              }
+            }
+          } catch {
+            failures.push({ stage, cell, i });
+            if (stage === "inference") {
+              group.summary = comparison(group.rows);
+              throw Error();
+            }
+          }
+          group.summary = comparison(group.rows);
+          save();
+        }
+      }
+    }
+    run.status = failures.length ? "partial" : "ok";
+  } finally {
+    server.close();
+    await browser.close();
+  }
+}
+console.log(path);
+try {
+  await main();
+} catch (e) {
+  run.status =
+    stage === "configuration" || stage === "browser" ? "unsupported" : "failed";
+  run.stage = stage;
+  console.error(run.status, stage);
+  process.exitCode = 1;
+} finally {
+  save();
+}

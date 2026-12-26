@@ -1,0 +1,53 @@
+import { createSpeechFusion } from "@hydra-mesh/audio-fusion";
+import type { plan } from "./config.ts";
+type Track = { start: number; samples: number[] };
+export function fuse(
+  tracks: Track[],
+  options: ReturnType<typeof plan>["audioFusion"],
+  effect: { gain: number; noise: number; secondTrack: boolean },
+) {
+  const audio = createSpeechFusion(options);
+  let seed = 42;
+  const sources = tracks.map((t) => ({ ...t }));
+  if (effect.secondTrack)
+    sources.push({
+      start: tracks[0].start + 128,
+      samples: tracks[0].samples.map((x) => x * 0.65),
+    });
+  sources.forEach((_, i) => audio.addSource(String(i), 16000));
+  const end = Math.max(...sources.map((t) => t.start + t.samples.length));
+  const pcm = new Float32Array(end);
+  const latency = options.latencyMs ?? 160;
+  let written = 0;
+  for (let offset = 0; written < end; offset += 320) {
+    sources.forEach(({ start, samples }, i) => {
+      if (offset + 320 <= start || offset >= start + samples.length) return;
+      const frame = Float32Array.from({ length: 320 }, (_, j) => {
+        const x = samples[offset + j - start];
+        if (x === undefined) return 0;
+        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+        return Math.max(
+          -1,
+          Math.min(1, x * effect.gain + effect.noise * (seed / 2147483648 - 1)),
+        );
+      });
+      audio.pushFrame({
+        id: String(i),
+        seq: offset / 320,
+        time: offset / 16,
+        pcm: frame,
+      });
+    });
+    const block = audio.pull(offset / 16),
+      at = block.time * 16;
+    if (at !== offset - (latency + 20) * 16 || block.channels.length !== 1)
+      throw Error("timeline");
+    if (at >= 0) {
+      const slice = block.channels[0].pcm.subarray(0, end - at);
+      pcm.set(slice, at);
+      written += slice.length;
+    }
+  }
+  audio.stop();
+  return pcm;
+}

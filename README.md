@@ -11,42 +11,52 @@ npm ci
 npm test
 ```
 
-This type-checks the runner and exercises real speech fusion, local fixtures, scoring and failures. CI needs no recordings, model weights, GPU or browser. npm installs the browser runtime and builds the pinned device profiler. The npm configuration skips optional native ONNX downloads.
+This type-checks the runner and exercises real speech fusion, local fixtures, scoring and failures. CI resolves every example against the embedded recordings in the pinned [benchmark-data package](https://github.com/hydra-mesh/benchmark-data/tree/805d613e7e497877f7a71b7d07328904c1ea8410). It needs no model weights, GPU or browser. npm installs the browser runtime and builds the pinned device profiler. The npm configuration skips optional native ONNX downloads.
 
-For real inference install Chromium and curl. Set `CHROMIUM` to an absolute executable path if it differs from `/usr/bin/chromium`. Use a separate data checkout. The root argument is the directory containing catalog.json.
+For real inference install Chromium and curl. Set `CHROMIUM` to an absolute executable path if it differs from `/usr/bin/chromium`. All examples use the package installed by npm ci. Its validateDataset API checks the requested version, manifest hash and files offline. The runner also checks that the configured data commit matches the package pin.
 
 ```sh
-git clone https://github.com/hydra-mesh/benchmark-data.git ../bench-inputs
-git -C ../bench-inputs checkout --detach 7cda989cf66093f63bf5edc0386a76bc1dc09055
-npm run chain -- examples/smoke.json ../bench-inputs
+npm run --silent verify
+npm run chain -- examples/smoke.json
 ```
 
 The [smoke config](examples/smoke.json) runs 32 real Chromium inferences on eight FLEURS recordings. Tiny is a **diagnostic only**. Choose each heavier experiment explicitly.
 
 ```sh
-npm run chain -- examples/profile.json ../bench-inputs
-npm run chain -- examples/turbo.json ../bench-inputs
-npm run chain -- examples/sweep.json ../bench-inputs
+npm run chain -- examples/profile.json
+npm run chain -- examples/turbo.json
+npm run chain -- examples/sweep.json
 ```
 
 - [Profile](examples/profile.json) adds three warm sustained trials before continuing the matrix.
 - [Turbo](examples/turbo.json) selects multilingual Whisper Large V3 Turbo Q8, first case per language. This is separate from full Large V3. There is no automatic model or backend fallback.
 - [Sweep](examples/sweep.json) compares two input conditions with PCM reuse. The second also changes windowing. Interpret the decoder change as a bundle.
-- The [room](examples/room.json) and [silence](examples/silence.json) examples use a later catalog. Use the same checkout after the first experiments.
+- The [room](examples/room.json) and [silence](examples/silence.json) examples use the supplied two-microphone simulation and digital silence respectively. The FLEURS examples now use their original single microphone.
 
 ```sh
-git -C ../bench-inputs checkout --detach e281cf0f5f74e087abe5b8b512ee0485a1e4fd0f
-npm run chain -- examples/room.json ../bench-inputs
-npm run chain -- examples/silence.json ../bench-inputs
+npm run chain -- examples/room.json
+npm run chain -- examples/silence.json
 ```
 
-Cold downloads beyond npm and the data checkout are about 43.6 MB for Tiny or 1.09 GB for Turbo, plus the small pinned [worker](https://github.com/hydra-mesh/transcription/blob/a891f583470084638c1050cd9057136f9eeac2f9/bench/worker.js). Allow several GB of RAM. [SHA-256 pins](assets.sha256) cover every download. A valid file in .cache is reused across runs. Startup measures worker initialization with local assets, including browser loading and session creation. The browser has a fresh origin each run. Its graph cache is best effort. Browser fetches stay on loopback. No native ASR or remote speech service runs.
+Cold downloads beyond npm are about 43.6 MB for Tiny or 1.09 GB for Turbo, plus the small pinned [worker](https://github.com/hydra-mesh/transcription/blob/a891f583470084638c1050cd9057136f9eeac2f9/bench/worker.js). Allow several GB of RAM. [SHA-256 pins](assets.sha256) cover every download. A valid file in .cache is reused across runs. Startup measures worker initialization with local assets, including browser loading and session creation. The browser has a fresh origin each run. Its graph cache is best effort. Browser fetches stay on loopback. No native ASR or remote speech service runs.
 
 Each command prints a JSON path. To render a report, substitute the printed path below.
 
 ```sh
 npm run --silent report -- runs/RUN-ID.json > runs/comparison.md
 ```
+
+## Optional local input
+
+Pass a root containing catalog.json to replay a historical checkout, use already prepared external recordings or test a private fixture. This path keeps the earlier schema reader for older catalogs. The package and checkout paths must produce the same ordered samples and reference on the same release.
+
+```sh
+git clone https://github.com/hydra-mesh/benchmark-data.git ../bench-inputs
+git -C ../bench-inputs checkout --detach 805d613e7e497877f7a71b7d07328904c1ea8410
+npm run chain -- examples/smoke.json ../bench-inputs
+```
+
+For external data, first use the data package's `prepareDataset` on your own checkout. Pin its revision, id, version and manifest hash in a separate config. The runner never fetches missing recordings.
 
 ## Input contract
 
@@ -90,4 +100,4 @@ For a peer-network experiment use the same catalog and hash checks with peer-fra
 
 ## Verify a new data revision
 
-Run `npm run --silent verify -- ../bench-inputs` on a pinned checkout. It checks all embedded speech-transcription and audio-fusion datasets, exercises the synchronous mixer and prints the runner SHA and data pins. No model is downloaded. This verifies clock-pair's synchronous files only. Its repeated ppm drift scenario needs a separate clock experiment. The speech CLI rejects nonSpeech inputs. The command skips external datasets and unrelated tasks.
+Run `npm run --silent verify` for the installed package or `npm run --silent verify -- ../bench-inputs` on a pinned checkout. It checks all embedded speech-transcription and audio-fusion datasets, exercises the synchronous mixer and prints the runner SHA and data pins. No model is downloaded. This verifies clock-pair's synchronous files only. Its repeated ppm drift scenario needs a separate clock experiment. The speech CLI rejects nonSpeech inputs. The command skips external datasets and unrelated tasks.

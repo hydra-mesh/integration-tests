@@ -22,6 +22,7 @@ const manifest = z.object({
         language: z.enum(["nl", "en"]),
         split: z.enum(["smoke", "tuning", "evaluation"]),
         origins: z.array(id).min(1).optional(),
+        nonSpeech: z.boolean().optional(),
         recordingId: id.optional(),
         sessionId: id.optional(),
         inputs: z
@@ -39,10 +40,14 @@ const manifest = z.object({
     .min(1),
 });
 function inside(root: string, name: string) {
-  if (/^[\\/]|:|\\/.test(name) || name.split("/").includes(".."))
+  if (
+    !/^[A-Za-z0-9_][A-Za-z0-9_.-]*(\/[A-Za-z0-9_][A-Za-z0-9_.-]*)*$/.test(name)
+  )
     throw Error("path");
-  const p = realpathSync(resolve(root, name));
-  if (!p.startsWith(realpathSync(root) + sep)) throw Error("escape");
+  const dir = realpathSync(root);
+  const p = resolve(dir, name);
+  if (!p.startsWith(dir + sep) || realpathSync(p) !== p)
+    throw Error("escape or link");
   return p;
 }
 export function wav(b: Buffer) {
@@ -64,6 +69,8 @@ export function wav(b: Buffer) {
         b.readUInt16LE(p) === 1 &&
         b.readUInt16LE(p + 2) === 1 &&
         b.readUInt32LE(p + 4) === 16000 &&
+        b.readUInt32LE(p + 8) === 32000 &&
+        b.readUInt16LE(p + 12) === 2 &&
         b.readUInt16LE(p + 14) === 16;
     if (tag(i) === "data" && fmt && n && !(n % 2))
       return Array.from(
@@ -106,7 +113,10 @@ export function dataset(root: string, pin: Pin) {
   const name = entries[0].manifest,
     raw = tracked(name);
   if (hash(raw) !== pin.sha256) throw Error("manifest");
-  const m = manifest.parse(JSON.parse(raw.toString()));
+  const metadata = JSON.parse(raw.toString());
+  if (!["speech-transcription", "audio-fusion"].includes(metadata.task))
+    throw Error("unsupported");
+  const m = manifest.parse(metadata);
   if (m.id !== pin.id || m.version !== pin.version) throw Error("identity");
   const base = dirname(inside(root, name));
   function get(f: z.infer<typeof file>) {
@@ -152,16 +162,19 @@ export function dataset(root: string, pin: Pin) {
   return m.cases.map((c) => {
     if (seen.has(c.id)) throw Error("duplicate");
     seen.add(c.id);
+    if (pin.commit && c.inputs.length !== (m.task === "audio-fusion" ? 2 : 1))
+      throw Error("track count");
     const tracks = c.inputs.map((f) => ({
       start: f.startSample,
       samples: wav(get(f)),
     }));
     tracks.forEach((t, i) => {
       const n = c.inputs[i].samples;
-      if (n && n !== t.samples.length) throw Error("samples");
+      if ((n || pin.commit) && n !== t.samples.length) throw Error("samples");
     });
     return {
       key: hash(c.id),
+      nonSpeech: c.nonSpeech ?? false,
       language: c.language,
       split: c.split,
       tracks,

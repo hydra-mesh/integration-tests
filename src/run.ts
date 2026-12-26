@@ -61,6 +61,7 @@ async function main() {
   );
   if (!examples.length) throw Error();
   stage = "configuration";
+  if (examples.some((e) => e.nonSpeech)) throw Error("unsupported");
   for (const effect of c.matrix) {
     const { overlapMs, windowMs } = plan(c, effect, "D").decoder;
     if (

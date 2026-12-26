@@ -5,6 +5,12 @@ const num = (n: number | null) => (n == null ? "—" : n.toFixed(2));
 const run = JSON.parse(readFileSync(process.argv[2], "utf8"));
 if (run.schemaVersion !== 1 || run.task !== "speech-transcription")
   throw Error("schema");
+if (!run.config || !run.groups) {
+  console.log(
+    `# Speech run · ${run.status}\n\nStopped during ${run.stage ?? "initialization"}. No paired results available.`,
+  );
+  process.exit(0);
+}
 const c = run.config;
 console.log(`# ${c.model} · ${c.split} · ${run.status}
 
@@ -12,7 +18,7 @@ ${run.date} · ${run.runtime} · ${run.observedBackend} · ${run.mode} · ${run.
 
 [Runner](https://github.com/hydra-mesh/integration-tests/commit/${run.code}) · [Dataset](https://github.com/hydra-mesh/benchmark-data/tree/${c.dataset.commit}) · ${c.dataset.id} ${c.dataset.version} · \`${run.id}\`
 
-Model revision \`${run.revision}\`. Worker startup in ms, in order of use — ${run.starts.map((x: { ms: number }) => num(x.ms)).join(", ")}.
+Model revision \`${run.revision ?? "unavailable"}\`. Worker startup in ms, in order of use — ${run.starts.map((x: { ms: number }) => num(x.ms)).join(", ")}.
 `);
 for (const { effect, rows } of run.groups as {
   effect: object;
@@ -77,6 +83,33 @@ WER (%) on complete pairs. Counts are edits / reference words. Changes in percen
     );
   }
   console.log();
+  if (c.paced) {
+    console.log(
+      "| Arm | Peak backlog (ms) | Worst case p95 window lag (ms) | Worst feed slip (ms) |\n|---|---:|---:|---:|",
+    );
+    for (const k of cells) {
+      const samples = rows.map((r) => r.results[k]).filter(Boolean);
+      function peak(key: string) {
+        const values = samples
+          .map((s) => (s as unknown as Record<string, number>)[key])
+          .filter(Number.isFinite);
+        return values.length ? num(Math.max(...values)) : "—";
+      }
+      console.log(
+        "| " +
+          [
+            k,
+            peak("peakBacklogMs"),
+            peak("p95WindowLagMs"),
+            peak("maxFeedSlipMs"),
+          ].join(" | ") +
+          " |",
+      );
+    }
+    console.log(
+      "\nThe phase 1 worker has no commit events. Window lag is measured at decoder completion.\n",
+    );
+  }
 }
 if (run.profiles.length) {
   console.log(

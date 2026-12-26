@@ -225,3 +225,28 @@ test("scheduled blocks match offline PCM including lead-in, seed and drain", () 
   ]);
   assert.throws(() => windows(1, 1000, 1000));
 });
+test("published diagnostic regenerates without a model", () => {
+  const report = execFileSync(
+    process.execPath,
+    ["src/markdown.ts", "reports/tiny.json"],
+    { encoding: "utf8" },
+  );
+  assert.equal(report, readFileSync("reports/tiny.md", "utf8"));
+});
+test("privacy and missing labels in a failed report", () => {
+  const file = temp() + "/failure.json";
+  writeFileSync(
+    file,
+    JSON.stringify({
+      task: "speech-transcription",
+      schemaVersion: 1,
+      status: "unsupported",
+      stage: "configuration",
+      context: "privatehint",
+    }),
+  );
+  const report = execFileSync(process.execPath, ["src/markdown.ts", file], {
+    encoding: "utf8",
+  });
+  assert.ok(report.includes("unsupported") && !report.includes("privatehint"));
+});

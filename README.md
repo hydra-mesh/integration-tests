@@ -87,3 +87,7 @@ Missing public controls limit experiments. Audio fusion needs a supported resolv
 Version 1 JSON uses a UUID, UTC date, task, runner and dependency revisions, config with dataset pins, runtime, requested and observed backend, load, hardware class, starts, groups, profiles and status. Atomic checkpoints under runs/ remain interrupted until completion. A failed stage exits nonzero. Inspect failures and incomplete rows before comparing. Keep private datasets outside Git. Only publish reviewed public summaries and counts. No telemetry, audio, prompts, device identifiers or transcripts belong in the index. Keep historical and native evidence in separate collections.
 
 For a peer-network experiment use the same catalog and hash checks with peer-frames (task network-frames). Dispatch verified binary input by kind and sequence instead of decoding WAV. Retain the same run envelope and per-case keys. Store bytes sent, delivered frames, drops and latency in results, omit speech scores and calculate paired loss rates. No plugin registry is required.
+
+## Verify a new data revision
+
+Run `npm run --silent verify -- ../bench-inputs` on a pinned checkout. It checks all embedded speech-transcription and audio-fusion datasets, exercises the synchronous mixer and prints the runner SHA and data pins. No model is downloaded. This verifies clock-pair's synchronous files only. Its repeated ppm drift scenario needs a separate clock experiment. The speech CLI rejects nonSpeech inputs. The command skips external datasets and unrelated tasks.

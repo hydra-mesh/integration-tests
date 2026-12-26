@@ -3,7 +3,8 @@ import { execFileSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { chromium } from "playwright-core";
 import { once } from "node:events";
-import { dataset, hash } from "./data.ts";
+import { inputs } from "./collection.ts";
+import { hash } from "./data.ts";
 import { config, plan } from "./config.ts";
 import { host, transcription } from "./host.ts";
 import { cells, score } from "./score.ts";
@@ -54,7 +55,8 @@ async function main() {
   for (const m of c.matrix) plan(c, m, "D");
   stage = "dataset";
   const counts = { nl: 0, en: 0 };
-  const examples = dataset(root, c.dataset).filter(
+  run.inputSource = root === undefined ? "package" : "local";
+  const examples = (await inputs(root, c.dataset)).filter(
     (x) =>
       x.split === c.split &&
       ++counts[x.language] <= (c.perLanguage ?? Infinity),

@@ -1,3 +1,4 @@
+import { embeddedAudio } from "./collection.ts";
 import { execFileSync } from "node:child_process";
 import { dataset, hash } from "./data.ts";
 import { fuse } from "./fuse.ts";
@@ -7,10 +8,10 @@ function git(...args: string[]) {
     stdio: ["ignore", "pipe", "ignore"],
   });
 }
-try {
+function* checkoutAudio() {
   const commit = git("rev-parse", "HEAD").toString().trim();
   const catalog = JSON.parse(git("show", "HEAD:catalog.json").toString());
-  const checked = [];
+
   for (const entry of catalog.datasets) {
     const b = git("show", "HEAD:" + entry.manifest);
     const { task, external } = JSON.parse(b.toString());
@@ -22,7 +23,14 @@ try {
       sha256: hash(b),
       commit,
     };
-    const cases = dataset(root, pin);
+    yield { pin, cases: dataset(root, pin) };
+  }
+}
+try {
+  const checked = [];
+  for await (const { pin, cases } of root === undefined
+    ? embeddedAudio()
+    : checkoutAudio()) {
     for (const { tracks } of cases) {
       const pcm = fuse(tracks, {}, { noise: 0, gain: 1, secondTrack: false });
       if (

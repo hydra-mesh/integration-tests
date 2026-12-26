@@ -250,3 +250,33 @@ test("privacy and missing labels in a failed report", () => {
   });
   assert.ok(report.includes("unsupported") && !report.includes("privatehint"));
 });
+test("every example resolves offline against the pinned benchmark-data package", async () => {
+  const { inputs, revision } = await import("../src/collection.ts");
+  const { readdirSync } = await import("node:fs");
+  for (const file of readdirSync("examples").filter((x) =>
+    x.endsWith(".json"),
+  )) {
+    const c = config.parse(
+      JSON.parse(readFileSync("examples/" + file, "utf8")),
+    );
+    assert.equal(c.dataset.commit, revision);
+    const rows = await inputs(undefined, c.dataset);
+    assert.ok(rows.some((x) => x.split === c.split));
+    if (c.dataset.id === "room-pair") assert.equal(rows[0].tracks.length, 2);
+    if (c.dataset.id === "fleurs-smoke") {
+      assert.deepEqual(
+        ["nl", "en"].map(
+          (lang) => rows.filter((x) => x.language === lang && x.ref).length,
+        ),
+        [4, 4],
+      );
+    }
+  }
+  for (const change of [
+    { commit: null },
+    { commit: "0".repeat(40) },
+    { sha256: "0".repeat(64) },
+  ]) {
+    await assert.rejects(inputs(undefined, { ...smoke.dataset, ...change }));
+  }
+});

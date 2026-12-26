@@ -2,7 +2,7 @@
   "dataset": {
     "id": "fleurs-smoke",
     "version": "1.0.0",
-    "commit": "7cda989cf66093f63bf5edc0386a76bc1dc09055",
+    "commit": "805d613e7e497877f7a71b7d07328904c1ea8410",
     "sha256": "fdfdfe1bbe45c0cb96ce50efa3b6b3d5ddb5c20995e22d074d5f924b314826b0"
   },
   "audioFusion": {
@@ -16,7 +16,7 @@
   },
   "matrix": [
     {
-      "secondTrack": true
+      "secondTrack": false
     }
   ],
   "model": "large-v3-turbo",

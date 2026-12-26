@@ -11,6 +11,7 @@
   "devDependencies": {
     "@huggingface/transformers": "4.3.1",
     "@hydra-mesh/audio-fusion": "https://codeload.github.com/hydra-mesh/audio-fusion/tar.gz/6daa4dc4feeca9144a597feb6b330b07e4ca9e2f",
+    "@hydra-mesh/benchmark-data": "github:hydra-mesh/benchmark-data#805d613e7e497877f7a71b7d07328904c1ea8410",
     "@hydra-mesh/device-profiler": "github:hydra-mesh/device-profiler#db0b7c611b1d6fe9c0fa213b931fc396cd3a56ed",
     "@types/node": "24.19.5",
     "playwright-core": "1.66.1",

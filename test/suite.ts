@@ -1,0 +1,210 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  mkdtempSync,
+  writeFileSync,
+  readFileSync,
+  symlinkSync,
+  mkdirSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { execFileSync } from "node:child_process";
+import { dataset, hash, wav } from "../src/data.ts";
+import { fuse } from "../src/fuse.ts";
+import { config, plan } from "../src/config.ts";
+import { calibration, checkpoint } from "../src/report.ts";
+import { score, normalize, summary } from "../src/score.ts";
+import smoke from "../examples/smoke.json" with { type: "json" };
+const temp = () => mkdtempSync(join(tmpdir(), "hydra-"));
+test("Unicode words, CER and minimum edits", () => {
+  assert.deepEqual(normalize("CAFE\u0301, één-two! 23"), [
+    "café",
+    "één",
+    "two",
+    "23",
+  ]);
+  assert.deepEqual(score("a b c", "a z c").words, {
+    s: 1,
+    d: 0,
+    i: 0,
+    e: 1,
+    n: 3,
+    rate: 100 / 3,
+  });
+  assert.equal(score("a b", "a").words?.d, 1);
+  assert.equal(score("a", "a b").words?.i, 1);
+  assert.equal(score("ab cd", "abcx").chars?.rate, 25);
+});
+test("silence and unavailable truth", () => {
+  assert.equal(score("", "a b").outputWords, 2);
+  assert.equal(score("", "a").words?.rate, null);
+  assert.equal(score(null, "a").words, null);
+});
+test("paired counts, language weights and interaction", () => {
+  const good = score("a", "a"),
+    bad = score("a", "b");
+  const nl = { language: "nl", results: { A: good, B: bad, C: bad, D: good } };
+  const more = {
+    language: "nl",
+    results: Object.fromEntries(
+      [..."ABCD"].map((k) => [k, score("a b c", "a b c")]),
+    ),
+  };
+  const [n, , m] = summary([
+    nl,
+    more,
+    { language: "nl", results: { A: bad } },
+    { language: "en", results: { A: bad, B: good, C: bad, D: good } },
+  ]);
+  assert.deepEqual(n.wer, [0, 25, 25, 0]);
+  assert.equal(n.interaction, -50);
+  assert.equal(m.delta, -50);
+  assert.equal(m.interaction, -25);
+  assert.ok("excluded" in n && n.excluded === 1);
+});
+test("zero, false, array replacement, unknown options and backends", () => {
+  const c = config.parse({
+    ...smoke,
+    profiler: { budgets: [10] },
+    matrix: [{ transcription: { timestamps: false } }],
+  });
+  assert.equal(plan(c, c.matrix[0], "D").decoder.timestamps, false);
+  assert.equal(plan(c, c.matrix[0], "D").audioFusion.suppression, 0);
+  assert.deepEqual(plan(c, c.matrix[0], "A").audioFusion, {});
+  assert.deepEqual(c.profiler.budgets, [10]);
+  for (const x of [
+    { backend: "webgpu" },
+    { transcription: { prompt: "do not send" } },
+    { audioFusion: { output: "separated" } },
+    { cache: true, paced: true },
+  ])
+    assert.throws(() => config.parse({ ...smoke, ...x }));
+});
+test("actual fusion preserves gap and final partial hop", () => {
+  const samples = Array.from(
+    { length: 733 },
+    (_, i) => 0.3 * Math.sin(i * 0.32),
+  );
+  for (const latencyMs of [0, 160, 400]) {
+    const pcm = fuse(
+      [
+        { start: 0, samples },
+        { start: 4807, samples },
+      ],
+      { latencyMs, suppression: 0 },
+      { gain: 1, noise: 0, secondTrack: false },
+    );
+    assert.equal(pcm.length, 5540);
+    assert.ok(pcm.slice(2000, 4000).every((x) => x === 0));
+    assert.ok(pcm.slice(-70).some((x) => Math.abs(x) > 0.01));
+  }
+});
+test("real files, tamper, traversal, symlink, lineage and pins", () => {
+  const root = temp(),
+    dir = join(root, "set");
+  mkdirSync(dir);
+  const b = Buffer.from(
+    "524946462600000057415645666d74201000000001000100803e0000007d00000200100064617461020000000040",
+    "hex",
+  );
+  assert.deepEqual(wav(b), [0.5]);
+  assert.throws(() => wav(b.subarray(0, -1)));
+  writeFileSync(dir + "/a", b);
+  writeFileSync(root + "/outside", b);
+  symlinkSync(root + "/outside", dir + "/link");
+  const identity = { id: "fixture", version: "1" };
+  const input = {
+    path: "a",
+    bytes: b.length,
+    sha256: hash(b),
+    startSample: 1,
+    sampleRateHz: 16000,
+  };
+  const item = {
+    id: "x",
+    origins: ["x"],
+    inputs: [input],
+    language: "nl",
+    reference: null,
+    split: "tuning",
+  };
+  writeFileSync(
+    root + "/catalog.json",
+    JSON.stringify({
+      schemaVersion: 1,
+      datasets: [{ ...identity, manifest: "set/m" }],
+    }),
+  );
+  function load(cases = [item]) {
+    const raw = JSON.stringify({
+      ...identity,
+      schemaVersion: 1,
+      task: "speech-transcription",
+      cases,
+    });
+    writeFileSync(dir + "/m", raw);
+    return dataset(root, { ...identity, commit: null, sha256: hash(raw) });
+  }
+  assert.equal(load()[0].tracks[0].start, 1);
+  assert.throws(() => load([item, { ...item, id: "y", split: "evaluation" }]));
+  for (const path of [dir + "/a", "../outside", "link", "C:\\data"])
+    assert.throws(() => load([{ ...item, inputs: [{ ...input, path }] }]));
+  writeFileSync(dir + "/a", Buffer.alloc(b.length));
+  assert.throws(() => load(), /integrity/);
+  assert.throws(
+    () => dataset(root, { ...identity, commit: null, sha256: "0".repeat(64) }),
+    /manifest/,
+  );
+});
+test("checkpoint survives interrupted replacement", () => {
+  const path = temp() + "/run";
+  checkpoint(path, { status: "interrupted", completed: 3 });
+  writeFileSync(path + ".tmp", "{");
+  assert.equal(JSON.parse(readFileSync(path, "utf8")).completed, 3);
+});
+test("CLI rejects a missing backend before fetching assets", () => {
+  const dir = temp();
+  writeFileSync(
+    dir + "/config",
+    JSON.stringify({ ...smoke, backend: "webgpu" }),
+  );
+  const script = join(process.cwd(), "src/run.ts");
+  execFileSync("git", ["init", "-q"], { cwd: dir });
+  execFileSync(
+    "git",
+    [
+      "-c",
+      "user.name=test",
+      "-c",
+      "user.email=test@example.org",
+      "commit",
+      "-qm",
+      "fixture",
+      "--allow-empty",
+    ],
+    { cwd: dir },
+  );
+  try {
+    execFileSync(process.execPath, [script, "config", dir], {
+      cwd: dir,
+      stdio: "pipe",
+    });
+    assert.fail();
+  } catch (e: any) {
+    const path = e.stdout.toString().trim();
+    assert.equal(
+      JSON.parse(readFileSync(join(dir, path), "utf8")).status,
+      "unsupported",
+    );
+  }
+});
+test("signed prediction error and false admission", () => {
+  assert.deepEqual(calibration(0.75, 1.25), {
+    predicted: 0.75,
+    actual: 1.25,
+    error: -0.5,
+    absolute: 0.5,
+    falseRealtime: true,
+  });
+});

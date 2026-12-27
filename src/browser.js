@@ -9,18 +9,36 @@ let worker,
   cache = new Map();
 function request(payload) {
   return new Promise((resolve, reject) => {
-    const timer = setTimeout(() => reject(Error("timeout")), 240000);
-    worker.onerror = () => {
+    const target = worker;
+    if (!target) return reject(Error("worker unavailable"));
+    const timer = setTimeout(() => fail(Error("timeout")), 240000);
+    function detach() {
       clearTimeout(timer);
-      reject(Error("worker"));
+      target.onmessage = target.onerror = target.onmessageerror = null;
+    }
+    // The adapter does not tag replies. Never reuse a worker that might
+    // still deliver an earlier target's transcript.
+    function fail(error) {
+      detach();
+      target.terminate();
+      if (worker === target) worker = undefined;
+      reject(error);
+    }
+    target.onerror = () => fail(Error("worker"));
+    target.onmessageerror = () => fail(Error("worker messageerror"));
+    target.onmessage = ({ data }) => {
+      if (data?.progress !== undefined) return;
+      if (data?.error)
+        return fail(Error("adapter " + String(data.error).slice(0, 120)));
+      if (data?.value === undefined) return fail(Error("invalid worker reply"));
+      detach();
+      resolve(data);
     };
-    worker.onmessage = ({ data }) => {
-      if (data.progress !== undefined) return;
-      clearTimeout(timer);
-      if (data.error) reject(Error("adapter " + data.error.slice(0, 120)));
-      else resolve(data);
-    };
-    worker.postMessage(payload);
+    try {
+      target.postMessage(payload);
+    } catch (error) {
+      fail(error);
+    }
   });
 }
 window.api = {

@@ -10,7 +10,7 @@
   },
   "devDependencies": {
     "@huggingface/transformers": "4.3.1",
-    "@hydra-mesh/audio-fusion": "https://codeload.github.com/hydra-mesh/audio-fusion/tar.gz/afb5a8078049d8eb3b61e6d990ebbc894f0ece67",
+    "@hydra-mesh/audio-fusion": "https://codeload.github.com/hydra-mesh/audio-fusion/tar.gz/32365a89b37ae8d85b126243de12d1dc7233d749",
     "@hydra-mesh/benchmark-data": "github:hydra-mesh/benchmark-data#805d613e7e497877f7a71b7d07328904c1ea8410",
     "@hydra-mesh/device-profiler": "github:hydra-mesh/device-profiler#db0b7c611b1d6fe9c0fa213b931fc396cd3a56ed",
     "@types/node": "24.19.5",

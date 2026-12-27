@@ -144,15 +144,15 @@ async function main() {
       for (const cell of cells) {
         const settings = plan(c, effect, cell);
         const { timestamps } = settings.decoder;
-        stage = "model";
-        if (active !== timestamps) {
-          const start = await call("start", { model: c.model, timestamps });
-          if (start.revision !== revision) throw Error();
-          starts.push(start);
-          active = timestamps;
-          save();
-        }
         for (const [i, x] of examples.entries()) {
+          stage = "model";
+          if (active !== timestamps) {
+            const start = await call("start", { model: c.model, timestamps });
+            if (start.revision !== revision) throw Error();
+            starts.push(start);
+            active = timestamps;
+            save();
+          }
           stage = "inference";
           try {
             await call("input", { tracks: x.tracks, language: x.language });
@@ -232,8 +232,11 @@ async function main() {
             failures.push({ stage, cell, i });
             if (stage !== "profile") {
               group.summary = comparison(group.rows);
-              throw Error();
+              throw error;
             }
+            // A failed probe may leave an untagged reply in flight. Start
+            // fresh even when the next target uses the same decoder mode.
+            active = undefined;
           }
           group.summary = comparison(group.rows);
           save();

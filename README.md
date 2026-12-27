@@ -27,8 +27,10 @@ npm run chain -- examples/profile.json
 npm run chain -- examples/turbo.json
 npm run chain -- examples/sweep.json
 npm run chain -- examples/paired.json
+npm run chain -- examples/paired-filters.json
 ```
 
+- [Filter comparison](examples/paired-filters.json) tries mask, hybrid with shared boost disabled and hybrid with a shorter hold on the same corrected pair inputs.
 - [Paired](examples/paired.json) measures two simultaneous voices per language with an input sensitivity mismatch and the same mismatch corrected in the experimental fusion arms.
 - [Profile](examples/profile.json) adds three warm sustained trials before continuing the matrix.
 - [Turbo](examples/turbo.json) selects multilingual Whisper Large V3 Turbo Q8, first case per language. This is separate from full Large V3. There is no automatic model or backend fallback.
@@ -79,7 +81,7 @@ The strict [configuration](src/config.ts) accepts empty objects. Each matrix row
 | C | Library defaults | Overrides |
 | D | Overrides | Overrides |
 
-[Speech fusion](https://github.com/hydra-mesh/audio-fusion/blob/afb5a8078049d8eb3b61e6d990ebbc894f0ece67/docs/SPEECH.md) receives only requested options. The public resolveSpeechOptions helper validates merged settings and fills defaults for logging. Empty options produce mixed output, latency 160 ms, suppression 0.8 and dominance 3. Test highpassHz, suppression, inputGainDb, dominance, overlapHoldMs and latencyMs (whole 20 ms hops). With paired references, select separated output and mask or hybrid separation. Hybrid supports hybridMaxGain and hybridPowerLimit. The runner aligns by sample index, pads partial frames, advances through gaps, checks every returned timestamp and drains the latency and final analysis hop. Only the original timeline is scored.
+[Speech fusion](https://github.com/hydra-mesh/audio-fusion/blob/32365a89b37ae8d85b126243de12d1dc7233d749/docs/SPEECH.md) receives only requested options. The public resolveSpeechOptions helper validates merged settings and fills defaults for logging. Empty options produce mixed output, latency 160 ms, suppression 0.8 and dominance 3. Test highpassHz, suppression, inputGainDb, dominance, overlapHoldMs and latencyMs (whole 20 ms hops). With paired references, select separated output and mask or hybrid separation. Hybrid supports hybridMaxGain and hybridPowerLimit. The runner aligns by sample index, pads partial frames, advances through gaps, checks every returned timestamp and drains the latency and final analysis hop. Only the original timeline is scored.
 
 Input effects are separate from library overrides. Gain multiplies samples, noise adds uniform amplitude with a fixed seed of 42 and samples clamp to ±1. secondTrack adds a copy of the first input at 65% gain delayed by 128 samples. This exercises multi-source processing without claiming physical microphone diversity. The room example instead uses both supplied tracks.
 

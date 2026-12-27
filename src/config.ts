@@ -1,5 +1,18 @@
 import { z } from "zod";
+import { resolveSpeechOptions } from "@hydra-mesh/audio-fusion";
+const gains = z.record(
+  z.string().regex(/^(0|[1-9]\d*)$/),
+  z.number().min(-18).max(18),
+);
 const fusion = z.strictObject({
+  output: z.enum(["mixed", "separated"]).optional(),
+  separation: z.enum(["mask", "hybrid"]).optional(),
+  highpassHz: z.number().optional(),
+  inputGainDb: gains.optional(),
+  dominance: z.number().optional(),
+  overlapHoldMs: z.number().optional(),
+  hybridMaxGain: z.number().optional(),
+  hybridPowerLimit: z.number().optional(),
   suppression: z.number().min(0).max(1).optional(),
   latencyMs: z.int().min(0).max(2000).multipleOf(20).optional(),
 });
@@ -34,6 +47,7 @@ export const config = z
     matrix: z
       .array(
         z.strictObject({
+          captureGainDb: gains.optional(),
           gain: z.number().min(0).default(1),
           noise: z.number().min(0).max(1).default(0),
           secondTrack: z.boolean().default(false),
@@ -43,9 +57,26 @@ export const config = z
       )
       .min(1)
       .prefault([{}]),
+    paired: z.boolean().default(false),
     cache: z.boolean().default(false),
     paced: z.boolean().default(false),
   })
+  .refine(
+    (c) =>
+      c.matrix.every((row) => {
+        if (c.paired && row.secondTrack) return false;
+        try {
+          const opts = resolveSpeechOptions({
+            ...c.audioFusion,
+            ...row.audioFusion,
+          });
+          return opts.output !== "separated" || c.paired;
+        } catch {
+          return false;
+        }
+      }),
+    "Invalid speech settings or missing paired reference",
+  )
   .refine(
     (c) =>
       !(

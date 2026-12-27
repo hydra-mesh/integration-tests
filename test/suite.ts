@@ -280,3 +280,82 @@ test("every example resolves offline against the pinned benchmark-data package",
     await assert.rejects(inputs(undefined, { ...smoke.dataset, ...change }));
   }
 });
+
+test("paired runs validate the merged speech options and microphone IDs", () => {
+  const base = {
+    ...smoke,
+    paired: true,
+    audioFusion: { output: "separated", separation: "hybrid" },
+    matrix: [
+      {
+        audioFusion: {
+          highpassHz: 0,
+          overlapHoldMs: 0,
+          hybridMaxGain: 2,
+          inputGainDb: { "1": 6 },
+        },
+      },
+    ],
+  };
+  const parsed = config.parse(base);
+  assert.equal(
+    plan(parsed, parsed.matrix[0], "D").audioFusion.overlapHoldMs,
+    0,
+  );
+  assert.deepEqual(plan(parsed, parsed.matrix[0], "C").audioFusion, {});
+  for (const row of [
+    { secondTrack: true },
+    { captureGainDb: { "01": 1 } },
+    { captureGainDb: { "1": 20 } },
+    { audioFusion: { overlapHoldMs: 5 } },
+    { audioFusion: { highpassHz: 500 } },
+    { audioFusion: { output: "mixed" } },
+  ]) {
+    assert.throws(() => config.parse({ ...base, matrix: [row] }));
+  }
+  assert.throws(
+    () =>
+      fuse(
+        [{ start: 0, samples: [0] }],
+        { inputGainDb: { "1": 6 } },
+        { gain: 1, noise: 0, secondTrack: false },
+      ),
+    /unknown microphone/,
+  );
+});
+
+test("paired fusion preserves the common timeline and routes the selected voice", () => {
+  const tracks = [300, 700].map((hz) => ({
+    start: 0,
+    samples: Array.from(
+      { length: 6421 },
+      (_, i) => 0.15 * Math.sin((2 * Math.PI * hz * i) / 16000),
+    ),
+  }));
+  const opts = { output: "separated", separation: "hybrid" } as const;
+  const effect = { gain: 1, noise: 0, secondTrack: false };
+  assert.throws(() => fuse(tracks, opts, effect), /missing target/);
+  const [a, b] = [0, 1].map((focus) =>
+    fuse(tracks, opts, { ...effect, focus }),
+  );
+  assert.equal(a.length, 6421);
+  assert.equal(b.length, a.length);
+  const power = (pcm: Float32Array, hz: number) =>
+    Math.abs(
+      pcm.reduce(
+        (s, v, i) => s + v * Math.sin((2 * Math.PI * hz * i) / 16000),
+        0,
+      ),
+    );
+  assert.ok(power(a, 300) > power(a, 700));
+  assert.ok(power(b, 700) > power(b, 300));
+  const db = 20 * Math.log10(2);
+  assert.deepEqual(
+    fuse(
+      tracks,
+      { ...opts, inputGainDb: { "1": db } },
+      { ...effect, focus: 1, captureGainDb: { "1": -db } },
+    ),
+    b,
+  );
+});

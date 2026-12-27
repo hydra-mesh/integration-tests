@@ -48,6 +48,27 @@ WER (%) on complete pairs. Counts are edits / reference words. Changes in percen
         " |",
     );
   }
+  if (c.paired) {
+    console.log(
+      "\nExclusive reference hits per target, across the full clip. Lower seat level is microphone 1. Mixed output is scored against each reference separately.\n",
+    );
+    console.log(
+      "| Language | Target | A | B | C | D |\n|---|---|---:|---:|---:|---:|",
+    );
+    for (const row of rows) {
+      const values = cells.map((k) => {
+        const count = row.results[k]?.exclusive;
+        return count ? count.hits + "/" + count.total : "—";
+      });
+      console.log(
+        "| " +
+          [row.language, row.focus === 1 ? "1 (quiet)" : "0", ...values].join(
+            " | ",
+          ) +
+          " |",
+      );
+    }
+  }
   console.log(
     "\n| Arm | Fusion overrides | Decoder overrides | CER (%) | RTF | Timed cases | Output words |\n|---|---|---|---:|---:|---:|---:|",
   );

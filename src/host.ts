@@ -64,7 +64,7 @@ export function host(model: string) {
       ),
     ],
   ]);
-  for (const name of ["index", "speech"])
+  for (const name of ["index", "speech", "hybrid"])
     files.set(
       "/" + name + ".js",
       "node_modules/@hydra-mesh/audio-fusion/dist/" + name + ".js",

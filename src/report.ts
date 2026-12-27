@@ -3,7 +3,14 @@ import { summary, type score } from "./score.ts";
 export type Row = {
   key: string;
   language: string;
-  results: Record<string, ReturnType<typeof score> & { rtf: number | null }>;
+  focus?: number;
+  results: Record<
+    string,
+    ReturnType<typeof score> & {
+      rtf: number | null;
+      exclusive?: { hits: number; total: number };
+    }
+  >;
 };
 export function checkpoint(path: string, data: object) {
   writeFileSync(path + ".tmp", JSON.stringify(data, null, 2) + "\n", {

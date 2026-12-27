@@ -26,8 +26,10 @@ The [smoke config](examples/smoke.json) runs 32 real Chromium inferences on eigh
 npm run chain -- examples/profile.json
 npm run chain -- examples/turbo.json
 npm run chain -- examples/sweep.json
+npm run chain -- examples/paired.json
 ```
 
+- [Paired](examples/paired.json) measures two simultaneous voices per language with an input sensitivity mismatch and the same mismatch corrected in the experimental fusion arms.
 - [Profile](examples/profile.json) adds three warm sustained trials before continuing the matrix.
 - [Turbo](examples/turbo.json) selects multilingual Whisper Large V3 Turbo Q8, first case per language. This is separate from full Large V3. There is no automatic model or backend fallback.
 - [Sweep](examples/sweep.json) compares two input conditions with PCM reuse. The second also changes windowing. Interpret the decoder change as a bundle.
@@ -77,13 +79,42 @@ The strict [configuration](src/config.ts) accepts empty objects. Each matrix row
 | C | Library defaults | Overrides |
 | D | Overrides | Overrides |
 
-[Speech fusion](https://github.com/hydra-mesh/audio-fusion/blob/6daa4dc4feeca9144a597feb6b330b07e4ca9e2f/docs/SPEECH.md) receives only requested options. The pinned build's speechSettings resolves effective settings for logging. Empty options produce mixed output, latency 160 ms, suppression 0.8 and dominance 3. Test suppression from 0 to 1 or latency from 0 to 2000 ms in whole 20 ms hops. The runner aligns by sample index, pads partial frames, advances through gaps, checks every returned timestamp and drains the latency and final analysis hop. Only the original timeline is scored.
+[Speech fusion](https://github.com/hydra-mesh/audio-fusion/blob/afb5a8078049d8eb3b61e6d990ebbc894f0ece67/docs/SPEECH.md) receives only requested options. The public resolveSpeechOptions helper validates merged settings and fills defaults for logging. Empty options produce mixed output, latency 160 ms, suppression 0.8 and dominance 3. Test highpassHz, suppression, inputGainDb, dominance, overlapHoldMs and latencyMs (whole 20 ms hops). With paired references, select separated output and mask or hybrid separation. Hybrid supports hybridMaxGain and hybridPowerLimit. The runner aligns by sample index, pads partial frames, advances through gaps, checks every returned timestamp and drains the latency and final analysis hop. Only the original timeline is scored.
 
 Input effects are separate from library overrides. Gain multiplies samples, noise adds uniform amplitude with a fixed seed of 42 and samples clamp to ±1. secondTrack adds a copy of the first input at 65% gain delayed by 128 samples. This exercises multi-source processing without claiming physical microphone diversity. The room example instead uses both supplied tracks.
 
 [Transcription](https://github.com/hydra-mesh/transcription/blob/a891f583470084638c1050cd9057136f9eeac2f9/docs/INTEGRATION.md) has no production defaults. The explicit baseline uses Transformers.js 4.3.1 on one WASM thread, Q8, forced case language, greedy transcription, no hints, plain text, 30 s windows and zero overlap. The suite mirrors the pinned worker's model host locally and observes the options passed to its pipeline. Tiny alone substitutes a diagnostic model id and revision. Every inference checks language and return_timestamps. The worker returns text only. Segment mode changes decoding but exposes no commit stream. Window and overlap are runner policies. The runner concatenates window outputs and counts repeated words, with no reference-assisted stitching.
 
-Missing public controls limit experiments. Audio fusion needs a supported resolved-settings API and independent low-cut, gain and noise-floor controls for finer studies. Separated channels require an attribution policy. Transcription needs approved vocabulary/context, revision and effective-option reporting, timestamped commits and a streaming window policy. Device-profiler needs a public sustained work loop and effective active durations. Its timeBudgetMs is a bounded deadline (maximum 15 s), with no ASR predictor.
+Missing public controls limit experiments. Audio fusion has no independent noise-floor setting. Focus describes an input microphone and can change during real speech. Transcription needs approved vocabulary/context, revision and effective-option reporting, timestamped commits and a streaming window policy. Device-profiler needs a public sustained work loop and effective active durations. Its timeBudgetMs is a bounded deadline (maximum 15 s), with no ASR predictor.
+
+## Paired voices and unequal microphones
+
+Enable `paired: true` on an even number of single-track examples per
+language with nonempty references. The runner pairs consecutive examples
+within each language after filtering. It rebases the clips to 0 and
+500 ms and normalizes RMS to 0.065 and 0.032. Each microphone receives
+its own voice plus a copy of the other at 0.2 gain delayed 32 samples.
+This simulation has fixed seats, two microphones and no room response.
+It cannot be combined with secondTrack.
+
+Each matrix row may set `captureGainDb` by zero-based microphone ID.
+This scales the signal and added noise before clipping for all four arms.
+A separate `audioFusion.inputGainDb` map corrects known sensitivity offsets
+only in B and D. A matrix map replaces the entire corresponding top-level
+map. Both settings accept −18 to +18 dB. Avoid clipping. The paired example
+keeps the input at −6 dB for microphone 1 and compares uncorrected and
+corrected hybrid output across two rows. Compare B against B or D against
+D between rows to isolate calibration. A and C remain mixed controls.
+
+Each target gets a separate replay on the same timeline. Combined frames
+go to both targets. A split sends only the channel focused on the target
+microphone. No reference text reaches the browser. The cache key includes
+focus and settings. The report counts exact target words absent from the
+other reference, up to reference multiplicity. These hits include solo
+tails. WER against one target counts the other voice as insertions and
+can exceed 100%. Timing is per replay, not the cost of a shared live mixer.
+Scores are diagnostic. Do not infer identity or choose production defaults
+from this small set.
 
 ## Measurement protocol
 

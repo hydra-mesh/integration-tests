@@ -1,5 +1,5 @@
 import { fuse, blocks, windows as spans } from "./fuse.js";
-import { speechSettings } from "./speech.js";
+import { resolveSpeechOptions } from "./index.js";
 import { profileDevice } from "./profiler.js";
 const now = () => performance.now();
 let worker,
@@ -49,7 +49,7 @@ window.api = {
   },
   async measure({ key, plan, effect, cacheEnabled, paced }) {
     const { windowMs, overlapMs, timestamps } = plan.decoder;
-    const audioFusion = speechSettings(plan.audioFusion);
+    const audioFusion = resolveSpeechOptions(plan.audioFusion);
     const begin = now();
     const hit = cacheEnabled && cache.has(key);
     let pcm,

@@ -3,6 +3,7 @@ import { execFileSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { chromium } from "playwright-core";
 import { once } from "node:events";
+import { pairExamples, exclusiveHits } from "./pairs.ts";
 import { inputs } from "./collection.ts";
 import { hash } from "./data.ts";
 import { config, plan } from "./config.ts";
@@ -56,16 +57,33 @@ async function main() {
   stage = "dataset";
   const counts = { nl: 0, en: 0 };
   run.inputSource = root === undefined ? "package" : "local";
-  const examples = (await inputs(root, c.dataset)).filter(
+  const selected = (await inputs(root, c.dataset)).filter(
     (x) =>
       x.split === c.split &&
       ++counts[x.language] <= (c.perLanguage ?? Infinity),
   );
-  if (!examples.length) throw Error();
+  if (!selected.length) throw Error();
   stage = "configuration";
-  if (examples.some((e) => e.nonSpeech)) throw Error("unsupported");
+  if (selected.some((e) => e.nonSpeech)) throw Error("unsupported");
+  const examples = c.paired
+    ? pairExamples(selected)
+    : selected.map((x) => ({ ...x, focus: undefined, otherRef: undefined }));
   for (const effect of c.matrix) {
-    const { overlapMs, windowMs } = plan(c, effect, "D").decoder;
+    const {
+      audioFusion,
+      decoder: { overlapMs, windowMs },
+    } = plan(c, effect, "D");
+    for (const id of [
+      ...Object.keys(effect.captureGainDb ?? {}),
+      ...Object.keys(audioFusion.inputGainDb ?? {}),
+    ]) {
+      if (
+        examples.some(
+          (e) => Number(id) >= e.tracks.length + Number(effect.secondTrack),
+        )
+      )
+        throw Error("unknown microphone");
+    }
     if (
       overlapMs &&
       !examples.some((x) =>
@@ -83,8 +101,8 @@ async function main() {
   const groups = c.matrix.map((effect) => ({
     effect,
     rows: examples.map(
-      ({ key, language, content }) =>
-        ({ key, language, content, results: {} }) as Row,
+      ({ key, language, content, focus }) =>
+        ({ key, language, content, focus, results: {} }) as Row,
     ),
     summary: comparison(
       examples.map((x) => ({ language: x.language, key: x.key, results: {} })),
@@ -139,13 +157,18 @@ async function main() {
           try {
             await call("input", { tracks: x.tracks, language: x.language });
             const key = hash(
-              JSON.stringify([x.content, effect, settings.audioFusion]),
+              JSON.stringify([
+                x.content,
+                effect,
+                settings.audioFusion,
+                x.focus,
+              ]),
             );
             const measure = () =>
               call("measure", {
                 key,
                 plan: settings,
-                effect,
+                effect: { ...effect, focus: x.focus },
                 cacheEnabled: c.cache,
                 paced: c.paced,
               });
@@ -153,6 +176,9 @@ async function main() {
             run.observedBackend = "WASM";
             group.rows[i].results[cell] = {
               ...score(x.ref, text),
+              ...(x.otherRef !== undefined && x.ref !== null
+                ? { exclusive: exclusiveHits(x.ref, x.otherRef, text) }
+                : {}),
               ...details,
               settings,
               status: "ok",

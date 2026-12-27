@@ -29,9 +29,12 @@ jobs:
           const {manifest, requests, rows} = JSON.parse(readFileSync('serialization.json'))
           console.log('RUN', manifest.browser, requests, rows.length)
           if (rows.length !== 216 || new Set(rows.map(r => r.id)).size !== 6) throw Error('Incomplete experiment')
+          const rolls = rows.filter(r => r.id === 'nl-3')
+          if (rolls.length !== 36 || rolls.some(r => typeof r.roll18 !== 'boolean')) throw Error('Missing number audit')
+          for (const r of rolls) console.log('ROLL', r.arm, +r.roll18)
           for (const r of rows) console.log('SCORE',r.id,r.arm,r.n,r.e,r.s,r.d,r.i,r.dominant.hits,r.dominant.total,r.quiet.hits,r.quiet.total,+r.phrase,+r.tail,r.trigrams,r.samples.join(','))
           JS
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: serialization-counts
           path: serialization.json

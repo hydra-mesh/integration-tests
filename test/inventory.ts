@@ -4,14 +4,14 @@ import { inventory } from "../src/inventory.ts";
 
 test("offline catalog counts include external metadata and every version", async () => {
   const { rows, collection, chain } = await inventory();
-  assert.equal(rows.length, 40);
-  assert.equal(collection.embedded, 84);
+  assert.equal(rows.length, 41);
+  assert.equal(collection.embedded, 92);
   assert.deepEqual(collection.splits, {
     smoke: 92,
     tuning: 377,
-    evaluation: 3142,
+    evaluation: 3150,
   });
-  assert.equal(collection.cases, 3611);
+  assert.equal(collection.cases, 3619);
   assert.deepEqual(chain.sharedReferenceHashes, {
     acrossSplits: 1,
     includingEvaluation: 0,

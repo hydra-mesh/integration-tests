@@ -8,6 +8,8 @@
 
 Use this repository to try ideas quickly and measure their effects. Keep the product code in the libraries. For earlier results, use the revisions recorded in each report.
 
+[Joint inventory and development plan](ROADMAP.md) · [Tracking issue](https://github.com/hydra-mesh/integration-tests/issues/1)
+
 Compare local Hydra pipelines on the same recordings. [Reference runs](reports/README.md) include raw counts and separate quality and speed tables. These are phase 1 experiments. The libraries own their defaults. The application and workload scheduler choose devices, headroom and allowed real-time factor (RTF).
 
 ## Run locally
@@ -19,7 +21,7 @@ npm ci
 npm test
 ```
 
-This type-checks the runner and exercises real speech fusion, local fixtures, scoring and failures. CI resolves every example against the embedded recordings in the pinned [benchmark-data package](https://github.com/hydra-mesh/benchmark-data/tree/c3be62fdcfc165cc8016e795e46d56112cc2d132). It needs no model weights, GPU or browser. npm installs the browser runtime and builds the pinned device profiler. The npm configuration skips optional native ONNX downloads.
+This type-checks the runner and exercises real speech fusion, local fixtures, scoring and failures. CI resolves every example against the embedded recordings in the pinned [benchmark-data package](https://github.com/hydra-mesh/benchmark-data/tree/106649f279041915a14e00058aed0d74385bf4a0). It needs no model weights, GPU or browser. npm installs the browser runtime and builds the pinned device profiler. The npm configuration skips optional native ONNX downloads.
 
 For real inference install Chromium and curl. Set `CHROMIUM` to an absolute executable path if it differs from `/usr/bin/chromium`. All examples use the package installed by npm ci. Its validateDataset API checks the requested version, manifest hash and files offline. The runner also checks that the configured data commit matches the package pin.
 
@@ -65,7 +67,7 @@ Pass a root containing catalog.json to replay a historical checkout, use already
 
 ```sh
 git clone https://github.com/hydra-mesh/benchmark-data.git ../bench-inputs
-git -C ../bench-inputs checkout --detach c3be62fdcfc165cc8016e795e46d56112cc2d132
+git -C ../bench-inputs checkout --detach 106649f279041915a14e00058aed0d74385bf4a0
 npm run chain -- examples/smoke.json ../bench-inputs
 ```
 
@@ -151,3 +153,9 @@ Run `node src/inventory.ts` for offline catalog coverage and repeated reference 
 Run `npm run chain -- examples/paired-baseline.json` for the [joint investigation](https://github.com/hydra-mesh/integration-tests/issues/1). A and C always use default mixed speech. In B and D, a paired matrix row may set `control` to `microphone` (target microphone including bleed) or `equal` (mean of all captured microphones with silence in gaps). Both bypass speech processing and exclude fusion overrides. Other rows compare mixed, mask and hybrid with and without a known inverse gain. The two decoder modes share a single worker.
 
 In cache mode the page also reuses up to 256 recent transcripts within a loaded model, keyed by SHA-256 of exact Float32 window bytes, language and decoder settings. Each target is scored separately. Inspect windows for the digest, request audit and reuse flag. Reuse has no decoder time. Repeated cells are controls, never independent observations. Disable cache for timing and repeatability checks.
+
+## Overlap and streaming experiments
+
+Run `node src/ami.ts` to count intersecting reference words offline. Add `--seglst` for local utterance references normalized with the runner's Unicode tokenizer. Each clip has a separate time origin. Never send these reference texts to the decoder. [AMI Meeting Corpus](https://groups.inf.ed.ac.uk/ami/corpus/license.shtml), AMI Consortium, Carletta et al., CC BY 4.0. [Source and transformations](https://github.com/hydra-mesh/benchmark-data/tree/106649f/data/ami-overlap/1.0.0).
+
+Run `node --test test/timeline.ts` to exercise shared and simultaneous channels with real speech fusion blocks and a simulated decoder. [Replay](src/timeline.ts) stops at gaps and only confirms a time interval after all channels succeed. These tests are separate from the paired quality runner. They do not measure live Whisper latency.

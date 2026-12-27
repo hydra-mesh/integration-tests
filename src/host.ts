@@ -10,7 +10,7 @@ import { dirname, basename } from "node:path";
 import { stripTypeScriptTypes } from "node:module";
 import { execFileSync } from "node:child_process";
 import { hash } from "./data.ts";
-export const transcription = "a891f583470084638c1050cd9057136f9eeac2f9";
+export const transcription = "f4c34b595bcf23df4f4b2490357d98791ead292b";
 export function host(model: string) {
   const tiny = model === "tiny",
     folder = tiny ? "model" : "turbo";
@@ -36,23 +36,14 @@ export function host(model: string) {
     if (!existsSync(path) || hash(readFileSync(path)) !== digest) {
       const url =
         name === "worker.js"
-          ? `https://raw.githubusercontent.com/hydra-mesh/transcription/${transcription}/bench/worker.js`
+          ? `https://raw.githubusercontent.com/hydra-mesh/transcription/${transcription}/bench/integration-worker.js`
           : "https://huggingface.co/" + remote;
       execFileSync("curl", ["-fsSL", "--retry", "2", url, "-o", path]);
       if (hash(readFileSync(path)) !== digest) throw Error("digest");
     }
     files.set("/" + remote, path);
-    files.set("/" + remote.replace(revision, "main"), path);
   }
-  let worker = readFileSync(".cache/worker.js", "utf8")
-    .replace("'https://huggingface.co/'", "self.location.origin+'/'")
-    .replace("let infer", "let audit; let infer")
-    .replace("await pipe(pcm, {", "await pipe(pcm, audit = {")
-    .replace("{ value, webnn, ms", "{ value, audit, webnn, ms");
-  if (tiny)
-    worker = worker
-      .replace(/const id = .+/, `const id = '${repo}'`)
-      .replace("3b6257ad5e67aa523c7c07f4fea04d445eecc4a6", revision);
+  const worker = readFileSync(".cache/worker.js", "utf8");
   const js = new Map([
     ["/worker.js", worker],
     ["/browser.js", readFileSync("src/browser.js", "utf8")],

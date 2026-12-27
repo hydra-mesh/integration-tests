@@ -13,9 +13,13 @@ export function* blocks(
     secondTrack: boolean;
     captureGainDb?: Record<string, number>;
     focus?: number;
+    control?: "microphone" | "equal";
   },
 ) {
-  const settings = resolveSpeechOptions(options);
+  const { control, focus } = effect;
+  if (control !== undefined && control !== "microphone" && control !== "equal")
+    throw Error("unknown control");
+  const settings = resolveSpeechOptions(control ? {} : options);
   let seed = 42;
   const sources = tracks.map((t) => ({ ...t }));
   if (effect.secondTrack)
@@ -23,6 +27,11 @@ export function* blocks(
       start: tracks[0].start + 128,
       samples: tracks[0].samples.map((x) => x * 0.65),
     });
+  if (
+    control === "microphone" &&
+    (!Number.isInteger(focus) || !sources[focus!])
+  )
+    throw Error("missing target");
   if (
     settings.output === "separated" &&
     (sources.length < 2 ||
@@ -39,28 +48,51 @@ export function* blocks(
   const levels = sources.map(
     (_, i) => 10 ** ((effect.captureGainDb?.[i] ?? 0) / 20),
   );
-  const audio = createSpeechFusion(settings);
-  sources.forEach((_, i) => audio.addSource(String(i), 16000));
+  // Every arm consumes noise in frame, microphone, sample order, including
+  // microphones discarded by a single-channel control.
+  function capture({ start, samples }: Track, i: number, offset: number) {
+    if (offset + 320 <= start || offset >= start + samples.length) return;
+    return Float32Array.from({ length: 320 }, (_, j) => {
+      const x = samples[offset + j - start];
+      if (x === undefined) return 0;
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      return Math.max(
+        -1,
+        Math.min(
+          1,
+          (x * effect.gain + effect.noise * (seed / 2147483648 - 1)) *
+            levels[i],
+        ),
+      );
+    });
+  }
   const end = Math.max(...sources.map((t) => t.start + t.samples.length));
   const pcm = new Float32Array(end);
+  if (control) {
+    // Preserve the full recording clock. Missing microphones contribute zero
+    // to the fixed-weight mean, including in the partial first/last frames.
+    for (let at = 0; at < end; at += 320) {
+      const sum = new Float64Array(320);
+      sources.forEach((source, i) => {
+        const frame = capture(source, i, at);
+        if (!frame || (control === "microphone" && i !== focus)) return;
+        for (let j = 0; j < frame.length; j++) sum[j] += frame[j];
+      });
+      const written = Math.min(end, at + 320);
+      const divisor = control === "equal" ? sources.length : 1;
+      for (let j = at; j < written; j++) pcm[j] = sum[j - at] / divisor;
+      yield { pcm, written, at };
+    }
+    return pcm;
+  }
+  const audio = createSpeechFusion(settings);
+  sources.forEach((_, i) => audio.addSource(String(i), 16000));
   const latency = settings.latencyMs;
   let written = 0;
   for (let offset = 0; written < end; offset += 320) {
-    sources.forEach(({ start, samples }, i) => {
-      if (offset + 320 <= start || offset >= start + samples.length) return;
-      const frame = Float32Array.from({ length: 320 }, (_, j) => {
-        const x = samples[offset + j - start];
-        if (x === undefined) return 0;
-        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-        return Math.max(
-          -1,
-          Math.min(
-            1,
-            (x * effect.gain + effect.noise * (seed / 2147483648 - 1)) *
-              levels[i],
-          ),
-        );
-      });
+    sources.forEach((source, i) => {
+      const frame = capture(source, i, offset);
+      if (!frame) return;
       audio.pushFrame({
         id: String(i),
         seq: offset / 320,

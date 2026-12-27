@@ -1,0 +1,86 @@
+{
+  "dataset": {
+    "id": "fleurs-smoke",
+    "version": "1.0.0",
+    "commit": "c3be62fdcfc165cc8016e795e46d56112cc2d132",
+    "sha256": "fdfdfe1bbe45c0cb96ce50efa3b6b3d5ddb5c20995e22d074d5f924b314826b0"
+  },
+  "audioFusion": {},
+  "transcription": {
+    "timestamps": true
+  },
+  "profiler": {
+    "budgets": []
+  },
+  "matrix": [
+    {
+      "captureGainDb": {
+        "1": -6
+      },
+      "control": "microphone"
+    },
+    {
+      "captureGainDb": {
+        "1": -6
+      },
+      "control": "equal"
+    },
+    {
+      "captureGainDb": {
+        "1": -6
+      },
+      "audioFusion": {
+        "output": "mixed",
+        "inputGainDb": {
+          "1": 6
+        }
+      }
+    },
+    {
+      "captureGainDb": {
+        "1": -6
+      },
+      "audioFusion": {
+        "output": "separated",
+        "separation": "mask"
+      }
+    },
+    {
+      "captureGainDb": {
+        "1": -6
+      },
+      "audioFusion": {
+        "output": "separated",
+        "separation": "mask",
+        "inputGainDb": {
+          "1": 6
+        }
+      }
+    },
+    {
+      "captureGainDb": {
+        "1": -6
+      },
+      "audioFusion": {
+        "output": "separated",
+        "separation": "hybrid"
+      }
+    },
+    {
+      "captureGainDb": {
+        "1": -6
+      },
+      "audioFusion": {
+        "output": "separated",
+        "separation": "hybrid",
+        "inputGainDb": {
+          "1": 6
+        }
+      }
+    }
+  ],
+  "paired": true,
+  "perLanguage": 2,
+  "cache": true,
+  "model": "large-v3-turbo"
+}

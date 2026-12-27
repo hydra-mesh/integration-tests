@@ -40,6 +40,7 @@ function fixture() {
   runInNewContext(browser, {
     window,
     Worker: FakeWorker,
+    crypto,
     performance,
     setTimeout(fn: () => void) {
       timers.add(fn);
@@ -59,10 +60,11 @@ function fixture() {
     await ready;
     return worker;
   }
-  function measure() {
+  function measure(cacheEnabled = false, timestamps = false) {
     window.api.input({ tracks: [], language: "nl" });
     return window.api.measure({
-      plan: { audioFusion: {}, decoder: { timestamps: false } },
+      cacheEnabled,
+      plan: { audioFusion: {}, decoder: { timestamps } },
     });
   }
   return { start, measure, timers };
@@ -163,8 +165,29 @@ test("the CLI restarts after a failed warm probe before scoring the next case", 
     assert.equal(run.status, "partial");
     assert.deepEqual(run.failures, [{ stage: "profile", cell: "A", i: 0 }]);
     assert.equal(run.groups[0].rows[1].results.A.status, "ok");
-    assert.equal(run.starts.length, 3); // initial, recovery, timestamped
+    assert.equal(run.starts.length, 2); // initial, recovery (timestamps change per inference)
   } finally {
     unlinkSync(path);
   }
+});
+
+test("quality reuse never leaks between timestamp settings or worker loads", async () => {
+  const { start, measure } = fixture();
+  async function run(
+    worker: Awaited<ReturnType<typeof start>>,
+    timestamps: boolean,
+    value: string,
+  ) {
+    worker.postMessage = () =>
+      worker.send({
+        ...reply(value),
+        audit: { language: "nl", return_timestamps: timestamps },
+      });
+    return (await measure(true, timestamps)).text;
+  }
+  const w = await start();
+  assert.equal(await run(w, false, "plain"), "plain");
+  assert.equal(await run(w, false, "wrong"), "plain");
+  assert.equal(await run(w, true, "timed"), "timed");
+  assert.equal(await run(await start(), false, "new"), "new");
 });

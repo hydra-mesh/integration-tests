@@ -47,6 +47,7 @@ export const config = z
     matrix: z
       .array(
         z.strictObject({
+          control: z.enum(["microphone", "equal"]).optional(),
           captureGainDb: gains.optional(),
           gain: z.number().min(0).default(1),
           noise: z.number().min(0).max(1).default(0),
@@ -65,6 +66,11 @@ export const config = z
     (c) =>
       c.matrix.every((row) => {
         if (c.paired && row.secondTrack) return false;
+        if (
+          row.control &&
+          (!c.paired || row.audioFusion || Object.keys(c.audioFusion).length)
+        )
+          return false;
         try {
           const opts = resolveSpeechOptions({
             ...c.audioFusion,
@@ -99,5 +105,10 @@ export function plan(c: Config, m: Config["matrix"][number], cell: string) {
     ...transcription,
   };
   if (decoder.overlapMs >= decoder.windowMs) throw Error("unsupported");
-  return { audioFusion, transcription, decoder };
+  return {
+    audioFusion,
+    transcription,
+    decoder,
+    ...("BD".includes(cell) && m.control ? { control: m.control } : {}),
+  };
 }

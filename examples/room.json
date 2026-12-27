@@ -2,7 +2,7 @@
   "dataset": {
     "id": "room-pair",
     "version": "1.0.0",
-    "commit": "805d613e7e497877f7a71b7d07328904c1ea8410",
+    "commit": "c3be62fdcfc165cc8016e795e46d56112cc2d132",
     "sha256": "8985dfe0ff1d01db8a6ab83a2178a97a72bcc1db322222905bc14bbc3c6e91ff"
   },
   "audioFusion": {

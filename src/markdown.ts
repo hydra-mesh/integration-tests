@@ -79,7 +79,11 @@ WER (%) on complete pairs. Counts are edits / reference words. Changes in percen
       .map((r) => r.results[k])
       .filter(Boolean) as (Row["results"][string] & {
       samples: number;
-      settings: { audioFusion: object; transcription: object };
+      settings: {
+        control?: string;
+        audioFusion: object;
+        transcription: object;
+      };
     })[];
     const timed = ok.filter((x) => x.rtf !== null);
     const time = timed.reduce((n, x) => n + x.samples, 0);
@@ -91,7 +95,9 @@ WER (%) on complete pairs. Counts are edits / reference words. Changes in percen
       "| " +
         [
           k,
-          JSON.stringify(ok[0]?.settings.audioFusion),
+          JSON.stringify(
+            ok[0]?.settings.control ?? ok[0]?.settings.audioFusion,
+          ),
           JSON.stringify(ok[0]?.settings.transcription),
           num(n ? (100 * chars.reduce((a, x) => a + x.e, 0)) / n : null),
           num(

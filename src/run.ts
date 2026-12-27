@@ -146,7 +146,7 @@ async function main() {
         const { timestamps } = settings.decoder;
         for (const [i, x] of examples.entries()) {
           stage = "model";
-          if (active !== timestamps) {
+          if (active === undefined) {
             const start = await call("start", { model: c.model, timestamps });
             if (start.revision !== revision) throw Error();
             starts.push(start);
@@ -161,6 +161,7 @@ async function main() {
                 x.content,
                 effect,
                 settings.audioFusion,
+                settings.control,
                 x.focus,
               ]),
             );
@@ -168,7 +169,11 @@ async function main() {
               call("measure", {
                 key,
                 plan: settings,
-                effect: { ...effect, focus: x.focus },
+                effect: {
+                  ...effect,
+                  control: settings.control,
+                  focus: x.focus,
+                },
                 cacheEnabled: c.cache,
                 paced: c.paced,
               });

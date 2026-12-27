@@ -2,6 +2,7 @@ import { fuse, blocks, windows as spans } from "./fuse.js";
 import { resolveSpeechOptions } from "./index.js";
 import { profileDevice } from "./profiler.js";
 const now = () => performance.now();
+const transcripts = new Map();
 let worker,
   settings,
   tracks,
@@ -11,7 +12,7 @@ function request(payload) {
   return new Promise((resolve, reject) => {
     const target = worker;
     if (!target) return reject(Error("worker unavailable"));
-    const timer = setTimeout(() => fail(Error("timeout")), 240000);
+    const timer = setTimeout(() => fail(Error("timeout")), 600000);
     function detach() {
       clearTimeout(timer);
       target.onmessage = target.onerror = target.onmessageerror = null;
@@ -44,6 +45,7 @@ function request(payload) {
 window.api = {
   async start({ model, timestamps }) {
     worker?.terminate();
+    transcripts.clear();
     worker = new Worker("./worker.js", { type: "module" });
     settings = {
       engine: "transformers",
@@ -67,7 +69,9 @@ window.api = {
   },
   async measure({ key, plan, effect, cacheEnabled, paced }) {
     const { windowMs, overlapMs, timestamps } = plan.decoder;
-    const audioFusion = resolveSpeechOptions(plan.audioFusion);
+    const audioFusion = plan.control
+      ? null
+      : resolveSpeechOptions(plan.audioFusion);
     const begin = now();
     const hit = cacheEnabled && cache.has(key);
     let pcm,
@@ -83,15 +87,39 @@ window.api = {
       failure;
     async function decode({ at, end }) {
       const t = now();
-      const r = await request({ pcm: pcm.slice(at, end), language });
+      const input = pcm.slice(at, end);
+      // Only quality runs may share identical decodes, never profiling or paced runs.
+      const pcmHash = cacheEnabled
+        ? Array.from(
+            new Uint8Array(await crypto.subtle.digest("SHA-256", input)),
+            (byte) => byte.toString(16).padStart(2, "0"),
+          ).join("")
+        : null;
+      const identity = JSON.stringify([pcmHash, language, plan.decoder]);
+      const reused = cacheEnabled && transcripts.has(identity);
+      const r = reused
+        ? transcripts.get(identity)
+        : await request({ pcm: input, language, timestamps });
       busy += now() - t;
       if (
         r.audit?.return_timestamps !== timestamps ||
         r.audit.language !== language
       )
         throw Error("ignored");
+      if (cacheEnabled && !reused) {
+        if (transcripts.size >= 256)
+          transcripts.delete(transcripts.keys().next().value);
+        transcripts.set(identity, r);
+      }
       text.push(r.value);
-      windows.push({ startSample: at, endSample: end, ms: r.ms });
+      windows.push({
+        startSample: at,
+        endSample: end,
+        ms: reused ? null : r.ms,
+        pcmHash,
+        reused,
+        audit: r.audit,
+      });
       if (paced) {
         peakBacklogMs = Math.max(
           peakBacklogMs,

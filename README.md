@@ -11,7 +11,7 @@ npm ci
 npm test
 ```
 
-This type-checks the runner and exercises real speech fusion, local fixtures, scoring and failures. CI resolves every example against the embedded recordings in the pinned [benchmark-data package](https://github.com/hydra-mesh/benchmark-data/tree/805d613e7e497877f7a71b7d07328904c1ea8410). It needs no model weights, GPU or browser. npm installs the browser runtime and builds the pinned device profiler. The npm configuration skips optional native ONNX downloads.
+This type-checks the runner and exercises real speech fusion, local fixtures, scoring and failures. CI resolves every example against the embedded recordings in the pinned [benchmark-data package](https://github.com/hydra-mesh/benchmark-data/tree/c3be62fdcfc165cc8016e795e46d56112cc2d132). It needs no model weights, GPU or browser. npm installs the browser runtime and builds the pinned device profiler. The npm configuration skips optional native ONNX downloads.
 
 For real inference install Chromium and curl. Set `CHROMIUM` to an absolute executable path if it differs from `/usr/bin/chromium`. All examples use the package installed by npm ci. Its validateDataset API checks the requested version, manifest hash and files offline. The runner also checks that the configured data commit matches the package pin.
 
@@ -43,7 +43,7 @@ npm run chain -- examples/room.json
 npm run chain -- examples/silence.json
 ```
 
-Cold downloads beyond npm are about 43.6 MB for Tiny or 1.09 GB for Turbo, plus the small pinned [worker](https://github.com/hydra-mesh/transcription/blob/a891f583470084638c1050cd9057136f9eeac2f9/bench/worker.js). Allow several GB of RAM. [SHA-256 pins](assets.sha256) cover every download. A valid file in .cache is reused across runs. Startup measures worker initialization with local assets, including browser loading and session creation. The browser has a fresh origin each run. Its graph cache is best effort. Browser fetches stay on loopback. No native ASR or remote speech service runs.
+Cold downloads beyond npm are about 43.6 MB for Tiny or 1.09 GB for Turbo, plus the small pinned [worker](https://github.com/hydra-mesh/transcription/blob/f4c34b595bcf23df4f4b2490357d98791ead292b/bench/integration-worker.js). Allow several GB of RAM. [SHA-256 pins](assets.sha256) cover every download. A valid file in .cache is reused across runs. Startup measures worker initialization with local assets, including browser loading and session creation. The browser has a fresh origin each run. Its graph cache is best effort. Browser fetches stay on loopback. No native ASR or remote speech service runs.
 
 Each command prints a JSON path. To render a report, substitute the printed path below.
 
@@ -57,7 +57,7 @@ Pass a root containing catalog.json to replay a historical checkout, use already
 
 ```sh
 git clone https://github.com/hydra-mesh/benchmark-data.git ../bench-inputs
-git -C ../bench-inputs checkout --detach 805d613e7e497877f7a71b7d07328904c1ea8410
+git -C ../bench-inputs checkout --detach c3be62fdcfc165cc8016e795e46d56112cc2d132
 npm run chain -- examples/smoke.json ../bench-inputs
 ```
 
@@ -82,11 +82,11 @@ The strict [configuration](src/config.ts) accepts empty objects. Each matrix row
 | C | Library defaults | Overrides |
 | D | Overrides | Overrides |
 
-[Speech fusion](https://github.com/hydra-mesh/audio-fusion/blob/32365a89b37ae8d85b126243de12d1dc7233d749/docs/SPEECH.md) receives only requested options. The public resolveSpeechOptions helper validates merged settings and fills defaults for logging. Empty options produce mixed output, latency 160 ms, suppression 0.8 and dominance 3. Test highpassHz, suppression, inputGainDb, dominance, overlapHoldMs and latencyMs (whole 20 ms hops). With paired references, select separated output and mask or hybrid separation. Hybrid supports hybridMaxGain and hybridPowerLimit. The runner aligns by sample index, pads partial frames, advances through gaps, checks every returned timestamp and drains the latency and final analysis hop. Only the original timeline is scored.
+[Speech fusion](https://github.com/hydra-mesh/audio-fusion/blob/d6302ddbacf4a1f052a939f596370726829ceca5/docs/SPEECH.md) receives only requested options. The public resolveSpeechOptions helper validates merged settings and fills defaults for logging. Empty options produce mixed output, latency 160 ms, suppression 0.8 and dominance 3. Test highpassHz, suppression, inputGainDb, dominance, overlapHoldMs and latencyMs (whole 20 ms hops). With paired references, select separated output and mask or hybrid separation. Hybrid supports hybridMaxGain and hybridPowerLimit. The runner aligns by sample index, pads partial frames, advances through gaps, checks every returned timestamp and drains the latency and final analysis hop. Only the original timeline is scored.
 
 Input effects are separate from library overrides. Gain multiplies samples, noise adds uniform amplitude with a fixed seed of 42 and samples clamp to ±1. secondTrack adds a copy of the first input at 65% gain delayed by 128 samples. This exercises multi-source processing without claiming physical microphone diversity. The room example instead uses both supplied tracks.
 
-[Transcription](https://github.com/hydra-mesh/transcription/blob/a891f583470084638c1050cd9057136f9eeac2f9/docs/INTEGRATION.md) has no production defaults. The explicit baseline uses Transformers.js 4.3.1 on one WASM thread, Q8, forced case language, greedy transcription, no hints, plain text, 30 s windows and zero overlap. The suite mirrors the pinned worker's model host locally and observes the options passed to its pipeline. Tiny alone substitutes a diagnostic model id and revision. Every inference checks language and return_timestamps. The worker returns text only. Segment mode changes decoding but exposes no commit stream. Window and overlap are runner policies. The runner concatenates window outputs and counts repeated words, with no reference-assisted stitching.
+[Transcription](https://github.com/hydra-mesh/transcription/blob/f4c34b595bcf23df4f4b2490357d98791ead292b/bench/integration-worker.js) has no production defaults. The explicit baseline uses Transformers.js 4.3.1 on one WASM thread, Q8, forced case language, greedy transcription, no hints, plain text, 30 s windows and zero overlap. The host serves the unchanged worker with SHA-256 verified assets. One loaded model handles both timestamp modes. Every inference checks language and return_timestamps. The worker returns text only. Segment mode changes decoding but exposes no commit stream. Window and overlap are runner policies. The runner concatenates window outputs and counts repeated words, with no reference-assisted stitching.
 
 Missing public controls limit experiments. Audio fusion has no independent noise-floor setting. Focus describes an input microphone and can change during real speech. Transcription needs approved vocabulary/context, revision and effective-option reporting, timestamped commits and a streaming window policy. Device-profiler needs a public sustained work loop and effective active durations. Its timeBudgetMs is a bounded deadline (maximum 15 s), with no ASR predictor.
 
@@ -135,3 +135,11 @@ For a peer-network experiment use the same catalog and hash checks with peer-fra
 ## Verify a new data revision
 
 Run `npm run --silent verify` for the installed package or `npm run --silent verify -- ../bench-inputs` on a pinned checkout. It checks all embedded speech-transcription and audio-fusion datasets, exercises the synchronous mixer and prints the runner SHA and data pins. No model is downloaded. This verifies clock-pair's synchronous files only. Its repeated ppm drift scenario needs a separate clock experiment. The speech CLI rejects nonSpeech inputs. The command skips external datasets and unrelated tasks.
+
+## Joint baseline
+
+Run `node src/inventory.ts` for offline catalog coverage and repeated reference hashes. Counts describe rows, including derived recordings.
+
+Run `npm run chain -- examples/paired-baseline.json` for the [joint investigation](https://github.com/hydra-mesh/integration-tests/issues/1). A and C always use default mixed speech. In B and D, a paired matrix row may set `control` to `microphone` (target microphone including bleed) or `equal` (mean of all captured microphones with silence in gaps). Both bypass speech processing and exclude fusion overrides. Other rows compare mixed, mask and hybrid with and without a known inverse gain. The two decoder modes share a single worker.
+
+In cache mode the page also reuses up to 256 recent transcripts within a loaded model, keyed by SHA-256 of exact Float32 window bytes, language and decoder settings. Each target is scored separately. Inspect windows for the digest, request audit and reuse flag. Reuse has no decoder time. Repeated cells are controls, never independent observations. Disable cache for timing and repeatability checks.

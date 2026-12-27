@@ -1,5 +1,7 @@
 # Reference runs
 
+[Can silence protect short interruptions?](serialization.md) The six-scene experiment ran on GitHub Actions. The older checks below used the cloud host.
+
 Reviewed public counts from one Linux x64 cloud environment (quota equivalent to four CPUs, 16 GiB memory limit) in headless Chromium. No physical GPU was exposed through /dev/dri. No competing LLM was launched. Background activity such as dependency installation and builds was uncontrolled. The order was fixed. These smoke inputs have prior benchmark exposure. No historical or native measurements enter these tables.
 
 | Experiment | Results | Interpretation |

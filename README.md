@@ -8,7 +8,7 @@
 
 Use this repository to try ideas quickly and measure their effects. Keep the product code in the libraries. For earlier results, use the revisions recorded in each report.
 
-[Turbo results](reports/turbo-controls.md) · [Joint inventory and development plan](ROADMAP.md) · [Tracking issue](https://github.com/hydra-mesh/integration-tests/issues/1)
+[Interruption results](reports/serialization.md) · [Turbo results](reports/turbo-controls.md) · [Joint inventory and development plan](ROADMAP.md) · [Tracking issue](https://github.com/hydra-mesh/integration-tests/issues/1)
 
 Compare local Hydra pipelines on the same recordings. [Reference runs](reports/README.md) include raw counts and separate quality and speed tables. These are phase 1 experiments. The libraries own their defaults. The application and workload scheduler choose devices, headroom and allowed real-time factor (RTF).
 

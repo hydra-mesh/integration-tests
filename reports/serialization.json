@@ -1,0 +1,4188 @@
+{
+  "source": "https://github.com/hydra-mesh/integration-tests/actions/runs/52158770849",
+  "commit": "520da5b3bbff8089ecd52a81672a6cc337daf160",
+  "browser": "159.0.8154.58",
+  "requests": 231,
+  "scorer": "Minimum edits for one contiguous insertion of B into A after unicode-1 normalization",
+  "rows": [
+    {
+      "scene": "nl-0",
+      "arm": "mixed",
+      "referenceWords": 29,
+      "edits": 15,
+      "substitutions": 2,
+      "deletions": 13,
+      "insertions": 0,
+      "mainHits": 12,
+      "mainTotal": 13,
+      "secondaryHits": 0,
+      "secondaryTotal": 12,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        103712
+      ]
+    },
+    {
+      "scene": "nl-0",
+      "arm": "dry-separate",
+      "referenceWords": 29,
+      "edits": 2,
+      "substitutions": 1,
+      "deletions": 0,
+      "insertions": 1,
+      "mainHits": 12,
+      "mainTotal": 13,
+      "secondaryHits": 12,
+      "secondaryTotal": 12,
+      "secondaryIntact": true,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        103680,
+        70080
+      ]
+    },
+    {
+      "scene": "nl-0",
+      "arm": "dry-0",
+      "referenceWords": 29,
+      "edits": 2,
+      "substitutions": 1,
+      "deletions": 0,
+      "insertions": 1,
+      "mainHits": 12,
+      "mainTotal": 13,
+      "secondaryHits": 12,
+      "secondaryTotal": 12,
+      "secondaryIntact": true,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        173760
+      ]
+    },
+    {
+      "scene": "nl-0",
+      "arm": "dry-100",
+      "referenceWords": 29,
+      "edits": 2,
+      "substitutions": 1,
+      "deletions": 0,
+      "insertions": 1,
+      "mainHits": 12,
+      "mainTotal": 13,
+      "secondaryHits": 12,
+      "secondaryTotal": 12,
+      "secondaryIntact": true,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        175360
+      ]
+    },
+    {
+      "scene": "nl-0",
+      "arm": "dry-250",
+      "referenceWords": 29,
+      "edits": 2,
+      "substitutions": 1,
+      "deletions": 0,
+      "insertions": 1,
+      "mainHits": 12,
+      "mainTotal": 13,
+      "secondaryHits": 12,
+      "secondaryTotal": 12,
+      "secondaryIntact": true,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        177760
+      ]
+    },
+    {
+      "scene": "nl-0",
+      "arm": "dry-500",
+      "referenceWords": 29,
+      "edits": 2,
+      "substitutions": 1,
+      "deletions": 0,
+      "insertions": 1,
+      "mainHits": 12,
+      "mainTotal": 13,
+      "secondaryHits": 12,
+      "secondaryTotal": 12,
+      "secondaryIntact": true,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        181760
+      ]
+    },
+    {
+      "scene": "nl-0",
+      "arm": "dry-end",
+      "referenceWords": 29,
+      "edits": 2,
+      "substitutions": 1,
+      "deletions": 0,
+      "insertions": 1,
+      "mainHits": 12,
+      "mainTotal": 13,
+      "secondaryHits": 12,
+      "secondaryTotal": 12,
+      "secondaryIntact": true,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        175360
+      ]
+    },
+    {
+      "scene": "nl-0",
+      "arm": "dry-reverse",
+      "referenceWords": 29,
+      "edits": 2,
+      "substitutions": 1,
+      "deletions": 0,
+      "insertions": 1,
+      "mainHits": 12,
+      "mainTotal": 13,
+      "secondaryHits": 12,
+      "secondaryTotal": 12,
+      "secondaryIntact": true,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        175360
+      ]
+    },
+    {
+      "scene": "nl-0",
+      "arm": "raw-separate",
+      "referenceWords": 29,
+      "edits": 3,
+      "substitutions": 2,
+      "deletions": 0,
+      "insertions": 1,
+      "mainHits": 12,
+      "mainTotal": 13,
+      "secondaryHits": 11,
+      "secondaryTotal": 12,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        103712,
+        70080
+      ]
+    },
+    {
+      "scene": "nl-0",
+      "arm": "raw-0",
+      "referenceWords": 29,
+      "edits": 3,
+      "substitutions": 2,
+      "deletions": 0,
+      "insertions": 1,
+      "mainHits": 12,
+      "mainTotal": 13,
+      "secondaryHits": 11,
+      "secondaryTotal": 12,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        173792
+      ]
+    },
+    {
+      "scene": "nl-0",
+      "arm": "raw-100",
+      "referenceWords": 29,
+      "edits": 2,
+      "substitutions": 1,
+      "deletions": 0,
+      "insertions": 1,
+      "mainHits": 12,
+      "mainTotal": 13,
+      "secondaryHits": 12,
+      "secondaryTotal": 12,
+      "secondaryIntact": true,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        175392
+      ]
+    },
+    {
+      "scene": "nl-0",
+      "arm": "raw-250",
+      "referenceWords": 29,
+      "edits": 5,
+      "substitutions": 2,
+      "deletions": 0,
+      "insertions": 3,
+      "mainHits": 12,
+      "mainTotal": 13,
+      "secondaryHits": 11,
+      "secondaryTotal": 12,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        177792
+      ]
+    },
+    {
+      "scene": "nl-0",
+      "arm": "raw-500",
+      "referenceWords": 29,
+      "edits": 2,
+      "substitutions": 1,
+      "deletions": 0,
+      "insertions": 1,
+      "mainHits": 12,
+      "mainTotal": 13,
+      "secondaryHits": 12,
+      "secondaryTotal": 12,
+      "secondaryIntact": true,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        181792
+      ]
+    },
+    {
+      "scene": "nl-0",
+      "arm": "raw-end",
+      "referenceWords": 29,
+      "edits": 2,
+      "substitutions": 1,
+      "deletions": 0,
+      "insertions": 1,
+      "mainHits": 12,
+      "mainTotal": 13,
+      "secondaryHits": 12,
+      "secondaryTotal": 12,
+      "secondaryIntact": true,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        175392
+      ]
+    },
+    {
+      "scene": "nl-0",
+      "arm": "raw-reverse",
+      "referenceWords": 29,
+      "edits": 4,
+      "substitutions": 1,
+      "deletions": 0,
+      "insertions": 3,
+      "mainHits": 12,
+      "mainTotal": 13,
+      "secondaryHits": 12,
+      "secondaryTotal": 12,
+      "secondaryIntact": true,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        175392
+      ]
+    },
+    {
+      "scene": "nl-0",
+      "arm": "mask-separate",
+      "referenceWords": 29,
+      "edits": 3,
+      "substitutions": 2,
+      "deletions": 0,
+      "insertions": 1,
+      "mainHits": 12,
+      "mainTotal": 13,
+      "secondaryHits": 11,
+      "secondaryTotal": 12,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        103712,
+        70080
+      ]
+    },
+    {
+      "scene": "nl-0",
+      "arm": "mask-0",
+      "referenceWords": 29,
+      "edits": 2,
+      "substitutions": 1,
+      "deletions": 0,
+      "insertions": 1,
+      "mainHits": 12,
+      "mainTotal": 13,
+      "secondaryHits": 12,
+      "secondaryTotal": 12,
+      "secondaryIntact": true,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        173792
+      ]
+    },
+    {
+      "scene": "nl-0",
+      "arm": "mask-100",
+      "referenceWords": 29,
+      "edits": 2,
+      "substitutions": 1,
+      "deletions": 0,
+      "insertions": 1,
+      "mainHits": 12,
+      "mainTotal": 13,
+      "secondaryHits": 12,
+      "secondaryTotal": 12,
+      "secondaryIntact": true,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        175392
+      ]
+    },
+    {
+      "scene": "nl-0",
+      "arm": "mask-250",
+      "referenceWords": 29,
+      "edits": 2,
+      "substitutions": 1,
+      "deletions": 0,
+      "insertions": 1,
+      "mainHits": 12,
+      "mainTotal": 13,
+      "secondaryHits": 12,
+      "secondaryTotal": 12,
+      "secondaryIntact": true,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        177792
+      ]
+    },
+    {
+      "scene": "nl-0",
+      "arm": "mask-500",
+      "referenceWords": 29,
+      "edits": 3,
+      "substitutions": 2,
+      "deletions": 0,
+      "insertions": 1,
+      "mainHits": 12,
+      "mainTotal": 13,
+      "secondaryHits": 11,
+      "secondaryTotal": 12,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        181792
+      ]
+    },
+    {
+      "scene": "nl-0",
+      "arm": "mask-end",
+      "referenceWords": 29,
+      "edits": 2,
+      "substitutions": 1,
+      "deletions": 0,
+      "insertions": 1,
+      "mainHits": 12,
+      "mainTotal": 13,
+      "secondaryHits": 12,
+      "secondaryTotal": 12,
+      "secondaryIntact": true,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        175392
+      ]
+    },
+    {
+      "scene": "nl-0",
+      "arm": "mask-reverse",
+      "referenceWords": 29,
+      "edits": 3,
+      "substitutions": 2,
+      "deletions": 0,
+      "insertions": 1,
+      "mainHits": 12,
+      "mainTotal": 13,
+      "secondaryHits": 11,
+      "secondaryTotal": 12,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        175392
+      ]
+    },
+    {
+      "scene": "nl-0",
+      "arm": "hybrid-separate",
+      "referenceWords": 29,
+      "edits": 3,
+      "substitutions": 2,
+      "deletions": 0,
+      "insertions": 1,
+      "mainHits": 12,
+      "mainTotal": 13,
+      "secondaryHits": 11,
+      "secondaryTotal": 12,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        103712,
+        70080
+      ]
+    },
+    {
+      "scene": "nl-0",
+      "arm": "hybrid-0",
+      "referenceWords": 29,
+      "edits": 3,
+      "substitutions": 1,
+      "deletions": 0,
+      "insertions": 2,
+      "mainHits": 12,
+      "mainTotal": 13,
+      "secondaryHits": 12,
+      "secondaryTotal": 12,
+      "secondaryIntact": true,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        173792
+      ]
+    },
+    {
+      "scene": "nl-0",
+      "arm": "hybrid-100",
+      "referenceWords": 29,
+      "edits": 3,
+      "substitutions": 2,
+      "deletions": 0,
+      "insertions": 1,
+      "mainHits": 12,
+      "mainTotal": 13,
+      "secondaryHits": 11,
+      "secondaryTotal": 12,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        175392
+      ]
+    },
+    {
+      "scene": "nl-0",
+      "arm": "hybrid-250",
+      "referenceWords": 29,
+      "edits": 2,
+      "substitutions": 1,
+      "deletions": 0,
+      "insertions": 1,
+      "mainHits": 12,
+      "mainTotal": 13,
+      "secondaryHits": 12,
+      "secondaryTotal": 12,
+      "secondaryIntact": true,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        177792
+      ]
+    },
+    {
+      "scene": "nl-0",
+      "arm": "hybrid-500",
+      "referenceWords": 29,
+      "edits": 2,
+      "substitutions": 1,
+      "deletions": 0,
+      "insertions": 1,
+      "mainHits": 12,
+      "mainTotal": 13,
+      "secondaryHits": 12,
+      "secondaryTotal": 12,
+      "secondaryIntact": true,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        181792
+      ]
+    },
+    {
+      "scene": "nl-0",
+      "arm": "hybrid-end",
+      "referenceWords": 29,
+      "edits": 3,
+      "substitutions": 2,
+      "deletions": 0,
+      "insertions": 1,
+      "mainHits": 12,
+      "mainTotal": 13,
+      "secondaryHits": 11,
+      "secondaryTotal": 12,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        175392
+      ]
+    },
+    {
+      "scene": "nl-0",
+      "arm": "hybrid-reverse",
+      "referenceWords": 29,
+      "edits": 4,
+      "substitutions": 2,
+      "deletions": 0,
+      "insertions": 2,
+      "mainHits": 12,
+      "mainTotal": 13,
+      "secondaryHits": 11,
+      "secondaryTotal": 12,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        175392
+      ]
+    },
+    {
+      "scene": "nl-0",
+      "arm": "detected-separate",
+      "referenceWords": 29,
+      "edits": 2,
+      "substitutions": 1,
+      "deletions": 0,
+      "insertions": 1,
+      "mainHits": 12,
+      "mainTotal": 13,
+      "secondaryHits": 12,
+      "secondaryTotal": 12,
+      "secondaryIntact": true,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        103712,
+        49920
+      ]
+    },
+    {
+      "scene": "nl-0",
+      "arm": "detected-0",
+      "referenceWords": 29,
+      "edits": 3,
+      "substitutions": 2,
+      "deletions": 0,
+      "insertions": 1,
+      "mainHits": 12,
+      "mainTotal": 13,
+      "secondaryHits": 11,
+      "secondaryTotal": 12,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        153632
+      ]
+    },
+    {
+      "scene": "nl-0",
+      "arm": "detected-100",
+      "referenceWords": 29,
+      "edits": 3,
+      "substitutions": 2,
+      "deletions": 0,
+      "insertions": 1,
+      "mainHits": 12,
+      "mainTotal": 13,
+      "secondaryHits": 11,
+      "secondaryTotal": 12,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        155232
+      ]
+    },
+    {
+      "scene": "nl-0",
+      "arm": "detected-250",
+      "referenceWords": 29,
+      "edits": 3,
+      "substitutions": 2,
+      "deletions": 0,
+      "insertions": 1,
+      "mainHits": 12,
+      "mainTotal": 13,
+      "secondaryHits": 11,
+      "secondaryTotal": 12,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        157632
+      ]
+    },
+    {
+      "scene": "nl-0",
+      "arm": "detected-500",
+      "referenceWords": 29,
+      "edits": 3,
+      "substitutions": 2,
+      "deletions": 0,
+      "insertions": 1,
+      "mainHits": 12,
+      "mainTotal": 13,
+      "secondaryHits": 11,
+      "secondaryTotal": 12,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        161632
+      ]
+    },
+    {
+      "scene": "nl-0",
+      "arm": "raw-full",
+      "referenceWords": 29,
+      "edits": 2,
+      "substitutions": 1,
+      "deletions": 0,
+      "insertions": 1,
+      "mainHits": 12,
+      "mainTotal": 13,
+      "secondaryHits": 12,
+      "secondaryTotal": 12,
+      "secondaryIntact": true,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        103712,
+        103712
+      ]
+    },
+    {
+      "scene": "nl-0",
+      "arm": "raw-detected",
+      "referenceWords": 29,
+      "edits": 3,
+      "substitutions": 2,
+      "deletions": 0,
+      "insertions": 1,
+      "mainHits": 12,
+      "mainTotal": 13,
+      "secondaryHits": 11,
+      "secondaryTotal": 12,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        155232
+      ]
+    },
+    {
+      "scene": "nl-2",
+      "arm": "mixed",
+      "referenceWords": 26,
+      "edits": 2,
+      "substitutions": 0,
+      "deletions": 2,
+      "insertions": 0,
+      "mainHits": 24,
+      "mainTotal": 24,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        154592
+      ]
+    },
+    {
+      "scene": "nl-2",
+      "arm": "dry-separate",
+      "referenceWords": 26,
+      "edits": 1,
+      "substitutions": 1,
+      "deletions": 0,
+      "insertions": 0,
+      "mainHits": 23,
+      "mainTotal": 24,
+      "secondaryHits": 2,
+      "secondaryTotal": 2,
+      "secondaryIntact": true,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        154560,
+        23440
+      ]
+    },
+    {
+      "scene": "nl-2",
+      "arm": "dry-0",
+      "referenceWords": 26,
+      "edits": 3,
+      "substitutions": 1,
+      "deletions": 2,
+      "insertions": 0,
+      "mainHits": 23,
+      "mainTotal": 24,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        178000
+      ]
+    },
+    {
+      "scene": "nl-2",
+      "arm": "dry-100",
+      "referenceWords": 26,
+      "edits": 3,
+      "substitutions": 1,
+      "deletions": 2,
+      "insertions": 0,
+      "mainHits": 23,
+      "mainTotal": 24,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        181200
+      ]
+    },
+    {
+      "scene": "nl-2",
+      "arm": "dry-250",
+      "referenceWords": 26,
+      "edits": 3,
+      "substitutions": 1,
+      "deletions": 2,
+      "insertions": 0,
+      "mainHits": 23,
+      "mainTotal": 24,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        186000
+      ]
+    },
+    {
+      "scene": "nl-2",
+      "arm": "dry-500",
+      "referenceWords": 26,
+      "edits": 2,
+      "substitutions": 0,
+      "deletions": 2,
+      "insertions": 0,
+      "mainHits": 24,
+      "mainTotal": 24,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        194000
+      ]
+    },
+    {
+      "scene": "nl-2",
+      "arm": "dry-end",
+      "referenceWords": 26,
+      "edits": 0,
+      "substitutions": 0,
+      "deletions": 0,
+      "insertions": 0,
+      "mainHits": 24,
+      "mainTotal": 24,
+      "secondaryHits": 2,
+      "secondaryTotal": 2,
+      "secondaryIntact": true,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        179600
+      ]
+    },
+    {
+      "scene": "nl-2",
+      "arm": "dry-immediate",
+      "referenceWords": 26,
+      "edits": 2,
+      "substitutions": 0,
+      "deletions": 2,
+      "insertions": 0,
+      "mainHits": 24,
+      "mainTotal": 24,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        181200
+      ]
+    },
+    {
+      "scene": "nl-2",
+      "arm": "raw-separate",
+      "referenceWords": 26,
+      "edits": 1,
+      "substitutions": 1,
+      "deletions": 0,
+      "insertions": 0,
+      "mainHits": 24,
+      "mainTotal": 24,
+      "secondaryHits": 1,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        154592,
+        23440
+      ]
+    },
+    {
+      "scene": "nl-2",
+      "arm": "raw-0",
+      "referenceWords": 26,
+      "edits": 2,
+      "substitutions": 0,
+      "deletions": 2,
+      "insertions": 0,
+      "mainHits": 24,
+      "mainTotal": 24,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        178032
+      ]
+    },
+    {
+      "scene": "nl-2",
+      "arm": "raw-100",
+      "referenceWords": 26,
+      "edits": 2,
+      "substitutions": 0,
+      "deletions": 2,
+      "insertions": 0,
+      "mainHits": 24,
+      "mainTotal": 24,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        181232
+      ]
+    },
+    {
+      "scene": "nl-2",
+      "arm": "raw-250",
+      "referenceWords": 26,
+      "edits": 2,
+      "substitutions": 0,
+      "deletions": 2,
+      "insertions": 0,
+      "mainHits": 24,
+      "mainTotal": 24,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        186032
+      ]
+    },
+    {
+      "scene": "nl-2",
+      "arm": "raw-500",
+      "referenceWords": 26,
+      "edits": 2,
+      "substitutions": 0,
+      "deletions": 2,
+      "insertions": 0,
+      "mainHits": 24,
+      "mainTotal": 24,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        194032
+      ]
+    },
+    {
+      "scene": "nl-2",
+      "arm": "raw-end",
+      "referenceWords": 26,
+      "edits": 3,
+      "substitutions": 1,
+      "deletions": 2,
+      "insertions": 0,
+      "mainHits": 23,
+      "mainTotal": 24,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        179632
+      ]
+    },
+    {
+      "scene": "nl-2",
+      "arm": "raw-immediate",
+      "referenceWords": 26,
+      "edits": 2,
+      "substitutions": 0,
+      "deletions": 2,
+      "insertions": 0,
+      "mainHits": 24,
+      "mainTotal": 24,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        181232
+      ]
+    },
+    {
+      "scene": "nl-2",
+      "arm": "mask-separate",
+      "referenceWords": 26,
+      "edits": 1,
+      "substitutions": 1,
+      "deletions": 0,
+      "insertions": 0,
+      "mainHits": 23,
+      "mainTotal": 24,
+      "secondaryHits": 2,
+      "secondaryTotal": 2,
+      "secondaryIntact": true,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        154592,
+        23440
+      ]
+    },
+    {
+      "scene": "nl-2",
+      "arm": "mask-0",
+      "referenceWords": 26,
+      "edits": 2,
+      "substitutions": 0,
+      "deletions": 2,
+      "insertions": 0,
+      "mainHits": 24,
+      "mainTotal": 24,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        178032
+      ]
+    },
+    {
+      "scene": "nl-2",
+      "arm": "mask-100",
+      "referenceWords": 26,
+      "edits": 2,
+      "substitutions": 0,
+      "deletions": 2,
+      "insertions": 0,
+      "mainHits": 24,
+      "mainTotal": 24,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        181232
+      ]
+    },
+    {
+      "scene": "nl-2",
+      "arm": "mask-250",
+      "referenceWords": 26,
+      "edits": 2,
+      "substitutions": 0,
+      "deletions": 2,
+      "insertions": 0,
+      "mainHits": 24,
+      "mainTotal": 24,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        186032
+      ]
+    },
+    {
+      "scene": "nl-2",
+      "arm": "mask-500",
+      "referenceWords": 26,
+      "edits": 2,
+      "substitutions": 0,
+      "deletions": 2,
+      "insertions": 0,
+      "mainHits": 24,
+      "mainTotal": 24,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        194032
+      ]
+    },
+    {
+      "scene": "nl-2",
+      "arm": "mask-end",
+      "referenceWords": 26,
+      "edits": 2,
+      "substitutions": 0,
+      "deletions": 2,
+      "insertions": 0,
+      "mainHits": 24,
+      "mainTotal": 24,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        179632
+      ]
+    },
+    {
+      "scene": "nl-2",
+      "arm": "mask-immediate",
+      "referenceWords": 26,
+      "edits": 2,
+      "substitutions": 0,
+      "deletions": 2,
+      "insertions": 0,
+      "mainHits": 24,
+      "mainTotal": 24,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        181232
+      ]
+    },
+    {
+      "scene": "nl-2",
+      "arm": "hybrid-separate",
+      "referenceWords": 26,
+      "edits": 1,
+      "substitutions": 1,
+      "deletions": 0,
+      "insertions": 0,
+      "mainHits": 24,
+      "mainTotal": 24,
+      "secondaryHits": 1,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        154592,
+        23440
+      ]
+    },
+    {
+      "scene": "nl-2",
+      "arm": "hybrid-0",
+      "referenceWords": 26,
+      "edits": 3,
+      "substitutions": 3,
+      "deletions": 0,
+      "insertions": 0,
+      "mainHits": 23,
+      "mainTotal": 24,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        178032
+      ]
+    },
+    {
+      "scene": "nl-2",
+      "arm": "hybrid-100",
+      "referenceWords": 26,
+      "edits": 2,
+      "substitutions": 0,
+      "deletions": 2,
+      "insertions": 0,
+      "mainHits": 24,
+      "mainTotal": 24,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        181232
+      ]
+    },
+    {
+      "scene": "nl-2",
+      "arm": "hybrid-250",
+      "referenceWords": 26,
+      "edits": 2,
+      "substitutions": 0,
+      "deletions": 2,
+      "insertions": 0,
+      "mainHits": 24,
+      "mainTotal": 24,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        186032
+      ]
+    },
+    {
+      "scene": "nl-2",
+      "arm": "hybrid-500",
+      "referenceWords": 26,
+      "edits": 2,
+      "substitutions": 0,
+      "deletions": 2,
+      "insertions": 0,
+      "mainHits": 24,
+      "mainTotal": 24,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        194032
+      ]
+    },
+    {
+      "scene": "nl-2",
+      "arm": "hybrid-end",
+      "referenceWords": 26,
+      "edits": 3,
+      "substitutions": 1,
+      "deletions": 2,
+      "insertions": 0,
+      "mainHits": 23,
+      "mainTotal": 24,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        179632
+      ]
+    },
+    {
+      "scene": "nl-2",
+      "arm": "hybrid-immediate",
+      "referenceWords": 26,
+      "edits": 2,
+      "substitutions": 0,
+      "deletions": 2,
+      "insertions": 0,
+      "mainHits": 24,
+      "mainTotal": 24,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        181232
+      ]
+    },
+    {
+      "scene": "nl-2",
+      "arm": "detected-separate",
+      "referenceWords": 26,
+      "edits": 2,
+      "substitutions": 2,
+      "deletions": 0,
+      "insertions": 0,
+      "mainHits": 23,
+      "mainTotal": 24,
+      "secondaryHits": 1,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        154592,
+        19840
+      ]
+    },
+    {
+      "scene": "nl-2",
+      "arm": "detected-0",
+      "referenceWords": 26,
+      "edits": 3,
+      "substitutions": 1,
+      "deletions": 2,
+      "insertions": 0,
+      "mainHits": 23,
+      "mainTotal": 24,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        174432
+      ]
+    },
+    {
+      "scene": "nl-2",
+      "arm": "detected-100",
+      "referenceWords": 26,
+      "edits": 3,
+      "substitutions": 1,
+      "deletions": 2,
+      "insertions": 0,
+      "mainHits": 23,
+      "mainTotal": 24,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        177632
+      ]
+    },
+    {
+      "scene": "nl-2",
+      "arm": "detected-250",
+      "referenceWords": 26,
+      "edits": 2,
+      "substitutions": 0,
+      "deletions": 2,
+      "insertions": 0,
+      "mainHits": 24,
+      "mainTotal": 24,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        182432
+      ]
+    },
+    {
+      "scene": "nl-2",
+      "arm": "detected-500",
+      "referenceWords": 26,
+      "edits": 2,
+      "substitutions": 0,
+      "deletions": 2,
+      "insertions": 0,
+      "mainHits": 24,
+      "mainTotal": 24,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        190432
+      ]
+    },
+    {
+      "scene": "nl-2",
+      "arm": "raw-full",
+      "referenceWords": 26,
+      "edits": 24,
+      "substitutions": 2,
+      "deletions": 0,
+      "insertions": 22,
+      "mainHits": 24,
+      "mainTotal": 24,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 19,
+      "samples": [
+        154592,
+        154592
+      ]
+    },
+    {
+      "scene": "nl-2",
+      "arm": "raw-detected",
+      "referenceWords": 26,
+      "edits": 2,
+      "substitutions": 0,
+      "deletions": 2,
+      "insertions": 0,
+      "mainHits": 24,
+      "mainTotal": 24,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        177632
+      ]
+    },
+    {
+      "scene": "nl-3",
+      "arm": "mixed",
+      "referenceWords": 22,
+      "edits": 2,
+      "substitutions": 1,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 20,
+      "mainTotal": 21,
+      "secondaryHits": 0,
+      "secondaryTotal": 1,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        164192
+      ],
+      "roll18": false
+    },
+    {
+      "scene": "nl-3",
+      "arm": "dry-separate",
+      "referenceWords": 22,
+      "edits": 2,
+      "substitutions": 2,
+      "deletions": 0,
+      "insertions": 0,
+      "mainHits": 20,
+      "mainTotal": 21,
+      "secondaryHits": 0,
+      "secondaryTotal": 1,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        164160,
+        17833
+      ],
+      "roll18": true
+    },
+    {
+      "scene": "nl-3",
+      "arm": "dry-0",
+      "referenceWords": 22,
+      "edits": 3,
+      "substitutions": 2,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 19,
+      "mainTotal": 21,
+      "secondaryHits": 0,
+      "secondaryTotal": 1,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        181993
+      ],
+      "roll18": false
+    },
+    {
+      "scene": "nl-3",
+      "arm": "dry-100",
+      "referenceWords": 22,
+      "edits": 2,
+      "substitutions": 1,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 20,
+      "mainTotal": 21,
+      "secondaryHits": 0,
+      "secondaryTotal": 1,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        185193
+      ],
+      "roll18": false
+    },
+    {
+      "scene": "nl-3",
+      "arm": "dry-250",
+      "referenceWords": 22,
+      "edits": 3,
+      "substitutions": 2,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 19,
+      "mainTotal": 21,
+      "secondaryHits": 0,
+      "secondaryTotal": 1,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        189993
+      ],
+      "roll18": false
+    },
+    {
+      "scene": "nl-3",
+      "arm": "dry-500",
+      "referenceWords": 22,
+      "edits": 3,
+      "substitutions": 2,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 19,
+      "mainTotal": 21,
+      "secondaryHits": 0,
+      "secondaryTotal": 1,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        197993
+      ],
+      "roll18": false
+    },
+    {
+      "scene": "nl-3",
+      "arm": "dry-end",
+      "referenceWords": 22,
+      "edits": 2,
+      "substitutions": 1,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 20,
+      "mainTotal": 21,
+      "secondaryHits": 0,
+      "secondaryTotal": 1,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        183593
+      ],
+      "roll18": false
+    },
+    {
+      "scene": "nl-3",
+      "arm": "dry-immediate",
+      "referenceWords": 22,
+      "edits": 2,
+      "substitutions": 1,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 20,
+      "mainTotal": 21,
+      "secondaryHits": 0,
+      "secondaryTotal": 1,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        185193
+      ],
+      "roll18": false
+    },
+    {
+      "scene": "nl-3",
+      "arm": "raw-separate",
+      "referenceWords": 22,
+      "edits": 4,
+      "substitutions": 2,
+      "deletions": 0,
+      "insertions": 2,
+      "mainHits": 20,
+      "mainTotal": 21,
+      "secondaryHits": 0,
+      "secondaryTotal": 1,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        164192,
+        17833
+      ],
+      "roll18": false
+    },
+    {
+      "scene": "nl-3",
+      "arm": "raw-0",
+      "referenceWords": 22,
+      "edits": 2,
+      "substitutions": 1,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 20,
+      "mainTotal": 21,
+      "secondaryHits": 0,
+      "secondaryTotal": 1,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        182025
+      ],
+      "roll18": false
+    },
+    {
+      "scene": "nl-3",
+      "arm": "raw-100",
+      "referenceWords": 22,
+      "edits": 2,
+      "substitutions": 1,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 20,
+      "mainTotal": 21,
+      "secondaryHits": 0,
+      "secondaryTotal": 1,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        185225
+      ],
+      "roll18": false
+    },
+    {
+      "scene": "nl-3",
+      "arm": "raw-250",
+      "referenceWords": 22,
+      "edits": 2,
+      "substitutions": 1,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 20,
+      "mainTotal": 21,
+      "secondaryHits": 0,
+      "secondaryTotal": 1,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        190025
+      ],
+      "roll18": false
+    },
+    {
+      "scene": "nl-3",
+      "arm": "raw-500",
+      "referenceWords": 22,
+      "edits": 3,
+      "substitutions": 2,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 19,
+      "mainTotal": 21,
+      "secondaryHits": 0,
+      "secondaryTotal": 1,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        198025
+      ],
+      "roll18": false
+    },
+    {
+      "scene": "nl-3",
+      "arm": "raw-end",
+      "referenceWords": 22,
+      "edits": 2,
+      "substitutions": 1,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 20,
+      "mainTotal": 21,
+      "secondaryHits": 0,
+      "secondaryTotal": 1,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        183625
+      ],
+      "roll18": false
+    },
+    {
+      "scene": "nl-3",
+      "arm": "raw-immediate",
+      "referenceWords": 22,
+      "edits": 2,
+      "substitutions": 1,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 20,
+      "mainTotal": 21,
+      "secondaryHits": 0,
+      "secondaryTotal": 1,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        185225
+      ],
+      "roll18": false
+    },
+    {
+      "scene": "nl-3",
+      "arm": "mask-separate",
+      "referenceWords": 22,
+      "edits": 2,
+      "substitutions": 2,
+      "deletions": 0,
+      "insertions": 0,
+      "mainHits": 20,
+      "mainTotal": 21,
+      "secondaryHits": 0,
+      "secondaryTotal": 1,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        164192,
+        17833
+      ],
+      "roll18": true
+    },
+    {
+      "scene": "nl-3",
+      "arm": "mask-0",
+      "referenceWords": 22,
+      "edits": 2,
+      "substitutions": 1,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 20,
+      "mainTotal": 21,
+      "secondaryHits": 0,
+      "secondaryTotal": 1,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        182025
+      ],
+      "roll18": false
+    },
+    {
+      "scene": "nl-3",
+      "arm": "mask-100",
+      "referenceWords": 22,
+      "edits": 4,
+      "substitutions": 3,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 18,
+      "mainTotal": 21,
+      "secondaryHits": 0,
+      "secondaryTotal": 1,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        185225
+      ],
+      "roll18": false
+    },
+    {
+      "scene": "nl-3",
+      "arm": "mask-250",
+      "referenceWords": 22,
+      "edits": 2,
+      "substitutions": 1,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 20,
+      "mainTotal": 21,
+      "secondaryHits": 0,
+      "secondaryTotal": 1,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        190025
+      ],
+      "roll18": false
+    },
+    {
+      "scene": "nl-3",
+      "arm": "mask-500",
+      "referenceWords": 22,
+      "edits": 3,
+      "substitutions": 2,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 19,
+      "mainTotal": 21,
+      "secondaryHits": 0,
+      "secondaryTotal": 1,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        198025
+      ],
+      "roll18": false
+    },
+    {
+      "scene": "nl-3",
+      "arm": "mask-end",
+      "referenceWords": 22,
+      "edits": 3,
+      "substitutions": 3,
+      "deletions": 0,
+      "insertions": 0,
+      "mainHits": 19,
+      "mainTotal": 21,
+      "secondaryHits": 0,
+      "secondaryTotal": 1,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        183625
+      ],
+      "roll18": false
+    },
+    {
+      "scene": "nl-3",
+      "arm": "mask-immediate",
+      "referenceWords": 22,
+      "edits": 2,
+      "substitutions": 1,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 20,
+      "mainTotal": 21,
+      "secondaryHits": 0,
+      "secondaryTotal": 1,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        185225
+      ],
+      "roll18": false
+    },
+    {
+      "scene": "nl-3",
+      "arm": "hybrid-separate",
+      "referenceWords": 22,
+      "edits": 2,
+      "substitutions": 2,
+      "deletions": 0,
+      "insertions": 0,
+      "mainHits": 20,
+      "mainTotal": 21,
+      "secondaryHits": 0,
+      "secondaryTotal": 1,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        164192,
+        17833
+      ],
+      "roll18": true
+    },
+    {
+      "scene": "nl-3",
+      "arm": "hybrid-0",
+      "referenceWords": 22,
+      "edits": 2,
+      "substitutions": 1,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 20,
+      "mainTotal": 21,
+      "secondaryHits": 0,
+      "secondaryTotal": 1,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        182025
+      ],
+      "roll18": false
+    },
+    {
+      "scene": "nl-3",
+      "arm": "hybrid-100",
+      "referenceWords": 22,
+      "edits": 2,
+      "substitutions": 1,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 20,
+      "mainTotal": 21,
+      "secondaryHits": 0,
+      "secondaryTotal": 1,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        185225
+      ],
+      "roll18": false
+    },
+    {
+      "scene": "nl-3",
+      "arm": "hybrid-250",
+      "referenceWords": 22,
+      "edits": 2,
+      "substitutions": 1,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 20,
+      "mainTotal": 21,
+      "secondaryHits": 0,
+      "secondaryTotal": 1,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        190025
+      ],
+      "roll18": false
+    },
+    {
+      "scene": "nl-3",
+      "arm": "hybrid-500",
+      "referenceWords": 22,
+      "edits": 2,
+      "substitutions": 1,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 20,
+      "mainTotal": 21,
+      "secondaryHits": 0,
+      "secondaryTotal": 1,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        198025
+      ],
+      "roll18": false
+    },
+    {
+      "scene": "nl-3",
+      "arm": "hybrid-end",
+      "referenceWords": 22,
+      "edits": 2,
+      "substitutions": 1,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 20,
+      "mainTotal": 21,
+      "secondaryHits": 0,
+      "secondaryTotal": 1,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        183625
+      ],
+      "roll18": false
+    },
+    {
+      "scene": "nl-3",
+      "arm": "hybrid-immediate",
+      "referenceWords": 22,
+      "edits": 2,
+      "substitutions": 1,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 20,
+      "mainTotal": 21,
+      "secondaryHits": 0,
+      "secondaryTotal": 1,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        185225
+      ],
+      "roll18": false
+    },
+    {
+      "scene": "nl-3",
+      "arm": "detected-separate",
+      "referenceWords": 22,
+      "edits": 3,
+      "substitutions": 2,
+      "deletions": 0,
+      "insertions": 1,
+      "mainHits": 20,
+      "mainTotal": 21,
+      "secondaryHits": 0,
+      "secondaryTotal": 1,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        164192,
+        6080
+      ],
+      "roll18": false
+    },
+    {
+      "scene": "nl-3",
+      "arm": "detected-0",
+      "referenceWords": 22,
+      "edits": 2,
+      "substitutions": 1,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 20,
+      "mainTotal": 21,
+      "secondaryHits": 0,
+      "secondaryTotal": 1,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        170272
+      ],
+      "roll18": false
+    },
+    {
+      "scene": "nl-3",
+      "arm": "detected-100",
+      "referenceWords": 22,
+      "edits": 2,
+      "substitutions": 1,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 20,
+      "mainTotal": 21,
+      "secondaryHits": 0,
+      "secondaryTotal": 1,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        173472
+      ],
+      "roll18": false
+    },
+    {
+      "scene": "nl-3",
+      "arm": "detected-250",
+      "referenceWords": 22,
+      "edits": 2,
+      "substitutions": 1,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 20,
+      "mainTotal": 21,
+      "secondaryHits": 0,
+      "secondaryTotal": 1,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        178272
+      ],
+      "roll18": false
+    },
+    {
+      "scene": "nl-3",
+      "arm": "detected-500",
+      "referenceWords": 22,
+      "edits": 2,
+      "substitutions": 1,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 20,
+      "mainTotal": 21,
+      "secondaryHits": 0,
+      "secondaryTotal": 1,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        186272
+      ],
+      "roll18": false
+    },
+    {
+      "scene": "nl-3",
+      "arm": "raw-full",
+      "referenceWords": 22,
+      "edits": 22,
+      "substitutions": 2,
+      "deletions": 0,
+      "insertions": 20,
+      "mainHits": 20,
+      "mainTotal": 21,
+      "secondaryHits": 0,
+      "secondaryTotal": 1,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 19,
+      "samples": [
+        164192,
+        164192
+      ],
+      "roll18": false
+    },
+    {
+      "scene": "nl-3",
+      "arm": "raw-detected",
+      "referenceWords": 22,
+      "edits": 2,
+      "substitutions": 1,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 20,
+      "mainTotal": 21,
+      "secondaryHits": 0,
+      "secondaryTotal": 1,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        173472
+      ],
+      "roll18": false
+    },
+    {
+      "scene": "en-0",
+      "arm": "mixed",
+      "referenceWords": 40,
+      "edits": 22,
+      "substitutions": 1,
+      "deletions": 21,
+      "insertions": 0,
+      "mainHits": 15,
+      "mainTotal": 16,
+      "secondaryHits": 0,
+      "secondaryTotal": 18,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        168992
+      ]
+    },
+    {
+      "scene": "en-0",
+      "arm": "dry-separate",
+      "referenceWords": 40,
+      "edits": 3,
+      "substitutions": 3,
+      "deletions": 0,
+      "insertions": 0,
+      "mainHits": 15,
+      "mainTotal": 16,
+      "secondaryHits": 16,
+      "secondaryTotal": 18,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        168960,
+        140160
+      ]
+    },
+    {
+      "scene": "en-0",
+      "arm": "dry-0",
+      "referenceWords": 40,
+      "edits": 3,
+      "substitutions": 3,
+      "deletions": 0,
+      "insertions": 0,
+      "mainHits": 15,
+      "mainTotal": 16,
+      "secondaryHits": 16,
+      "secondaryTotal": 18,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        309120
+      ]
+    },
+    {
+      "scene": "en-0",
+      "arm": "dry-100",
+      "referenceWords": 40,
+      "edits": 3,
+      "substitutions": 3,
+      "deletions": 0,
+      "insertions": 0,
+      "mainHits": 15,
+      "mainTotal": 16,
+      "secondaryHits": 16,
+      "secondaryTotal": 18,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        310720
+      ]
+    },
+    {
+      "scene": "en-0",
+      "arm": "dry-250",
+      "referenceWords": 40,
+      "edits": 3,
+      "substitutions": 3,
+      "deletions": 0,
+      "insertions": 0,
+      "mainHits": 15,
+      "mainTotal": 16,
+      "secondaryHits": 16,
+      "secondaryTotal": 18,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        313120
+      ]
+    },
+    {
+      "scene": "en-0",
+      "arm": "dry-500",
+      "referenceWords": 40,
+      "edits": 3,
+      "substitutions": 3,
+      "deletions": 0,
+      "insertions": 0,
+      "mainHits": 15,
+      "mainTotal": 16,
+      "secondaryHits": 16,
+      "secondaryTotal": 18,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        317120
+      ]
+    },
+    {
+      "scene": "en-0",
+      "arm": "dry-end",
+      "referenceWords": 40,
+      "edits": 3,
+      "substitutions": 3,
+      "deletions": 0,
+      "insertions": 0,
+      "mainHits": 15,
+      "mainTotal": 16,
+      "secondaryHits": 16,
+      "secondaryTotal": 18,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        310720
+      ]
+    },
+    {
+      "scene": "en-0",
+      "arm": "dry-reverse",
+      "referenceWords": 40,
+      "edits": 3,
+      "substitutions": 3,
+      "deletions": 0,
+      "insertions": 0,
+      "mainHits": 15,
+      "mainTotal": 16,
+      "secondaryHits": 16,
+      "secondaryTotal": 18,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        310720
+      ]
+    },
+    {
+      "scene": "en-0",
+      "arm": "raw-separate",
+      "referenceWords": 40,
+      "edits": 3,
+      "substitutions": 3,
+      "deletions": 0,
+      "insertions": 0,
+      "mainHits": 15,
+      "mainTotal": 16,
+      "secondaryHits": 16,
+      "secondaryTotal": 18,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        168992,
+        140160
+      ]
+    },
+    {
+      "scene": "en-0",
+      "arm": "raw-0",
+      "referenceWords": 40,
+      "edits": 3,
+      "substitutions": 3,
+      "deletions": 0,
+      "insertions": 0,
+      "mainHits": 15,
+      "mainTotal": 16,
+      "secondaryHits": 16,
+      "secondaryTotal": 18,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        309152
+      ]
+    },
+    {
+      "scene": "en-0",
+      "arm": "raw-100",
+      "referenceWords": 40,
+      "edits": 3,
+      "substitutions": 3,
+      "deletions": 0,
+      "insertions": 0,
+      "mainHits": 15,
+      "mainTotal": 16,
+      "secondaryHits": 16,
+      "secondaryTotal": 18,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        310752
+      ]
+    },
+    {
+      "scene": "en-0",
+      "arm": "raw-250",
+      "referenceWords": 40,
+      "edits": 3,
+      "substitutions": 3,
+      "deletions": 0,
+      "insertions": 0,
+      "mainHits": 15,
+      "mainTotal": 16,
+      "secondaryHits": 16,
+      "secondaryTotal": 18,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        313152
+      ]
+    },
+    {
+      "scene": "en-0",
+      "arm": "raw-500",
+      "referenceWords": 40,
+      "edits": 3,
+      "substitutions": 3,
+      "deletions": 0,
+      "insertions": 0,
+      "mainHits": 15,
+      "mainTotal": 16,
+      "secondaryHits": 16,
+      "secondaryTotal": 18,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        317152
+      ]
+    },
+    {
+      "scene": "en-0",
+      "arm": "raw-end",
+      "referenceWords": 40,
+      "edits": 3,
+      "substitutions": 3,
+      "deletions": 0,
+      "insertions": 0,
+      "mainHits": 15,
+      "mainTotal": 16,
+      "secondaryHits": 16,
+      "secondaryTotal": 18,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        310752
+      ]
+    },
+    {
+      "scene": "en-0",
+      "arm": "raw-reverse",
+      "referenceWords": 40,
+      "edits": 22,
+      "substitutions": 1,
+      "deletions": 21,
+      "insertions": 0,
+      "mainHits": 15,
+      "mainTotal": 16,
+      "secondaryHits": 0,
+      "secondaryTotal": 18,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        310752
+      ]
+    },
+    {
+      "scene": "en-0",
+      "arm": "mask-separate",
+      "referenceWords": 40,
+      "edits": 5,
+      "substitutions": 4,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 15,
+      "mainTotal": 16,
+      "secondaryHits": 14,
+      "secondaryTotal": 18,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        168992,
+        140160
+      ]
+    },
+    {
+      "scene": "en-0",
+      "arm": "mask-0",
+      "referenceWords": 40,
+      "edits": 7,
+      "substitutions": 5,
+      "deletions": 2,
+      "insertions": 0,
+      "mainHits": 15,
+      "mainTotal": 16,
+      "secondaryHits": 12,
+      "secondaryTotal": 18,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        309152
+      ]
+    },
+    {
+      "scene": "en-0",
+      "arm": "mask-100",
+      "referenceWords": 40,
+      "edits": 6,
+      "substitutions": 5,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 15,
+      "mainTotal": 16,
+      "secondaryHits": 13,
+      "secondaryTotal": 18,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        310752
+      ]
+    },
+    {
+      "scene": "en-0",
+      "arm": "mask-250",
+      "referenceWords": 40,
+      "edits": 5,
+      "substitutions": 4,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 15,
+      "mainTotal": 16,
+      "secondaryHits": 14,
+      "secondaryTotal": 18,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        313152
+      ]
+    },
+    {
+      "scene": "en-0",
+      "arm": "mask-500",
+      "referenceWords": 40,
+      "edits": 6,
+      "substitutions": 5,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 15,
+      "mainTotal": 16,
+      "secondaryHits": 13,
+      "secondaryTotal": 18,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        317152
+      ]
+    },
+    {
+      "scene": "en-0",
+      "arm": "mask-end",
+      "referenceWords": 40,
+      "edits": 6,
+      "substitutions": 5,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 15,
+      "mainTotal": 16,
+      "secondaryHits": 13,
+      "secondaryTotal": 18,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        310752
+      ]
+    },
+    {
+      "scene": "en-0",
+      "arm": "mask-reverse",
+      "referenceWords": 40,
+      "edits": 5,
+      "substitutions": 4,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 15,
+      "mainTotal": 16,
+      "secondaryHits": 14,
+      "secondaryTotal": 18,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        310752
+      ]
+    },
+    {
+      "scene": "en-0",
+      "arm": "hybrid-separate",
+      "referenceWords": 40,
+      "edits": 3,
+      "substitutions": 3,
+      "deletions": 0,
+      "insertions": 0,
+      "mainHits": 15,
+      "mainTotal": 16,
+      "secondaryHits": 16,
+      "secondaryTotal": 18,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        168992,
+        140160
+      ]
+    },
+    {
+      "scene": "en-0",
+      "arm": "hybrid-0",
+      "referenceWords": 40,
+      "edits": 3,
+      "substitutions": 3,
+      "deletions": 0,
+      "insertions": 0,
+      "mainHits": 15,
+      "mainTotal": 16,
+      "secondaryHits": 16,
+      "secondaryTotal": 18,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        309152
+      ]
+    },
+    {
+      "scene": "en-0",
+      "arm": "hybrid-100",
+      "referenceWords": 40,
+      "edits": 3,
+      "substitutions": 3,
+      "deletions": 0,
+      "insertions": 0,
+      "mainHits": 15,
+      "mainTotal": 16,
+      "secondaryHits": 16,
+      "secondaryTotal": 18,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        310752
+      ]
+    },
+    {
+      "scene": "en-0",
+      "arm": "hybrid-250",
+      "referenceWords": 40,
+      "edits": 3,
+      "substitutions": 3,
+      "deletions": 0,
+      "insertions": 0,
+      "mainHits": 15,
+      "mainTotal": 16,
+      "secondaryHits": 16,
+      "secondaryTotal": 18,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        313152
+      ]
+    },
+    {
+      "scene": "en-0",
+      "arm": "hybrid-500",
+      "referenceWords": 40,
+      "edits": 3,
+      "substitutions": 3,
+      "deletions": 0,
+      "insertions": 0,
+      "mainHits": 15,
+      "mainTotal": 16,
+      "secondaryHits": 16,
+      "secondaryTotal": 18,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        317152
+      ]
+    },
+    {
+      "scene": "en-0",
+      "arm": "hybrid-end",
+      "referenceWords": 40,
+      "edits": 3,
+      "substitutions": 3,
+      "deletions": 0,
+      "insertions": 0,
+      "mainHits": 15,
+      "mainTotal": 16,
+      "secondaryHits": 16,
+      "secondaryTotal": 18,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        310752
+      ]
+    },
+    {
+      "scene": "en-0",
+      "arm": "hybrid-reverse",
+      "referenceWords": 40,
+      "edits": 3,
+      "substitutions": 3,
+      "deletions": 0,
+      "insertions": 0,
+      "mainHits": 15,
+      "mainTotal": 16,
+      "secondaryHits": 16,
+      "secondaryTotal": 18,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        310752
+      ]
+    },
+    {
+      "scene": "en-0",
+      "arm": "detected-separate",
+      "referenceWords": 40,
+      "edits": 5,
+      "substitutions": 3,
+      "deletions": 2,
+      "insertions": 0,
+      "mainHits": 15,
+      "mainTotal": 16,
+      "secondaryHits": 14,
+      "secondaryTotal": 18,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        168992,
+        126400
+      ]
+    },
+    {
+      "scene": "en-0",
+      "arm": "detected-0",
+      "referenceWords": 40,
+      "edits": 6,
+      "substitutions": 5,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 15,
+      "mainTotal": 16,
+      "secondaryHits": 13,
+      "secondaryTotal": 18,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        295392
+      ]
+    },
+    {
+      "scene": "en-0",
+      "arm": "detected-100",
+      "referenceWords": 40,
+      "edits": 6,
+      "substitutions": 5,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 15,
+      "mainTotal": 16,
+      "secondaryHits": 13,
+      "secondaryTotal": 18,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        296992
+      ]
+    },
+    {
+      "scene": "en-0",
+      "arm": "detected-250",
+      "referenceWords": 40,
+      "edits": 5,
+      "substitutions": 4,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 15,
+      "mainTotal": 16,
+      "secondaryHits": 14,
+      "secondaryTotal": 18,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        299392
+      ]
+    },
+    {
+      "scene": "en-0",
+      "arm": "detected-500",
+      "referenceWords": 40,
+      "edits": 7,
+      "substitutions": 5,
+      "deletions": 2,
+      "insertions": 0,
+      "mainHits": 15,
+      "mainTotal": 16,
+      "secondaryHits": 12,
+      "secondaryTotal": 18,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        303392
+      ]
+    },
+    {
+      "scene": "en-0",
+      "arm": "raw-full",
+      "referenceWords": 40,
+      "edits": 3,
+      "substitutions": 3,
+      "deletions": 0,
+      "insertions": 0,
+      "mainHits": 15,
+      "mainTotal": 16,
+      "secondaryHits": 16,
+      "secondaryTotal": 18,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        168992,
+        168992
+      ]
+    },
+    {
+      "scene": "en-0",
+      "arm": "raw-detected",
+      "referenceWords": 40,
+      "edits": 3,
+      "substitutions": 3,
+      "deletions": 0,
+      "insertions": 0,
+      "mainHits": 15,
+      "mainTotal": 16,
+      "secondaryHits": 16,
+      "secondaryTotal": 18,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 0,
+      "samples": [
+        296992
+      ]
+    },
+    {
+      "scene": "en-2",
+      "arm": "mixed",
+      "referenceWords": 35,
+      "edits": 4,
+      "substitutions": 2,
+      "deletions": 2,
+      "insertions": 0,
+      "mainHits": 31,
+      "mainTotal": 33,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        183392
+      ]
+    },
+    {
+      "scene": "en-2",
+      "arm": "dry-separate",
+      "referenceWords": 35,
+      "edits": 2,
+      "substitutions": 2,
+      "deletions": 0,
+      "insertions": 0,
+      "mainHits": 31,
+      "mainTotal": 33,
+      "secondaryHits": 2,
+      "secondaryTotal": 2,
+      "secondaryIntact": true,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        183360,
+        17977
+      ]
+    },
+    {
+      "scene": "en-2",
+      "arm": "dry-0",
+      "referenceWords": 35,
+      "edits": 3,
+      "substitutions": 1,
+      "deletions": 2,
+      "insertions": 0,
+      "mainHits": 32,
+      "mainTotal": 33,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        201337
+      ]
+    },
+    {
+      "scene": "en-2",
+      "arm": "dry-100",
+      "referenceWords": 35,
+      "edits": 3,
+      "substitutions": 1,
+      "deletions": 2,
+      "insertions": 0,
+      "mainHits": 32,
+      "mainTotal": 33,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        204537
+      ]
+    },
+    {
+      "scene": "en-2",
+      "arm": "dry-250",
+      "referenceWords": 35,
+      "edits": 3,
+      "substitutions": 1,
+      "deletions": 2,
+      "insertions": 0,
+      "mainHits": 32,
+      "mainTotal": 33,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        209337
+      ]
+    },
+    {
+      "scene": "en-2",
+      "arm": "dry-500",
+      "referenceWords": 35,
+      "edits": 3,
+      "substitutions": 1,
+      "deletions": 2,
+      "insertions": 0,
+      "mainHits": 32,
+      "mainTotal": 33,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        217337
+      ]
+    },
+    {
+      "scene": "en-2",
+      "arm": "dry-end",
+      "referenceWords": 35,
+      "edits": 2,
+      "substitutions": 2,
+      "deletions": 0,
+      "insertions": 0,
+      "mainHits": 31,
+      "mainTotal": 33,
+      "secondaryHits": 2,
+      "secondaryTotal": 2,
+      "secondaryIntact": true,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        202937
+      ]
+    },
+    {
+      "scene": "en-2",
+      "arm": "dry-immediate",
+      "referenceWords": 35,
+      "edits": 3,
+      "substitutions": 1,
+      "deletions": 2,
+      "insertions": 0,
+      "mainHits": 32,
+      "mainTotal": 33,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        204537
+      ]
+    },
+    {
+      "scene": "en-2",
+      "arm": "raw-separate",
+      "referenceWords": 35,
+      "edits": 2,
+      "substitutions": 2,
+      "deletions": 0,
+      "insertions": 0,
+      "mainHits": 31,
+      "mainTotal": 33,
+      "secondaryHits": 2,
+      "secondaryTotal": 2,
+      "secondaryIntact": true,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        183392,
+        17977
+      ]
+    },
+    {
+      "scene": "en-2",
+      "arm": "raw-0",
+      "referenceWords": 35,
+      "edits": 3,
+      "substitutions": 1,
+      "deletions": 2,
+      "insertions": 0,
+      "mainHits": 32,
+      "mainTotal": 33,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        201369
+      ]
+    },
+    {
+      "scene": "en-2",
+      "arm": "raw-100",
+      "referenceWords": 35,
+      "edits": 3,
+      "substitutions": 1,
+      "deletions": 2,
+      "insertions": 0,
+      "mainHits": 32,
+      "mainTotal": 33,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        204569
+      ]
+    },
+    {
+      "scene": "en-2",
+      "arm": "raw-250",
+      "referenceWords": 35,
+      "edits": 3,
+      "substitutions": 1,
+      "deletions": 2,
+      "insertions": 0,
+      "mainHits": 32,
+      "mainTotal": 33,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        209369
+      ]
+    },
+    {
+      "scene": "en-2",
+      "arm": "raw-500",
+      "referenceWords": 35,
+      "edits": 4,
+      "substitutions": 2,
+      "deletions": 2,
+      "insertions": 0,
+      "mainHits": 31,
+      "mainTotal": 33,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        217369
+      ]
+    },
+    {
+      "scene": "en-2",
+      "arm": "raw-end",
+      "referenceWords": 35,
+      "edits": 4,
+      "substitutions": 2,
+      "deletions": 2,
+      "insertions": 0,
+      "mainHits": 31,
+      "mainTotal": 33,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        202969
+      ]
+    },
+    {
+      "scene": "en-2",
+      "arm": "raw-immediate",
+      "referenceWords": 35,
+      "edits": 3,
+      "substitutions": 1,
+      "deletions": 2,
+      "insertions": 0,
+      "mainHits": 32,
+      "mainTotal": 33,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        204569
+      ]
+    },
+    {
+      "scene": "en-2",
+      "arm": "mask-separate",
+      "referenceWords": 35,
+      "edits": 2,
+      "substitutions": 2,
+      "deletions": 0,
+      "insertions": 0,
+      "mainHits": 32,
+      "mainTotal": 33,
+      "secondaryHits": 1,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        183392,
+        17977
+      ]
+    },
+    {
+      "scene": "en-2",
+      "arm": "mask-0",
+      "referenceWords": 35,
+      "edits": 3,
+      "substitutions": 3,
+      "deletions": 0,
+      "insertions": 0,
+      "mainHits": 32,
+      "mainTotal": 33,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        201369
+      ]
+    },
+    {
+      "scene": "en-2",
+      "arm": "mask-100",
+      "referenceWords": 35,
+      "edits": 3,
+      "substitutions": 1,
+      "deletions": 2,
+      "insertions": 0,
+      "mainHits": 32,
+      "mainTotal": 33,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        204569
+      ]
+    },
+    {
+      "scene": "en-2",
+      "arm": "mask-250",
+      "referenceWords": 35,
+      "edits": 3,
+      "substitutions": 1,
+      "deletions": 2,
+      "insertions": 0,
+      "mainHits": 32,
+      "mainTotal": 33,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        209369
+      ]
+    },
+    {
+      "scene": "en-2",
+      "arm": "mask-500",
+      "referenceWords": 35,
+      "edits": 3,
+      "substitutions": 1,
+      "deletions": 2,
+      "insertions": 0,
+      "mainHits": 32,
+      "mainTotal": 33,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        217369
+      ]
+    },
+    {
+      "scene": "en-2",
+      "arm": "mask-end",
+      "referenceWords": 35,
+      "edits": 4,
+      "substitutions": 2,
+      "deletions": 2,
+      "insertions": 0,
+      "mainHits": 31,
+      "mainTotal": 33,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        202969
+      ]
+    },
+    {
+      "scene": "en-2",
+      "arm": "mask-immediate",
+      "referenceWords": 35,
+      "edits": 4,
+      "substitutions": 2,
+      "deletions": 2,
+      "insertions": 0,
+      "mainHits": 31,
+      "mainTotal": 33,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        204569
+      ]
+    },
+    {
+      "scene": "en-2",
+      "arm": "hybrid-separate",
+      "referenceWords": 35,
+      "edits": 3,
+      "substitutions": 3,
+      "deletions": 0,
+      "insertions": 0,
+      "mainHits": 31,
+      "mainTotal": 33,
+      "secondaryHits": 1,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        183392,
+        17977
+      ]
+    },
+    {
+      "scene": "en-2",
+      "arm": "hybrid-0",
+      "referenceWords": 35,
+      "edits": 4,
+      "substitutions": 2,
+      "deletions": 2,
+      "insertions": 0,
+      "mainHits": 31,
+      "mainTotal": 33,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        201369
+      ]
+    },
+    {
+      "scene": "en-2",
+      "arm": "hybrid-100",
+      "referenceWords": 35,
+      "edits": 4,
+      "substitutions": 2,
+      "deletions": 2,
+      "insertions": 0,
+      "mainHits": 31,
+      "mainTotal": 33,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        204569
+      ]
+    },
+    {
+      "scene": "en-2",
+      "arm": "hybrid-250",
+      "referenceWords": 35,
+      "edits": 4,
+      "substitutions": 2,
+      "deletions": 2,
+      "insertions": 0,
+      "mainHits": 31,
+      "mainTotal": 33,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        209369
+      ]
+    },
+    {
+      "scene": "en-2",
+      "arm": "hybrid-500",
+      "referenceWords": 35,
+      "edits": 4,
+      "substitutions": 2,
+      "deletions": 2,
+      "insertions": 0,
+      "mainHits": 31,
+      "mainTotal": 33,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        217369
+      ]
+    },
+    {
+      "scene": "en-2",
+      "arm": "hybrid-end",
+      "referenceWords": 35,
+      "edits": 4,
+      "substitutions": 4,
+      "deletions": 0,
+      "insertions": 0,
+      "mainHits": 30,
+      "mainTotal": 33,
+      "secondaryHits": 1,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        202969
+      ]
+    },
+    {
+      "scene": "en-2",
+      "arm": "hybrid-immediate",
+      "referenceWords": 35,
+      "edits": 4,
+      "substitutions": 2,
+      "deletions": 2,
+      "insertions": 0,
+      "mainHits": 31,
+      "mainTotal": 33,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        204569
+      ]
+    },
+    {
+      "scene": "en-2",
+      "arm": "detected-separate",
+      "referenceWords": 35,
+      "edits": 2,
+      "substitutions": 1,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 32,
+      "mainTotal": 33,
+      "secondaryHits": 1,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        183392,
+        14400
+      ]
+    },
+    {
+      "scene": "en-2",
+      "arm": "detected-0",
+      "referenceWords": 35,
+      "edits": 3,
+      "substitutions": 3,
+      "deletions": 0,
+      "insertions": 0,
+      "mainHits": 32,
+      "mainTotal": 33,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        197792
+      ]
+    },
+    {
+      "scene": "en-2",
+      "arm": "detected-100",
+      "referenceWords": 35,
+      "edits": 3,
+      "substitutions": 2,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 32,
+      "mainTotal": 33,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        200992
+      ]
+    },
+    {
+      "scene": "en-2",
+      "arm": "detected-250",
+      "referenceWords": 35,
+      "edits": 4,
+      "substitutions": 3,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 31,
+      "mainTotal": 33,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        205792
+      ]
+    },
+    {
+      "scene": "en-2",
+      "arm": "detected-500",
+      "referenceWords": 35,
+      "edits": 4,
+      "substitutions": 3,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 31,
+      "mainTotal": 33,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        213792
+      ]
+    },
+    {
+      "scene": "en-2",
+      "arm": "raw-full",
+      "referenceWords": 35,
+      "edits": 35,
+      "substitutions": 4,
+      "deletions": 0,
+      "insertions": 31,
+      "mainHits": 31,
+      "mainTotal": 33,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 31,
+      "samples": [
+        183392,
+        183392
+      ]
+    },
+    {
+      "scene": "en-2",
+      "arm": "raw-detected",
+      "referenceWords": 35,
+      "edits": 4,
+      "substitutions": 2,
+      "deletions": 2,
+      "insertions": 0,
+      "mainHits": 31,
+      "mainTotal": 33,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        200992
+      ]
+    },
+    {
+      "scene": "en-3",
+      "arm": "mixed",
+      "referenceWords": 17,
+      "edits": 3,
+      "substitutions": 0,
+      "deletions": 3,
+      "insertions": 0,
+      "mainHits": 14,
+      "mainTotal": 15,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        92192
+      ]
+    },
+    {
+      "scene": "en-3",
+      "arm": "dry-separate",
+      "referenceWords": 17,
+      "edits": 1,
+      "substitutions": 0,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 14,
+      "mainTotal": 15,
+      "secondaryHits": 2,
+      "secondaryTotal": 2,
+      "secondaryIntact": true,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        92160,
+        17977
+      ]
+    },
+    {
+      "scene": "en-3",
+      "arm": "dry-0",
+      "referenceWords": 17,
+      "edits": 1,
+      "substitutions": 0,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 14,
+      "mainTotal": 15,
+      "secondaryHits": 2,
+      "secondaryTotal": 2,
+      "secondaryIntact": true,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        110137
+      ]
+    },
+    {
+      "scene": "en-3",
+      "arm": "dry-100",
+      "referenceWords": 17,
+      "edits": 1,
+      "substitutions": 0,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 14,
+      "mainTotal": 15,
+      "secondaryHits": 2,
+      "secondaryTotal": 2,
+      "secondaryIntact": true,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        113337
+      ]
+    },
+    {
+      "scene": "en-3",
+      "arm": "dry-250",
+      "referenceWords": 17,
+      "edits": 3,
+      "substitutions": 0,
+      "deletions": 3,
+      "insertions": 0,
+      "mainHits": 14,
+      "mainTotal": 15,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        118137
+      ]
+    },
+    {
+      "scene": "en-3",
+      "arm": "dry-500",
+      "referenceWords": 17,
+      "edits": 1,
+      "substitutions": 0,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 14,
+      "mainTotal": 15,
+      "secondaryHits": 2,
+      "secondaryTotal": 2,
+      "secondaryIntact": true,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        126137
+      ]
+    },
+    {
+      "scene": "en-3",
+      "arm": "dry-end",
+      "referenceWords": 17,
+      "edits": 1,
+      "substitutions": 0,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 14,
+      "mainTotal": 15,
+      "secondaryHits": 2,
+      "secondaryTotal": 2,
+      "secondaryIntact": true,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        111737
+      ]
+    },
+    {
+      "scene": "en-3",
+      "arm": "dry-immediate",
+      "referenceWords": 17,
+      "edits": 1,
+      "substitutions": 0,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 14,
+      "mainTotal": 15,
+      "secondaryHits": 2,
+      "secondaryTotal": 2,
+      "secondaryIntact": true,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        113337
+      ]
+    },
+    {
+      "scene": "en-3",
+      "arm": "raw-separate",
+      "referenceWords": 17,
+      "edits": 1,
+      "substitutions": 0,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 14,
+      "mainTotal": 15,
+      "secondaryHits": 2,
+      "secondaryTotal": 2,
+      "secondaryIntact": true,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        92192,
+        17977
+      ]
+    },
+    {
+      "scene": "en-3",
+      "arm": "raw-0",
+      "referenceWords": 17,
+      "edits": 3,
+      "substitutions": 0,
+      "deletions": 3,
+      "insertions": 0,
+      "mainHits": 14,
+      "mainTotal": 15,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        110169
+      ]
+    },
+    {
+      "scene": "en-3",
+      "arm": "raw-100",
+      "referenceWords": 17,
+      "edits": 3,
+      "substitutions": 0,
+      "deletions": 3,
+      "insertions": 0,
+      "mainHits": 14,
+      "mainTotal": 15,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        113369
+      ]
+    },
+    {
+      "scene": "en-3",
+      "arm": "raw-250",
+      "referenceWords": 17,
+      "edits": 3,
+      "substitutions": 0,
+      "deletions": 3,
+      "insertions": 0,
+      "mainHits": 14,
+      "mainTotal": 15,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        118169
+      ]
+    },
+    {
+      "scene": "en-3",
+      "arm": "raw-500",
+      "referenceWords": 17,
+      "edits": 3,
+      "substitutions": 0,
+      "deletions": 3,
+      "insertions": 0,
+      "mainHits": 14,
+      "mainTotal": 15,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        126169
+      ]
+    },
+    {
+      "scene": "en-3",
+      "arm": "raw-end",
+      "referenceWords": 17,
+      "edits": 3,
+      "substitutions": 0,
+      "deletions": 3,
+      "insertions": 0,
+      "mainHits": 14,
+      "mainTotal": 15,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        111769
+      ]
+    },
+    {
+      "scene": "en-3",
+      "arm": "raw-immediate",
+      "referenceWords": 17,
+      "edits": 3,
+      "substitutions": 0,
+      "deletions": 3,
+      "insertions": 0,
+      "mainHits": 14,
+      "mainTotal": 15,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        113369
+      ]
+    },
+    {
+      "scene": "en-3",
+      "arm": "mask-separate",
+      "referenceWords": 17,
+      "edits": 1,
+      "substitutions": 0,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 14,
+      "mainTotal": 15,
+      "secondaryHits": 2,
+      "secondaryTotal": 2,
+      "secondaryIntact": true,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        92192,
+        17977
+      ]
+    },
+    {
+      "scene": "en-3",
+      "arm": "mask-0",
+      "referenceWords": 17,
+      "edits": 2,
+      "substitutions": 1,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 14,
+      "mainTotal": 15,
+      "secondaryHits": 1,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        110169
+      ]
+    },
+    {
+      "scene": "en-3",
+      "arm": "mask-100",
+      "referenceWords": 17,
+      "edits": 2,
+      "substitutions": 1,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 14,
+      "mainTotal": 15,
+      "secondaryHits": 1,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        113369
+      ]
+    },
+    {
+      "scene": "en-3",
+      "arm": "mask-250",
+      "referenceWords": 17,
+      "edits": 2,
+      "substitutions": 1,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 14,
+      "mainTotal": 15,
+      "secondaryHits": 1,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        118169
+      ]
+    },
+    {
+      "scene": "en-3",
+      "arm": "mask-500",
+      "referenceWords": 17,
+      "edits": 1,
+      "substitutions": 0,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 14,
+      "mainTotal": 15,
+      "secondaryHits": 2,
+      "secondaryTotal": 2,
+      "secondaryIntact": true,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        126169
+      ]
+    },
+    {
+      "scene": "en-3",
+      "arm": "mask-end",
+      "referenceWords": 17,
+      "edits": 1,
+      "substitutions": 0,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 14,
+      "mainTotal": 15,
+      "secondaryHits": 2,
+      "secondaryTotal": 2,
+      "secondaryIntact": true,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        111769
+      ]
+    },
+    {
+      "scene": "en-3",
+      "arm": "mask-immediate",
+      "referenceWords": 17,
+      "edits": 2,
+      "substitutions": 1,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 14,
+      "mainTotal": 15,
+      "secondaryHits": 1,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        113369
+      ]
+    },
+    {
+      "scene": "en-3",
+      "arm": "hybrid-separate",
+      "referenceWords": 17,
+      "edits": 1,
+      "substitutions": 0,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 14,
+      "mainTotal": 15,
+      "secondaryHits": 2,
+      "secondaryTotal": 2,
+      "secondaryIntact": true,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        92192,
+        17977
+      ]
+    },
+    {
+      "scene": "en-3",
+      "arm": "hybrid-0",
+      "referenceWords": 17,
+      "edits": 435,
+      "substitutions": 8,
+      "deletions": 0,
+      "insertions": 427,
+      "mainHits": 9,
+      "mainTotal": 15,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 430,
+      "samples": [
+        110169
+      ]
+    },
+    {
+      "scene": "en-3",
+      "arm": "hybrid-100",
+      "referenceWords": 17,
+      "edits": 435,
+      "substitutions": 8,
+      "deletions": 0,
+      "insertions": 427,
+      "mainHits": 9,
+      "mainTotal": 15,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": false,
+      "extraTrigrams": 430,
+      "samples": [
+        113369
+      ]
+    },
+    {
+      "scene": "en-3",
+      "arm": "hybrid-250",
+      "referenceWords": 17,
+      "edits": 3,
+      "substitutions": 0,
+      "deletions": 3,
+      "insertions": 0,
+      "mainHits": 14,
+      "mainTotal": 15,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        118169
+      ]
+    },
+    {
+      "scene": "en-3",
+      "arm": "hybrid-500",
+      "referenceWords": 17,
+      "edits": 1,
+      "substitutions": 0,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 14,
+      "mainTotal": 15,
+      "secondaryHits": 2,
+      "secondaryTotal": 2,
+      "secondaryIntact": true,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        126169
+      ]
+    },
+    {
+      "scene": "en-3",
+      "arm": "hybrid-end",
+      "referenceWords": 17,
+      "edits": 1,
+      "substitutions": 0,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 14,
+      "mainTotal": 15,
+      "secondaryHits": 2,
+      "secondaryTotal": 2,
+      "secondaryIntact": true,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        111769
+      ]
+    },
+    {
+      "scene": "en-3",
+      "arm": "hybrid-immediate",
+      "referenceWords": 17,
+      "edits": 3,
+      "substitutions": 0,
+      "deletions": 3,
+      "insertions": 0,
+      "mainHits": 14,
+      "mainTotal": 15,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        113369
+      ]
+    },
+    {
+      "scene": "en-3",
+      "arm": "detected-separate",
+      "referenceWords": 17,
+      "edits": 1,
+      "substitutions": 0,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 14,
+      "mainTotal": 15,
+      "secondaryHits": 2,
+      "secondaryTotal": 2,
+      "secondaryIntact": true,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        92192,
+        18880
+      ]
+    },
+    {
+      "scene": "en-3",
+      "arm": "detected-0",
+      "referenceWords": 17,
+      "edits": 2,
+      "substitutions": 1,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 14,
+      "mainTotal": 15,
+      "secondaryHits": 1,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        111072
+      ]
+    },
+    {
+      "scene": "en-3",
+      "arm": "detected-100",
+      "referenceWords": 17,
+      "edits": 2,
+      "substitutions": 1,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 14,
+      "mainTotal": 15,
+      "secondaryHits": 1,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        114272
+      ]
+    },
+    {
+      "scene": "en-3",
+      "arm": "detected-250",
+      "referenceWords": 17,
+      "edits": 2,
+      "substitutions": 1,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 14,
+      "mainTotal": 15,
+      "secondaryHits": 1,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        119072
+      ]
+    },
+    {
+      "scene": "en-3",
+      "arm": "detected-500",
+      "referenceWords": 17,
+      "edits": 2,
+      "substitutions": 1,
+      "deletions": 1,
+      "insertions": 0,
+      "mainHits": 14,
+      "mainTotal": 15,
+      "secondaryHits": 1,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        127072
+      ]
+    },
+    {
+      "scene": "en-3",
+      "arm": "raw-full",
+      "referenceWords": 17,
+      "edits": 14,
+      "substitutions": 3,
+      "deletions": 0,
+      "insertions": 11,
+      "mainHits": 14,
+      "mainTotal": 15,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 12,
+      "samples": [
+        92192,
+        92192
+      ]
+    },
+    {
+      "scene": "en-3",
+      "arm": "raw-detected",
+      "referenceWords": 17,
+      "edits": 3,
+      "substitutions": 0,
+      "deletions": 3,
+      "insertions": 0,
+      "mainHits": 14,
+      "mainTotal": 15,
+      "secondaryHits": 0,
+      "secondaryTotal": 2,
+      "secondaryIntact": false,
+      "mainEndingIntact": true,
+      "extraTrigrams": 0,
+      "samples": [
+        114272
+      ]
+    }
+  ],
+  "replication": "https://github.com/hydra-mesh/integration-tests/actions/runs/52167190601",
+  "replicationCommit": "89e9a1f51491ba2047b674ec55857a81b56c8464",
+  "note": "From the two workflow score logs. All common counts match. roll18 is a secondary diagnostic from the replication only."
+}

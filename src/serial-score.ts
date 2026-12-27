@@ -78,6 +78,12 @@ async function scoreAll() {
         hashes,
         samples: signals.map((p) => p.length),
         ...assess(a, b, out.join(" ")),
+        // Diagnostic only. Do not silently relax the primary tokenizer.
+        ...(scene.id === "nl-3"
+          ? { roll18: normalize(out.join(" ")).some(
+                (word) => word === "18" || word === "achttien",
+              ) }
+          : {}),
       });
     }
   }

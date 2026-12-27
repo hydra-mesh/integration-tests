@@ -4,6 +4,8 @@ Reviewed public counts from one Linux x64 cloud environment (quota equivalent to
 
 | Experiment | Results | Interpretation |
 |---|---|---|
+| [Tiny, unequal microphones](../examples/paired.json) | [Report](paired.md) · [JSON](paired.json) | [Per-voice comparison and Turbo pilot](paired-study.md). |
+| [Tiny, separation filters](../examples/paired-filters.json) | [Report](paired-filters.md) · [JSON](paired-filters.json) | Mask, gain limit and shorter hold with correction. |
 | [Tiny, package input](../examples/smoke.json) | [Report](package-smoke.md) · [JSON](package-smoke.json) | Diagnostic, eight original FLEURS tracks from the installed package. |
 | [Tiny, paired and sustained](https://github.com/hydra-mesh/integration-tests/blob/caa0c39992b2b6e249f25b83f6d6bf1c36772db7/examples/profile.json) | [Report](tiny.md) · [JSON](tiny.json) | Diagnostic, four Dutch and four US English FLEURS recordings with a delayed derived channel. |
 | [Large V3 Turbo](https://github.com/hydra-mesh/integration-tests/blob/caa0c39992b2b6e249f25b83f6d6bf1c36772db7/examples/turbo.json) | [Report](turbo.md) · [JSON](turbo.json) | First NL and EN recordings only, delayed derived channel, Q8 WASM. |

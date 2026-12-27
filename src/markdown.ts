@@ -50,7 +50,7 @@ WER (%) on complete pairs. Counts are edits / reference words. Changes in percen
   }
   if (c.paired) {
     console.log(
-      "\nExclusive reference hits per target, across the full clip. Lower seat level is microphone 1. Mixed output is scored against each reference separately.\n",
+      "\nExclusive reference hits per target across the full clip, followed by word insertions in parentheses. Microphone 1 is quieter. Each target is scored separately, so insertions can include the other voice.\n",
     );
     console.log(
       "| Language | Target | A | B | C | D |\n|---|---|---:|---:|---:|---:|",
@@ -58,7 +58,9 @@ WER (%) on complete pairs. Counts are edits / reference words. Changes in percen
     for (const row of rows) {
       const values = cells.map((k) => {
         const count = row.results[k]?.exclusive;
-        return count ? count.hits + "/" + count.total : "—";
+        if (!count) return "—";
+        const insertions = row.results[k].words?.i ?? "—";
+        return `${count.hits}/${count.total} (${insertions})`;
       });
       console.log(
         "| " +

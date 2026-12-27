@@ -30,6 +30,7 @@ npm run chain -- examples/paired.json
 npm run chain -- examples/paired-filters.json
 ```
 
+- [Per-voice results](reports/paired-study.md) include a [Large V3 Turbo replay](examples/paired-turbo.json) with known microphone correction.
 - [Filter comparison](examples/paired-filters.json) tries mask, hybrid with shared boost disabled and hybrid with a shorter hold on the same corrected pair inputs.
 - [Paired](examples/paired.json) measures two simultaneous voices per language with an input sensitivity mismatch and the same mismatch corrected in the experimental fusion arms.
 - [Profile](examples/profile.json) adds three warm sustained trials before continuing the matrix.

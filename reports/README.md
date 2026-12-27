@@ -6,11 +6,14 @@ Reviewed public counts from one Linux x64 cloud environment (quota equivalent to
 |---|---|---|
 | [Tiny, unequal microphones](../examples/paired.json) | [Report](paired.md) · [JSON](paired.json) | [Per-voice comparison and Turbo pilot](paired-study.md). |
 | [Tiny, separation filters](../examples/paired-filters.json) | [Report](paired-filters.md) · [JSON](paired-filters.json) | Mask, gain limit and shorter hold with correction. |
+| [Tiny, low cut](../examples/lowcut.json) | [Report](lowcut.md) · [JSON](lowcut.json) | Same eight original tracks, highpassHz set to zero in B and D. |
 | [Tiny, package input](../examples/smoke.json) | [Report](package-smoke.md) · [JSON](package-smoke.json) | Diagnostic, eight original FLEURS tracks from the installed package. |
 | [Tiny, paired and sustained](https://github.com/hydra-mesh/integration-tests/blob/caa0c39992b2b6e249f25b83f6d6bf1c36772db7/examples/profile.json) | [Report](tiny.md) · [JSON](tiny.json) | Diagnostic, four Dutch and four US English FLEURS recordings with a delayed derived channel. |
 | [Large V3 Turbo](https://github.com/hydra-mesh/integration-tests/blob/caa0c39992b2b6e249f25b83f6d6bf1c36772db7/examples/turbo.json) | [Report](turbo.md) · [JSON](turbo.json) | First NL and EN recordings only, delayed derived channel, Q8 WASM. |
 | [Room](https://github.com/hydra-mesh/integration-tests/blob/caa0c39992b2b6e249f25b83f6d6bf1c36772db7/examples/room.json) | [Report](room.md) · [JSON](room.json) | Tiny, two simulated microphones, no valid word order. PCM cache enabled. |
 | [Silence](https://github.com/hydra-mesh/integration-tests/blob/caa0c39992b2b6e249f25b83f6d6bf1c36772db7/examples/silence.json) | [Report](silence.md) · [JSON](silence.json) | Tiny, 12 seconds of zero samples, paced input. |
+
+Disabling the 93.75 Hz low cut reduced plain Dutch word errors from 260 to 59. On the fourth recording alone, insertions fell from 201 to 7. The other three recordings combined worsened from 39 to 42 edits. With timestamps, Dutch errors rose from 57 to 65. English errors stayed at 36 without timestamps and rose from 34 to 36 with them. Both control arms reproduced every word edit count of the package run. Keep the low cut enabled by default. Overlapping workloads preclude speed comparisons here.
 
 The package run completed all 32 cells. The fourth Dutch baseline produced 201 insertions, driving Dutch WER above 100%. The earlier two-track run used an additional delayed channel. The change in scores cannot be attributed to the loader.
 

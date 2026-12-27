@@ -1,0 +1,2130 @@
+{
+  "schemaVersion": 1,
+  "id": "fbc4d123-ff16-467f-a2ea-56694543ddb3",
+  "date": "2026-12-27T01:13:17.461Z",
+  "task": "speech-transcription",
+  "code": "a221ae90e0935d5153a42400cc10f49fd4d58ffe",
+  "dirty": false,
+  "transcription": "a891f583470084638c1050cd9057136f9eeac2f9",
+  "versions": {
+    "@huggingface/transformers": "4.3.1",
+    "@hydra-mesh/audio-fusion": "https://codeload.github.com/hydra-mesh/audio-fusion/tar.gz/32365a89b37ae8d85b126243de12d1dc7233d749",
+    "@hydra-mesh/benchmark-data": "github:hydra-mesh/benchmark-data#805d613e7e497877f7a71b7d07328904c1ea8410",
+    "@hydra-mesh/device-profiler": "github:hydra-mesh/device-profiler#db0b7c611b1d6fe9c0fa213b931fc396cd3a56ed",
+    "@types/node": "24.19.5",
+    "playwright-core": "1.66.1",
+    "prettier": "3.10.3",
+    "typescript": "5.9.3",
+    "zod": "4.6.7"
+  },
+  "scorer": "unicode-1",
+  "hardware": "linux-x64-headless",
+  "load": "no injected load",
+  "status": "ok",
+  "observedBackend": "WASM",
+  "requestedBackend": "wasm",
+  "scope": "diagnostic",
+  "context": "none",
+  "modelAssets": "f1fe778fe0dde92e07e395d2212a77a2248322c66d504a5ca272788b9f30b1fd",
+  "runtimePackage": "transformers.js 4.3.1",
+  "config": {
+    "dataset": {
+      "id": "fleurs-smoke",
+      "version": "1.0.0",
+      "commit": "805d613e7e497877f7a71b7d07328904c1ea8410",
+      "sha256": "fdfdfe1bbe45c0cb96ce50efa3b6b3d5ddb5c20995e22d074d5f924b314826b0"
+    },
+    "split": "smoke",
+    "backend": "wasm",
+    "model": "tiny",
+    "audioFusion": {
+      "highpassHz": 0
+    },
+    "transcription": {
+      "timestamps": true
+    },
+    "profiler": {
+      "budgets": []
+    },
+    "matrix": [
+      {
+        "gain": 1,
+        "noise": 0,
+        "secondTrack": false
+      }
+    ],
+    "paired": false,
+    "cache": true,
+    "paced": false
+  },
+  "mode": "offline",
+  "inputSource": "package",
+  "groups": [
+    {
+      "effect": {
+        "gain": 1,
+        "noise": 0,
+        "secondTrack": false
+      },
+      "rows": [
+        {
+          "key": "24b8bc4d36f698180312f87ec5910e845ad618387c6e2c80349cfd409248c5c8",
+          "language": "nl",
+          "content": "307160e48e7100a890450f673a7fc1916f958609b5dfc4033188000c61fef9e5",
+          "results": {
+            "A": {
+              "outputWords": 18,
+              "words": {
+                "s": 8,
+                "d": 1,
+                "i": 4,
+                "e": 13,
+                "n": 15,
+                "rate": 86.66666666666667
+              },
+              "chars": {
+                "s": 22,
+                "d": 3,
+                "i": 8,
+                "e": 33,
+                "n": 87,
+                "rate": 37.93103448275862
+              },
+              "maxFeedSlipMs": null,
+              "peakBacklogMs": null,
+              "audioFusion": {
+                "output": "mixed",
+                "separation": "mask",
+                "latencyMs": 160,
+                "suppression": 0.8,
+                "dominance": 3,
+                "highpassHz": 93.75,
+                "overlapHoldMs": 340,
+                "hybridMaxGain": 4,
+                "hybridPowerLimit": 2,
+                "inputGainDb": {}
+              },
+              "hit": false,
+              "windows": [
+                {
+                  "startSample": 0,
+                  "endSample": 103680,
+                  "ms": 14119.570000000298
+                }
+              ],
+              "samples": 103680,
+              "fusionMs": 139.54500000178814,
+              "rtf": null,
+              "backlogMs": null,
+              "p95WindowLagMs": null,
+              "p95CommitMs": null,
+              "settings": {
+                "audioFusion": {},
+                "transcription": {},
+                "decoder": {
+                  "timestamps": false,
+                  "windowMs": 30000,
+                  "overlapMs": 0
+                }
+              },
+              "status": "ok"
+            },
+            "B": {
+              "outputWords": 18,
+              "words": {
+                "s": 11,
+                "d": 0,
+                "i": 3,
+                "e": 14,
+                "n": 15,
+                "rate": 93.33333333333333
+              },
+              "chars": {
+                "s": 20,
+                "d": 6,
+                "i": 12,
+                "e": 38,
+                "n": 87,
+                "rate": 43.67816091954023
+              },
+              "maxFeedSlipMs": null,
+              "peakBacklogMs": null,
+              "audioFusion": {
+                "output": "mixed",
+                "separation": "mask",
+                "latencyMs": 160,
+                "suppression": 0.8,
+                "dominance": 3,
+                "highpassHz": 0,
+                "overlapHoldMs": 340,
+                "hybridMaxGain": 4,
+                "hybridPowerLimit": 2,
+                "inputGainDb": {}
+              },
+              "hit": false,
+              "windows": [
+                {
+                  "startSample": 0,
+                  "endSample": 103680,
+                  "ms": 4334.07500000298
+                }
+              ],
+              "samples": 103680,
+              "fusionMs": 61.79500000178814,
+              "rtf": null,
+              "backlogMs": null,
+              "p95WindowLagMs": null,
+              "p95CommitMs": null,
+              "settings": {
+                "audioFusion": {
+                  "highpassHz": 0
+                },
+                "transcription": {},
+                "decoder": {
+                  "timestamps": false,
+                  "windowMs": 30000,
+                  "overlapMs": 0
+                }
+              },
+              "status": "ok"
+            },
+            "C": {
+              "outputWords": 18,
+              "words": {
+                "s": 8,
+                "d": 1,
+                "i": 4,
+                "e": 13,
+                "n": 15,
+                "rate": 86.66666666666667
+              },
+              "chars": {
+                "s": 22,
+                "d": 3,
+                "i": 8,
+                "e": 33,
+                "n": 87,
+                "rate": 37.93103448275862
+              },
+              "maxFeedSlipMs": null,
+              "peakBacklogMs": null,
+              "audioFusion": {
+                "output": "mixed",
+                "separation": "mask",
+                "latencyMs": 160,
+                "suppression": 0.8,
+                "dominance": 3,
+                "highpassHz": 93.75,
+                "overlapHoldMs": 340,
+                "hybridMaxGain": 4,
+                "hybridPowerLimit": 2,
+                "inputGainDb": {}
+              },
+              "hit": true,
+              "windows": [
+                {
+                  "startSample": 0,
+                  "endSample": 103680,
+                  "ms": 4206.785000003874
+                }
+              ],
+              "samples": 103680,
+              "fusionMs": 0.009999997913837433,
+              "rtf": null,
+              "backlogMs": null,
+              "p95WindowLagMs": null,
+              "p95CommitMs": null,
+              "settings": {
+                "audioFusion": {},
+                "transcription": {
+                  "timestamps": true
+                },
+                "decoder": {
+                  "timestamps": true,
+                  "windowMs": 30000,
+                  "overlapMs": 0
+                }
+              },
+              "status": "ok"
+            },
+            "D": {
+              "outputWords": 18,
+              "words": {
+                "s": 11,
+                "d": 0,
+                "i": 3,
+                "e": 14,
+                "n": 15,
+                "rate": 93.33333333333333
+              },
+              "chars": {
+                "s": 20,
+                "d": 6,
+                "i": 12,
+                "e": 38,
+                "n": 87,
+                "rate": 43.67816091954023
+              },
+              "maxFeedSlipMs": null,
+              "peakBacklogMs": null,
+              "audioFusion": {
+                "output": "mixed",
+                "separation": "mask",
+                "latencyMs": 160,
+                "suppression": 0.8,
+                "dominance": 3,
+                "highpassHz": 0,
+                "overlapHoldMs": 340,
+                "hybridMaxGain": 4,
+                "hybridPowerLimit": 2,
+                "inputGainDb": {}
+              },
+              "hit": true,
+              "windows": [
+                {
+                  "startSample": 0,
+                  "endSample": 103680,
+                  "ms": 3971.185000002384
+                }
+              ],
+              "samples": 103680,
+              "fusionMs": 0.005000002682209015,
+              "rtf": null,
+              "backlogMs": null,
+              "p95WindowLagMs": null,
+              "p95CommitMs": null,
+              "settings": {
+                "audioFusion": {
+                  "highpassHz": 0
+                },
+                "transcription": {
+                  "timestamps": true
+                },
+                "decoder": {
+                  "timestamps": true,
+                  "windowMs": 30000,
+                  "overlapMs": 0
+                }
+              },
+              "status": "ok"
+            }
+          }
+        },
+        {
+          "key": "f976a9f338c1559e625b4ffaa13298ef81147cd7bcfb8d474c14324a7b7983fd",
+          "language": "nl",
+          "content": "089bc790b38f9fe85e09ff25afd454a3d805248d1f02e3e7a9b21ff4edde2b1f",
+          "results": {
+            "A": {
+              "outputWords": 16,
+              "words": {
+                "s": 12,
+                "d": 0,
+                "i": 2,
+                "e": 14,
+                "n": 14,
+                "rate": 100
+              },
+              "chars": {
+                "s": 19,
+                "d": 6,
+                "i": 9,
+                "e": 34,
+                "n": 60,
+                "rate": 56.666666666666664
+              },
+              "maxFeedSlipMs": null,
+              "peakBacklogMs": null,
+              "audioFusion": {
+                "output": "mixed",
+                "separation": "mask",
+                "latencyMs": 160,
+                "suppression": 0.8,
+                "dominance": 3,
+                "highpassHz": 93.75,
+                "overlapHoldMs": 340,
+                "hybridMaxGain": 4,
+                "hybridPowerLimit": 2,
+                "inputGainDb": {}
+              },
+              "hit": false,
+              "windows": [
+                {
+                  "startSample": 0,
+                  "endSample": 70080,
+                  "ms": 15369.054999999702
+                }
+              ],
+              "samples": 70080,
+              "fusionMs": 59.480000004172325,
+              "rtf": null,
+              "backlogMs": null,
+              "p95WindowLagMs": null,
+              "p95CommitMs": null,
+              "settings": {
+                "audioFusion": {},
+                "transcription": {},
+                "decoder": {
+                  "timestamps": false,
+                  "windowMs": 30000,
+                  "overlapMs": 0
+                }
+              },
+              "status": "ok"
+            },
+            "B": {
+              "outputWords": 15,
+              "words": {
+                "s": 13,
+                "d": 0,
+                "i": 1,
+                "e": 14,
+                "n": 14,
+                "rate": 100
+              },
+              "chars": {
+                "s": 13,
+                "d": 6,
+                "i": 5,
+                "e": 24,
+                "n": 60,
+                "rate": 40
+              },
+              "maxFeedSlipMs": null,
+              "peakBacklogMs": null,
+              "audioFusion": {
+                "output": "mixed",
+                "separation": "mask",
+                "latencyMs": 160,
+                "suppression": 0.8,
+                "dominance": 3,
+                "highpassHz": 0,
+                "overlapHoldMs": 340,
+                "hybridMaxGain": 4,
+                "hybridPowerLimit": 2,
+                "inputGainDb": {}
+              },
+              "hit": false,
+              "windows": [
+                {
+                  "startSample": 0,
+                  "endSample": 70080,
+                  "ms": 3360.630000002682
+                }
+              ],
+              "samples": 70080,
+              "fusionMs": 22.899999998509884,
+              "rtf": null,
+              "backlogMs": null,
+              "p95WindowLagMs": null,
+              "p95CommitMs": null,
+              "settings": {
+                "audioFusion": {
+                  "highpassHz": 0
+                },
+                "transcription": {},
+                "decoder": {
+                  "timestamps": false,
+                  "windowMs": 30000,
+                  "overlapMs": 0
+                }
+              },
+              "status": "ok"
+            },
+            "C": {
+              "outputWords": 14,
+              "words": {
+                "s": 13,
+                "d": 0,
+                "i": 0,
+                "e": 13,
+                "n": 14,
+                "rate": 92.85714285714286
+              },
+              "chars": {
+                "s": 15,
+                "d": 8,
+                "i": 2,
+                "e": 25,
+                "n": 60,
+                "rate": 41.666666666666664
+              },
+              "maxFeedSlipMs": null,
+              "peakBacklogMs": null,
+              "audioFusion": {
+                "output": "mixed",
+                "separation": "mask",
+                "latencyMs": 160,
+                "suppression": 0.8,
+                "dominance": 3,
+                "highpassHz": 93.75,
+                "overlapHoldMs": 340,
+                "hybridMaxGain": 4,
+                "hybridPowerLimit": 2,
+                "inputGainDb": {}
+              },
+              "hit": true,
+              "windows": [
+                {
+                  "startSample": 0,
+                  "endSample": 70080,
+                  "ms": 4106.365000002086
+                }
+              ],
+              "samples": 70080,
+              "fusionMs": 0,
+              "rtf": null,
+              "backlogMs": null,
+              "p95WindowLagMs": null,
+              "p95CommitMs": null,
+              "settings": {
+                "audioFusion": {},
+                "transcription": {
+                  "timestamps": true
+                },
+                "decoder": {
+                  "timestamps": true,
+                  "windowMs": 30000,
+                  "overlapMs": 0
+                }
+              },
+              "status": "ok"
+            },
+            "D": {
+              "outputWords": 15,
+              "words": {
+                "s": 12,
+                "d": 0,
+                "i": 1,
+                "e": 13,
+                "n": 14,
+                "rate": 92.85714285714286
+              },
+              "chars": {
+                "s": 22,
+                "d": 6,
+                "i": 3,
+                "e": 31,
+                "n": 60,
+                "rate": 51.666666666666664
+              },
+              "maxFeedSlipMs": null,
+              "peakBacklogMs": null,
+              "audioFusion": {
+                "output": "mixed",
+                "separation": "mask",
+                "latencyMs": 160,
+                "suppression": 0.8,
+                "dominance": 3,
+                "highpassHz": 0,
+                "overlapHoldMs": 340,
+                "hybridMaxGain": 4,
+                "hybridPowerLimit": 2,
+                "inputGainDb": {}
+              },
+              "hit": true,
+              "windows": [
+                {
+                  "startSample": 0,
+                  "endSample": 70080,
+                  "ms": 3531.630000002682
+                }
+              ],
+              "samples": 70080,
+              "fusionMs": 0.004999995231628418,
+              "rtf": null,
+              "backlogMs": null,
+              "p95WindowLagMs": null,
+              "p95CommitMs": null,
+              "settings": {
+                "audioFusion": {
+                  "highpassHz": 0
+                },
+                "transcription": {
+                  "timestamps": true
+                },
+                "decoder": {
+                  "timestamps": true,
+                  "windowMs": 30000,
+                  "overlapMs": 0
+                }
+              },
+              "status": "ok"
+            }
+          }
+        },
+        {
+          "key": "6a4098e90cadf8df679658aca2429dda7dae9e9c38f005509f2e9974d5b46f63",
+          "language": "nl",
+          "content": "b1eb2a9d71e8dc5697ba4ca900c1825f04ac2bf13088f763a9890afce5a8d4c8",
+          "results": {
+            "A": {
+              "outputWords": 25,
+              "words": {
+                "s": 11,
+                "d": 0,
+                "i": 1,
+                "e": 12,
+                "n": 24,
+                "rate": 50
+              },
+              "chars": {
+                "s": 25,
+                "d": 7,
+                "i": 2,
+                "e": 34,
+                "n": 149,
+                "rate": 22.818791946308725
+              },
+              "maxFeedSlipMs": null,
+              "peakBacklogMs": null,
+              "audioFusion": {
+                "output": "mixed",
+                "separation": "mask",
+                "latencyMs": 160,
+                "suppression": 0.8,
+                "dominance": 3,
+                "highpassHz": 93.75,
+                "overlapHoldMs": 340,
+                "hybridMaxGain": 4,
+                "hybridPowerLimit": 2,
+                "inputGainDb": {}
+              },
+              "hit": false,
+              "windows": [
+                {
+                  "startSample": 0,
+                  "endSample": 154560,
+                  "ms": 6429.794999994338
+                }
+              ],
+              "samples": 154560,
+              "fusionMs": 83.57000000029802,
+              "rtf": null,
+              "backlogMs": null,
+              "p95WindowLagMs": null,
+              "p95CommitMs": null,
+              "settings": {
+                "audioFusion": {},
+                "transcription": {},
+                "decoder": {
+                  "timestamps": false,
+                  "windowMs": 30000,
+                  "overlapMs": 0
+                }
+              },
+              "status": "ok"
+            },
+            "B": {
+              "outputWords": 15,
+              "words": {
+                "s": 5,
+                "d": 9,
+                "i": 0,
+                "e": 14,
+                "n": 24,
+                "rate": 58.333333333333336
+              },
+              "chars": {
+                "s": 47,
+                "d": 2,
+                "i": 766,
+                "e": 815,
+                "n": 149,
+                "rate": 546.9798657718121
+              },
+              "maxFeedSlipMs": null,
+              "peakBacklogMs": null,
+              "audioFusion": {
+                "output": "mixed",
+                "separation": "mask",
+                "latencyMs": 160,
+                "suppression": 0.8,
+                "dominance": 3,
+                "highpassHz": 0,
+                "overlapHoldMs": 340,
+                "hybridMaxGain": 4,
+                "hybridPowerLimit": 2,
+                "inputGainDb": {}
+              },
+              "hit": false,
+              "windows": [
+                {
+                  "startSample": 0,
+                  "endSample": 154560,
+                  "ms": 17012.439999997616
+                }
+              ],
+              "samples": 154560,
+              "fusionMs": 131.9100000038743,
+              "rtf": null,
+              "backlogMs": null,
+              "p95WindowLagMs": null,
+              "p95CommitMs": null,
+              "settings": {
+                "audioFusion": {
+                  "highpassHz": 0
+                },
+                "transcription": {},
+                "decoder": {
+                  "timestamps": false,
+                  "windowMs": 30000,
+                  "overlapMs": 0
+                }
+              },
+              "status": "ok"
+            },
+            "C": {
+              "outputWords": 25,
+              "words": {
+                "s": 11,
+                "d": 0,
+                "i": 1,
+                "e": 12,
+                "n": 24,
+                "rate": 50
+              },
+              "chars": {
+                "s": 11,
+                "d": 22,
+                "i": 13,
+                "e": 46,
+                "n": 149,
+                "rate": 30.87248322147651
+              },
+              "maxFeedSlipMs": null,
+              "peakBacklogMs": null,
+              "audioFusion": {
+                "output": "mixed",
+                "separation": "mask",
+                "latencyMs": 160,
+                "suppression": 0.8,
+                "dominance": 3,
+                "highpassHz": 93.75,
+                "overlapHoldMs": 340,
+                "hybridMaxGain": 4,
+                "hybridPowerLimit": 2,
+                "inputGainDb": {}
+              },
+              "hit": true,
+              "windows": [
+                {
+                  "startSample": 0,
+                  "endSample": 154560,
+                  "ms": 4902.695000000298
+                }
+              ],
+              "samples": 154560,
+              "fusionMs": 0.005000002682209015,
+              "rtf": null,
+              "backlogMs": null,
+              "p95WindowLagMs": null,
+              "p95CommitMs": null,
+              "settings": {
+                "audioFusion": {},
+                "transcription": {
+                  "timestamps": true
+                },
+                "decoder": {
+                  "timestamps": true,
+                  "windowMs": 30000,
+                  "overlapMs": 0
+                }
+              },
+              "status": "ok"
+            },
+            "D": {
+              "outputWords": 24,
+              "words": {
+                "s": 10,
+                "d": 1,
+                "i": 1,
+                "e": 12,
+                "n": 24,
+                "rate": 50
+              },
+              "chars": {
+                "s": 21,
+                "d": 12,
+                "i": 4,
+                "e": 37,
+                "n": 149,
+                "rate": 24.83221476510067
+              },
+              "maxFeedSlipMs": null,
+              "peakBacklogMs": null,
+              "audioFusion": {
+                "output": "mixed",
+                "separation": "mask",
+                "latencyMs": 160,
+                "suppression": 0.8,
+                "dominance": 3,
+                "highpassHz": 0,
+                "overlapHoldMs": 340,
+                "hybridMaxGain": 4,
+                "hybridPowerLimit": 2,
+                "inputGainDb": {}
+              },
+              "hit": true,
+              "windows": [
+                {
+                  "startSample": 0,
+                  "endSample": 154560,
+                  "ms": 4320.640000000596
+                }
+              ],
+              "samples": 154560,
+              "fusionMs": 0.009999997913837433,
+              "rtf": null,
+              "backlogMs": null,
+              "p95WindowLagMs": null,
+              "p95CommitMs": null,
+              "settings": {
+                "audioFusion": {
+                  "highpassHz": 0
+                },
+                "transcription": {
+                  "timestamps": true
+                },
+                "decoder": {
+                  "timestamps": true,
+                  "windowMs": 30000,
+                  "overlapMs": 0
+                }
+              },
+              "status": "ok"
+            }
+          }
+        },
+        {
+          "key": "7723d2f10ace5595b225f2450fd331371d40f4f7a94614ee9f813789de6a0102",
+          "language": "nl",
+          "content": "2daa9becc4a761b0f9794cbf5473a01202ae2d1b477c9f38fa032186e4f938b4",
+          "results": {
+            "A": {
+              "outputWords": 222,
+              "words": {
+                "s": 20,
+                "d": 0,
+                "i": 201,
+                "e": 221,
+                "n": 21,
+                "rate": 1052.3809523809523
+              },
+              "chars": {
+                "s": 125,
+                "d": 0,
+                "i": 103,
+                "e": 228,
+                "n": 134,
+                "rate": 170.1492537313433
+              },
+              "maxFeedSlipMs": null,
+              "peakBacklogMs": null,
+              "audioFusion": {
+                "output": "mixed",
+                "separation": "mask",
+                "latencyMs": 160,
+                "suppression": 0.8,
+                "dominance": 3,
+                "highpassHz": 93.75,
+                "overlapHoldMs": 340,
+                "hybridMaxGain": 4,
+                "hybridPowerLimit": 2,
+                "inputGainDb": {}
+              },
+              "hit": false,
+              "windows": [
+                {
+                  "startSample": 0,
+                  "endSample": 164160,
+                  "ms": 24582.02999999374
+                }
+              ],
+              "samples": 164160,
+              "fusionMs": 86.00999999791384,
+              "rtf": null,
+              "backlogMs": null,
+              "p95WindowLagMs": null,
+              "p95CommitMs": null,
+              "settings": {
+                "audioFusion": {},
+                "transcription": {},
+                "decoder": {
+                  "timestamps": false,
+                  "windowMs": 30000,
+                  "overlapMs": 0
+                }
+              },
+              "status": "ok"
+            },
+            "B": {
+              "outputWords": 28,
+              "words": {
+                "s": 10,
+                "d": 0,
+                "i": 7,
+                "e": 17,
+                "n": 21,
+                "rate": 80.95238095238095
+              },
+              "chars": {
+                "s": 39,
+                "d": 11,
+                "i": 6,
+                "e": 56,
+                "n": 134,
+                "rate": 41.791044776119406
+              },
+              "maxFeedSlipMs": null,
+              "peakBacklogMs": null,
+              "audioFusion": {
+                "output": "mixed",
+                "separation": "mask",
+                "latencyMs": 160,
+                "suppression": 0.8,
+                "dominance": 3,
+                "highpassHz": 0,
+                "overlapHoldMs": 340,
+                "hybridMaxGain": 4,
+                "hybridPowerLimit": 2,
+                "inputGainDb": {}
+              },
+              "hit": false,
+              "windows": [
+                {
+                  "startSample": 0,
+                  "endSample": 164160,
+                  "ms": 4416.380000002682
+                }
+              ],
+              "samples": 164160,
+              "fusionMs": 66.19999999552965,
+              "rtf": null,
+              "backlogMs": null,
+              "p95WindowLagMs": null,
+              "p95CommitMs": null,
+              "settings": {
+                "audioFusion": {
+                  "highpassHz": 0
+                },
+                "transcription": {},
+                "decoder": {
+                  "timestamps": false,
+                  "windowMs": 30000,
+                  "overlapMs": 0
+                }
+              },
+              "status": "ok"
+            },
+            "C": {
+              "outputWords": 11,
+              "words": {
+                "s": 9,
+                "d": 10,
+                "i": 0,
+                "e": 19,
+                "n": 21,
+                "rate": 90.47619047619048
+              },
+              "chars": {
+                "s": 18,
+                "d": 100,
+                "i": 0,
+                "e": 118,
+                "n": 134,
+                "rate": 88.05970149253731
+              },
+              "maxFeedSlipMs": null,
+              "peakBacklogMs": null,
+              "audioFusion": {
+                "output": "mixed",
+                "separation": "mask",
+                "latencyMs": 160,
+                "suppression": 0.8,
+                "dominance": 3,
+                "highpassHz": 93.75,
+                "overlapHoldMs": 340,
+                "hybridMaxGain": 4,
+                "hybridPowerLimit": 2,
+                "inputGainDb": {}
+              },
+              "hit": true,
+              "windows": [
+                {
+                  "startSample": 0,
+                  "endSample": 164160,
+                  "ms": 3907.7549999952316
+                }
+              ],
+              "samples": 164160,
+              "fusionMs": 0.005000002682209015,
+              "rtf": null,
+              "backlogMs": null,
+              "p95WindowLagMs": null,
+              "p95CommitMs": null,
+              "settings": {
+                "audioFusion": {},
+                "transcription": {
+                  "timestamps": true
+                },
+                "decoder": {
+                  "timestamps": true,
+                  "windowMs": 30000,
+                  "overlapMs": 0
+                }
+              },
+              "status": "ok"
+            },
+            "D": {
+              "outputWords": 34,
+              "words": {
+                "s": 13,
+                "d": 0,
+                "i": 13,
+                "e": 26,
+                "n": 21,
+                "rate": 123.80952380952381
+              },
+              "chars": {
+                "s": 41,
+                "d": 17,
+                "i": 42,
+                "e": 100,
+                "n": 134,
+                "rate": 74.6268656716418
+              },
+              "maxFeedSlipMs": null,
+              "peakBacklogMs": null,
+              "audioFusion": {
+                "output": "mixed",
+                "separation": "mask",
+                "latencyMs": 160,
+                "suppression": 0.8,
+                "dominance": 3,
+                "highpassHz": 0,
+                "overlapHoldMs": 340,
+                "hybridMaxGain": 4,
+                "hybridPowerLimit": 2,
+                "inputGainDb": {}
+              },
+              "hit": true,
+              "windows": [
+                {
+                  "startSample": 0,
+                  "endSample": 164160,
+                  "ms": 22157.719999998808
+                }
+              ],
+              "samples": 164160,
+              "fusionMs": 0.009999997913837433,
+              "rtf": null,
+              "backlogMs": null,
+              "p95WindowLagMs": null,
+              "p95CommitMs": null,
+              "settings": {
+                "audioFusion": {
+                  "highpassHz": 0
+                },
+                "transcription": {
+                  "timestamps": true
+                },
+                "decoder": {
+                  "timestamps": true,
+                  "windowMs": 30000,
+                  "overlapMs": 0
+                }
+              },
+              "status": "ok"
+            }
+          }
+        },
+        {
+          "key": "f9a85cf327832b2f75ec7e9fef3e63e28aed400e2238c66cf5b3a36cb4a870ec",
+          "language": "en",
+          "content": "05a387b0f77fbc813ecdba0f9403354fff6f2210f4be168d2cbdc66312008b55",
+          "results": {
+            "A": {
+              "outputWords": 19,
+              "words": {
+                "s": 1,
+                "d": 0,
+                "i": 0,
+                "e": 1,
+                "n": 19,
+                "rate": 5.2631578947368425
+              },
+              "chars": {
+                "s": 0,
+                "d": 0,
+                "i": 1,
+                "e": 1,
+                "n": 81,
+                "rate": 1.2345679012345678
+              },
+              "maxFeedSlipMs": null,
+              "peakBacklogMs": null,
+              "audioFusion": {
+                "output": "mixed",
+                "separation": "mask",
+                "latencyMs": 160,
+                "suppression": 0.8,
+                "dominance": 3,
+                "highpassHz": 93.75,
+                "overlapHoldMs": 340,
+                "hybridMaxGain": 4,
+                "hybridPowerLimit": 2,
+                "inputGainDb": {}
+              },
+              "hit": false,
+              "windows": [
+                {
+                  "startSample": 0,
+                  "endSample": 168960,
+                  "ms": 5707.02499999851
+                }
+              ],
+              "samples": 168960,
+              "fusionMs": 104.60500000417233,
+              "rtf": null,
+              "backlogMs": null,
+              "p95WindowLagMs": null,
+              "p95CommitMs": null,
+              "settings": {
+                "audioFusion": {},
+                "transcription": {},
+                "decoder": {
+                  "timestamps": false,
+                  "windowMs": 30000,
+                  "overlapMs": 0
+                }
+              },
+              "status": "ok"
+            },
+            "B": {
+              "outputWords": 19,
+              "words": {
+                "s": 1,
+                "d": 0,
+                "i": 0,
+                "e": 1,
+                "n": 19,
+                "rate": 5.2631578947368425
+              },
+              "chars": {
+                "s": 0,
+                "d": 0,
+                "i": 1,
+                "e": 1,
+                "n": 81,
+                "rate": 1.2345679012345678
+              },
+              "maxFeedSlipMs": null,
+              "peakBacklogMs": null,
+              "audioFusion": {
+                "output": "mixed",
+                "separation": "mask",
+                "latencyMs": 160,
+                "suppression": 0.8,
+                "dominance": 3,
+                "highpassHz": 0,
+                "overlapHoldMs": 340,
+                "hybridMaxGain": 4,
+                "hybridPowerLimit": 2,
+                "inputGainDb": {}
+              },
+              "hit": false,
+              "windows": [
+                {
+                  "startSample": 0,
+                  "endSample": 168960,
+                  "ms": 3497.494999997318
+                }
+              ],
+              "samples": 168960,
+              "fusionMs": 92.35000000149012,
+              "rtf": null,
+              "backlogMs": null,
+              "p95WindowLagMs": null,
+              "p95CommitMs": null,
+              "settings": {
+                "audioFusion": {
+                  "highpassHz": 0
+                },
+                "transcription": {},
+                "decoder": {
+                  "timestamps": false,
+                  "windowMs": 30000,
+                  "overlapMs": 0
+                }
+              },
+              "status": "ok"
+            },
+            "C": {
+              "outputWords": 19,
+              "words": {
+                "s": 1,
+                "d": 0,
+                "i": 0,
+                "e": 1,
+                "n": 19,
+                "rate": 5.2631578947368425
+              },
+              "chars": {
+                "s": 0,
+                "d": 0,
+                "i": 1,
+                "e": 1,
+                "n": 81,
+                "rate": 1.2345679012345678
+              },
+              "maxFeedSlipMs": null,
+              "peakBacklogMs": null,
+              "audioFusion": {
+                "output": "mixed",
+                "separation": "mask",
+                "latencyMs": 160,
+                "suppression": 0.8,
+                "dominance": 3,
+                "highpassHz": 93.75,
+                "overlapHoldMs": 340,
+                "hybridMaxGain": 4,
+                "hybridPowerLimit": 2,
+                "inputGainDb": {}
+              },
+              "hit": true,
+              "windows": [
+                {
+                  "startSample": 0,
+                  "endSample": 168960,
+                  "ms": 3947.369999997318
+                }
+              ],
+              "samples": 168960,
+              "fusionMs": 0.005000002682209015,
+              "rtf": null,
+              "backlogMs": null,
+              "p95WindowLagMs": null,
+              "p95CommitMs": null,
+              "settings": {
+                "audioFusion": {},
+                "transcription": {
+                  "timestamps": true
+                },
+                "decoder": {
+                  "timestamps": true,
+                  "windowMs": 30000,
+                  "overlapMs": 0
+                }
+              },
+              "status": "ok"
+            },
+            "D": {
+              "outputWords": 19,
+              "words": {
+                "s": 1,
+                "d": 0,
+                "i": 0,
+                "e": 1,
+                "n": 19,
+                "rate": 5.2631578947368425
+              },
+              "chars": {
+                "s": 0,
+                "d": 0,
+                "i": 1,
+                "e": 1,
+                "n": 81,
+                "rate": 1.2345679012345678
+              },
+              "maxFeedSlipMs": null,
+              "peakBacklogMs": null,
+              "audioFusion": {
+                "output": "mixed",
+                "separation": "mask",
+                "latencyMs": 160,
+                "suppression": 0.8,
+                "dominance": 3,
+                "highpassHz": 0,
+                "overlapHoldMs": 340,
+                "hybridMaxGain": 4,
+                "hybridPowerLimit": 2,
+                "inputGainDb": {}
+              },
+              "hit": true,
+              "windows": [
+                {
+                  "startSample": 0,
+                  "endSample": 168960,
+                  "ms": 3684.905000001192
+                }
+              ],
+              "samples": 168960,
+              "fusionMs": 0.005000002682209015,
+              "rtf": null,
+              "backlogMs": null,
+              "p95WindowLagMs": null,
+              "p95CommitMs": null,
+              "settings": {
+                "audioFusion": {
+                  "highpassHz": 0
+                },
+                "transcription": {
+                  "timestamps": true
+                },
+                "decoder": {
+                  "timestamps": true,
+                  "windowMs": 30000,
+                  "overlapMs": 0
+                }
+              },
+              "status": "ok"
+            }
+          }
+        },
+        {
+          "key": "b3ff695384c73be0cc5f006852341b6177c660c759929d5e2b7f8045f7058900",
+          "language": "en",
+          "content": "57478e9509e2296a878b5622c4359bd0d4e583007f7ade6c8eb711053e81e7cb",
+          "results": {
+            "A": {
+              "outputWords": 22,
+              "words": {
+                "s": 5,
+                "d": 1,
+                "i": 2,
+                "e": 8,
+                "n": 21,
+                "rate": 38.095238095238095
+              },
+              "chars": {
+                "s": 8,
+                "d": 3,
+                "i": 5,
+                "e": 16,
+                "n": 88,
+                "rate": 18.181818181818183
+              },
+              "maxFeedSlipMs": null,
+              "peakBacklogMs": null,
+              "audioFusion": {
+                "output": "mixed",
+                "separation": "mask",
+                "latencyMs": 160,
+                "suppression": 0.8,
+                "dominance": 3,
+                "highpassHz": 93.75,
+                "overlapHoldMs": 340,
+                "hybridMaxGain": 4,
+                "hybridPowerLimit": 2,
+                "inputGainDb": {}
+              },
+              "hit": false,
+              "windows": [
+                {
+                  "startSample": 0,
+                  "endSample": 140160,
+                  "ms": 6237.170000001788
+                }
+              ],
+              "samples": 140160,
+              "fusionMs": 93.63499999791384,
+              "rtf": null,
+              "backlogMs": null,
+              "p95WindowLagMs": null,
+              "p95CommitMs": null,
+              "settings": {
+                "audioFusion": {},
+                "transcription": {},
+                "decoder": {
+                  "timestamps": false,
+                  "windowMs": 30000,
+                  "overlapMs": 0
+                }
+              },
+              "status": "ok"
+            },
+            "B": {
+              "outputWords": 23,
+              "words": {
+                "s": 5,
+                "d": 1,
+                "i": 3,
+                "e": 9,
+                "n": 21,
+                "rate": 42.857142857142854
+              },
+              "chars": {
+                "s": 9,
+                "d": 2,
+                "i": 5,
+                "e": 16,
+                "n": 88,
+                "rate": 18.181818181818183
+              },
+              "maxFeedSlipMs": null,
+              "peakBacklogMs": null,
+              "audioFusion": {
+                "output": "mixed",
+                "separation": "mask",
+                "latencyMs": 160,
+                "suppression": 0.8,
+                "dominance": 3,
+                "highpassHz": 0,
+                "overlapHoldMs": 340,
+                "hybridMaxGain": 4,
+                "hybridPowerLimit": 2,
+                "inputGainDb": {}
+              },
+              "hit": false,
+              "windows": [
+                {
+                  "startSample": 0,
+                  "endSample": 140160,
+                  "ms": 3635.0999999940395
+                }
+              ],
+              "samples": 140160,
+              "fusionMs": 50.520000003278255,
+              "rtf": null,
+              "backlogMs": null,
+              "p95WindowLagMs": null,
+              "p95CommitMs": null,
+              "settings": {
+                "audioFusion": {
+                  "highpassHz": 0
+                },
+                "transcription": {},
+                "decoder": {
+                  "timestamps": false,
+                  "windowMs": 30000,
+                  "overlapMs": 0
+                }
+              },
+              "status": "ok"
+            },
+            "C": {
+              "outputWords": 23,
+              "words": {
+                "s": 5,
+                "d": 1,
+                "i": 3,
+                "e": 9,
+                "n": 21,
+                "rate": 42.857142857142854
+              },
+              "chars": {
+                "s": 9,
+                "d": 2,
+                "i": 5,
+                "e": 16,
+                "n": 88,
+                "rate": 18.181818181818183
+              },
+              "maxFeedSlipMs": null,
+              "peakBacklogMs": null,
+              "audioFusion": {
+                "output": "mixed",
+                "separation": "mask",
+                "latencyMs": 160,
+                "suppression": 0.8,
+                "dominance": 3,
+                "highpassHz": 93.75,
+                "overlapHoldMs": 340,
+                "hybridMaxGain": 4,
+                "hybridPowerLimit": 2,
+                "inputGainDb": {}
+              },
+              "hit": true,
+              "windows": [
+                {
+                  "startSample": 0,
+                  "endSample": 140160,
+                  "ms": 4159.189999997616
+                }
+              ],
+              "samples": 140160,
+              "fusionMs": 0.005000002682209015,
+              "rtf": null,
+              "backlogMs": null,
+              "p95WindowLagMs": null,
+              "p95CommitMs": null,
+              "settings": {
+                "audioFusion": {},
+                "transcription": {
+                  "timestamps": true
+                },
+                "decoder": {
+                  "timestamps": true,
+                  "windowMs": 30000,
+                  "overlapMs": 0
+                }
+              },
+              "status": "ok"
+            },
+            "D": {
+              "outputWords": 23,
+              "words": {
+                "s": 5,
+                "d": 1,
+                "i": 3,
+                "e": 9,
+                "n": 21,
+                "rate": 42.857142857142854
+              },
+              "chars": {
+                "s": 9,
+                "d": 2,
+                "i": 5,
+                "e": 16,
+                "n": 88,
+                "rate": 18.181818181818183
+              },
+              "maxFeedSlipMs": null,
+              "peakBacklogMs": null,
+              "audioFusion": {
+                "output": "mixed",
+                "separation": "mask",
+                "latencyMs": 160,
+                "suppression": 0.8,
+                "dominance": 3,
+                "highpassHz": 0,
+                "overlapHoldMs": 340,
+                "hybridMaxGain": 4,
+                "hybridPowerLimit": 2,
+                "inputGainDb": {}
+              },
+              "hit": true,
+              "windows": [
+                {
+                  "startSample": 0,
+                  "endSample": 140160,
+                  "ms": 3296.664999999106
+                }
+              ],
+              "samples": 140160,
+              "fusionMs": 0,
+              "rtf": null,
+              "backlogMs": null,
+              "p95WindowLagMs": null,
+              "p95CommitMs": null,
+              "settings": {
+                "audioFusion": {
+                  "highpassHz": 0
+                },
+                "transcription": {
+                  "timestamps": true
+                },
+                "decoder": {
+                  "timestamps": true,
+                  "windowMs": 30000,
+                  "overlapMs": 0
+                }
+              },
+              "status": "ok"
+            }
+          }
+        },
+        {
+          "key": "4d35c139599389b50875f083f215d541369c8a9e3947e03428c1d20cdeeb1519",
+          "language": "en",
+          "content": "11689b56f710b62b39b7df9894fbcb37c4c62966925018939566ef282ff1b7a8",
+          "results": {
+            "A": {
+              "outputWords": 35,
+              "words": {
+                "s": 11,
+                "d": 0,
+                "i": 2,
+                "e": 13,
+                "n": 33,
+                "rate": 39.39393939393939
+              },
+              "chars": {
+                "s": 19,
+                "d": 6,
+                "i": 3,
+                "e": 28,
+                "n": 154,
+                "rate": 18.181818181818183
+              },
+              "maxFeedSlipMs": null,
+              "peakBacklogMs": null,
+              "audioFusion": {
+                "output": "mixed",
+                "separation": "mask",
+                "latencyMs": 160,
+                "suppression": 0.8,
+                "dominance": 3,
+                "highpassHz": 93.75,
+                "overlapHoldMs": 340,
+                "hybridMaxGain": 4,
+                "hybridPowerLimit": 2,
+                "inputGainDb": {}
+              },
+              "hit": false,
+              "windows": [
+                {
+                  "startSample": 0,
+                  "endSample": 183360,
+                  "ms": 6188.244999997318
+                }
+              ],
+              "samples": 183360,
+              "fusionMs": 125.35499999672174,
+              "rtf": null,
+              "backlogMs": null,
+              "p95WindowLagMs": null,
+              "p95CommitMs": null,
+              "settings": {
+                "audioFusion": {},
+                "transcription": {},
+                "decoder": {
+                  "timestamps": false,
+                  "windowMs": 30000,
+                  "overlapMs": 0
+                }
+              },
+              "status": "ok"
+            },
+            "B": {
+              "outputWords": 36,
+              "words": {
+                "s": 8,
+                "d": 1,
+                "i": 4,
+                "e": 13,
+                "n": 33,
+                "rate": 39.39393939393939
+              },
+              "chars": {
+                "s": 19,
+                "d": 6,
+                "i": 3,
+                "e": 28,
+                "n": 154,
+                "rate": 18.181818181818183
+              },
+              "maxFeedSlipMs": null,
+              "peakBacklogMs": null,
+              "audioFusion": {
+                "output": "mixed",
+                "separation": "mask",
+                "latencyMs": 160,
+                "suppression": 0.8,
+                "dominance": 3,
+                "highpassHz": 0,
+                "overlapHoldMs": 340,
+                "hybridMaxGain": 4,
+                "hybridPowerLimit": 2,
+                "inputGainDb": {}
+              },
+              "hit": false,
+              "windows": [
+                {
+                  "startSample": 0,
+                  "endSample": 183360,
+                  "ms": 3699.359999999404
+                }
+              ],
+              "samples": 183360,
+              "fusionMs": 71.48499999940395,
+              "rtf": null,
+              "backlogMs": null,
+              "p95WindowLagMs": null,
+              "p95CommitMs": null,
+              "settings": {
+                "audioFusion": {
+                  "highpassHz": 0
+                },
+                "transcription": {},
+                "decoder": {
+                  "timestamps": false,
+                  "windowMs": 30000,
+                  "overlapMs": 0
+                }
+              },
+              "status": "ok"
+            },
+            "C": {
+              "outputWords": 33,
+              "words": {
+                "s": 7,
+                "d": 2,
+                "i": 2,
+                "e": 11,
+                "n": 33,
+                "rate": 33.333333333333336
+              },
+              "chars": {
+                "s": 15,
+                "d": 8,
+                "i": 2,
+                "e": 25,
+                "n": 154,
+                "rate": 16.233766233766232
+              },
+              "maxFeedSlipMs": null,
+              "peakBacklogMs": null,
+              "audioFusion": {
+                "output": "mixed",
+                "separation": "mask",
+                "latencyMs": 160,
+                "suppression": 0.8,
+                "dominance": 3,
+                "highpassHz": 93.75,
+                "overlapHoldMs": 340,
+                "hybridMaxGain": 4,
+                "hybridPowerLimit": 2,
+                "inputGainDb": {}
+              },
+              "hit": true,
+              "windows": [
+                {
+                  "startSample": 0,
+                  "endSample": 183360,
+                  "ms": 4529.465000003576
+                }
+              ],
+              "samples": 183360,
+              "fusionMs": 0.005000002682209015,
+              "rtf": null,
+              "backlogMs": null,
+              "p95WindowLagMs": null,
+              "p95CommitMs": null,
+              "settings": {
+                "audioFusion": {},
+                "transcription": {
+                  "timestamps": true
+                },
+                "decoder": {
+                  "timestamps": true,
+                  "windowMs": 30000,
+                  "overlapMs": 0
+                }
+              },
+              "status": "ok"
+            },
+            "D": {
+              "outputWords": 36,
+              "words": {
+                "s": 8,
+                "d": 1,
+                "i": 4,
+                "e": 13,
+                "n": 33,
+                "rate": 39.39393939393939
+              },
+              "chars": {
+                "s": 19,
+                "d": 6,
+                "i": 3,
+                "e": 28,
+                "n": 154,
+                "rate": 18.181818181818183
+              },
+              "maxFeedSlipMs": null,
+              "peakBacklogMs": null,
+              "audioFusion": {
+                "output": "mixed",
+                "separation": "mask",
+                "latencyMs": 160,
+                "suppression": 0.8,
+                "dominance": 3,
+                "highpassHz": 0,
+                "overlapHoldMs": 340,
+                "hybridMaxGain": 4,
+                "hybridPowerLimit": 2,
+                "inputGainDb": {}
+              },
+              "hit": true,
+              "windows": [
+                {
+                  "startSample": 0,
+                  "endSample": 183360,
+                  "ms": 5335.80000000447
+                }
+              ],
+              "samples": 183360,
+              "fusionMs": 0.004999995231628418,
+              "rtf": null,
+              "backlogMs": null,
+              "p95WindowLagMs": null,
+              "p95CommitMs": null,
+              "settings": {
+                "audioFusion": {
+                  "highpassHz": 0
+                },
+                "transcription": {
+                  "timestamps": true
+                },
+                "decoder": {
+                  "timestamps": true,
+                  "windowMs": 30000,
+                  "overlapMs": 0
+                }
+              },
+              "status": "ok"
+            }
+          }
+        },
+        {
+          "key": "4912bb114ef81911512f16b00ee2a38f515077f8b5c23eece4f25d0362b041b9",
+          "language": "en",
+          "content": "f401c374aac34cea402280cb7e360121a386ce0b561e750e12665c2836b65c40",
+          "results": {
+            "A": {
+              "outputWords": 23,
+              "words": {
+                "s": 4,
+                "d": 1,
+                "i": 9,
+                "e": 14,
+                "n": 15,
+                "rate": 93.33333333333333
+              },
+              "chars": {
+                "s": 22,
+                "d": 1,
+                "i": 22,
+                "e": 45,
+                "n": 75,
+                "rate": 60
+              },
+              "maxFeedSlipMs": null,
+              "peakBacklogMs": null,
+              "audioFusion": {
+                "output": "mixed",
+                "separation": "mask",
+                "latencyMs": 160,
+                "suppression": 0.8,
+                "dominance": 3,
+                "highpassHz": 93.75,
+                "overlapHoldMs": 340,
+                "hybridMaxGain": 4,
+                "hybridPowerLimit": 2,
+                "inputGainDb": {}
+              },
+              "hit": false,
+              "windows": [
+                {
+                  "startSample": 0,
+                  "endSample": 92160,
+                  "ms": 3592.094999998808
+                }
+              ],
+              "samples": 92160,
+              "fusionMs": 36.060000002384186,
+              "rtf": null,
+              "backlogMs": null,
+              "p95WindowLagMs": null,
+              "p95CommitMs": null,
+              "settings": {
+                "audioFusion": {},
+                "transcription": {},
+                "decoder": {
+                  "timestamps": false,
+                  "windowMs": 30000,
+                  "overlapMs": 0
+                }
+              },
+              "status": "ok"
+            },
+            "B": {
+              "outputWords": 18,
+              "words": {
+                "s": 8,
+                "d": 1,
+                "i": 4,
+                "e": 13,
+                "n": 15,
+                "rate": 86.66666666666667
+              },
+              "chars": {
+                "s": 37,
+                "d": 2,
+                "i": 4,
+                "e": 43,
+                "n": 75,
+                "rate": 57.333333333333336
+              },
+              "maxFeedSlipMs": null,
+              "peakBacklogMs": null,
+              "audioFusion": {
+                "output": "mixed",
+                "separation": "mask",
+                "latencyMs": 160,
+                "suppression": 0.8,
+                "dominance": 3,
+                "highpassHz": 0,
+                "overlapHoldMs": 340,
+                "hybridMaxGain": 4,
+                "hybridPowerLimit": 2,
+                "inputGainDb": {}
+              },
+              "hit": false,
+              "windows": [
+                {
+                  "startSample": 0,
+                  "endSample": 92160,
+                  "ms": 3085.704999998212
+                }
+              ],
+              "samples": 92160,
+              "fusionMs": 31.714999996125698,
+              "rtf": null,
+              "backlogMs": null,
+              "p95WindowLagMs": null,
+              "p95CommitMs": null,
+              "settings": {
+                "audioFusion": {
+                  "highpassHz": 0
+                },
+                "transcription": {},
+                "decoder": {
+                  "timestamps": false,
+                  "windowMs": 30000,
+                  "overlapMs": 0
+                }
+              },
+              "status": "ok"
+            },
+            "C": {
+              "outputWords": 17,
+              "words": {
+                "s": 9,
+                "d": 1,
+                "i": 3,
+                "e": 13,
+                "n": 15,
+                "rate": 86.66666666666667
+              },
+              "chars": {
+                "s": 37,
+                "d": 8,
+                "i": 1,
+                "e": 46,
+                "n": 75,
+                "rate": 61.333333333333336
+              },
+              "maxFeedSlipMs": null,
+              "peakBacklogMs": null,
+              "audioFusion": {
+                "output": "mixed",
+                "separation": "mask",
+                "latencyMs": 160,
+                "suppression": 0.8,
+                "dominance": 3,
+                "highpassHz": 93.75,
+                "overlapHoldMs": 340,
+                "hybridMaxGain": 4,
+                "hybridPowerLimit": 2,
+                "inputGainDb": {}
+              },
+              "hit": true,
+              "windows": [
+                {
+                  "startSample": 0,
+                  "endSample": 92160,
+                  "ms": 4010.5599999949336
+                }
+              ],
+              "samples": 92160,
+              "fusionMs": 0.009999997913837433,
+              "rtf": null,
+              "backlogMs": null,
+              "p95WindowLagMs": null,
+              "p95CommitMs": null,
+              "settings": {
+                "audioFusion": {},
+                "transcription": {
+                  "timestamps": true
+                },
+                "decoder": {
+                  "timestamps": true,
+                  "windowMs": 30000,
+                  "overlapMs": 0
+                }
+              },
+              "status": "ok"
+            },
+            "D": {
+              "outputWords": 18,
+              "words": {
+                "s": 8,
+                "d": 1,
+                "i": 4,
+                "e": 13,
+                "n": 15,
+                "rate": 86.66666666666667
+              },
+              "chars": {
+                "s": 37,
+                "d": 2,
+                "i": 4,
+                "e": 43,
+                "n": 75,
+                "rate": 57.333333333333336
+              },
+              "maxFeedSlipMs": null,
+              "peakBacklogMs": null,
+              "audioFusion": {
+                "output": "mixed",
+                "separation": "mask",
+                "latencyMs": 160,
+                "suppression": 0.8,
+                "dominance": 3,
+                "highpassHz": 0,
+                "overlapHoldMs": 340,
+                "hybridMaxGain": 4,
+                "hybridPowerLimit": 2,
+                "inputGainDb": {}
+              },
+              "hit": true,
+              "windows": [
+                {
+                  "startSample": 0,
+                  "endSample": 92160,
+                  "ms": 3370.015000000596
+                }
+              ],
+              "samples": 92160,
+              "fusionMs": 0,
+              "rtf": null,
+              "backlogMs": null,
+              "p95WindowLagMs": null,
+              "p95CommitMs": null,
+              "settings": {
+                "audioFusion": {
+                  "highpassHz": 0
+                },
+                "transcription": {
+                  "timestamps": true
+                },
+                "decoder": {
+                  "timestamps": true,
+                  "windowMs": 30000,
+                  "overlapMs": 0
+                }
+              },
+              "status": "ok"
+            }
+          }
+        }
+      ],
+      "summary": [
+        {
+          "language": "nl",
+          "total": 4,
+          "paired": 4,
+          "excluded": 0,
+          "totals": [
+            {
+              "e": 260,
+              "n": 74
+            },
+            {
+              "e": 59,
+              "n": 74
+            },
+            {
+              "e": 57,
+              "n": 74
+            },
+            {
+              "e": 65,
+              "n": 74
+            }
+          ],
+          "wer": [
+            351.35135135135135,
+            79.72972972972973,
+            77.02702702702703,
+            87.83783783783784
+          ],
+          "delta": -263.51351351351354,
+          "interaction": 282.43243243243245
+        },
+        {
+          "language": "en",
+          "total": 4,
+          "paired": 4,
+          "excluded": 0,
+          "totals": [
+            {
+              "e": 36,
+              "n": 88
+            },
+            {
+              "e": 36,
+              "n": 88
+            },
+            {
+              "e": 34,
+              "n": 88
+            },
+            {
+              "e": 36,
+              "n": 88
+            }
+          ],
+          "wer": [
+            40.90909090909091,
+            40.90909090909091,
+            38.63636363636363,
+            40.90909090909091
+          ],
+          "delta": 0,
+          "interaction": 2.2727272727272734
+        },
+        {
+          "language": "macro",
+          "wer": [
+            196.13022113022112,
+            60.319410319410316,
+            57.83169533169533,
+            64.37346437346437
+          ],
+          "delta": -131.75675675675674,
+          "interaction": 142.35257985257985
+        }
+      ]
+    }
+  ],
+  "starts": [
+    {
+      "revision": "5332fcc35e32a33b86612b9a57a89be7906102b1",
+      "graphsBefore": 0,
+      "graphsAfter": 2,
+      "provider": "WASM",
+      "ms": 10143.060000002384,
+      "settings": {
+        "engine": "transformers",
+        "model": "tiny",
+        "device": "wasm",
+        "threads": 1,
+        "dtype": "q8",
+        "decoding": "plain"
+      }
+    },
+    {
+      "revision": "5332fcc35e32a33b86612b9a57a89be7906102b1",
+      "graphsBefore": 2,
+      "graphsAfter": 2,
+      "provider": "WASM",
+      "ms": 4449.95000000298,
+      "settings": {
+        "engine": "transformers",
+        "model": "tiny",
+        "device": "wasm",
+        "threads": 1,
+        "dtype": "q8",
+        "decoding": "segments"
+      }
+    }
+  ],
+  "profiles": [],
+  "failures": [],
+  "revision": "5332fcc35e32a33b86612b9a57a89be7906102b1",
+  "runtime": "Chromium 156.0.8078.79"
+}

@@ -1,5 +1,13 @@
 # integration-tests
 
+## Experimental sandbox · breaking changes welcome
+
+> [!IMPORTANT]
+> **Everything here can change. Hydra’s own library APIs are still in development.**
+> Change AudioFusion, Transcription and other Hydra APIs when it improves their design. Replace or delete obsolete integration tests, examples and adapters as needed. Backward compatibility with this sandbox is not a requirement. Never build a compatibility layer solely to keep an old experiment running.
+
+Use this repository to try ideas quickly and measure their effects. Keep the product code in the libraries. For earlier results, use the revisions recorded in each report.
+
 Compare local Hydra pipelines on the same recordings. [Reference runs](reports/README.md) include raw counts and separate quality and speed tables. These are phase 1 experiments. The libraries own their defaults. The application and workload scheduler choose devices, headroom and allowed real-time factor (RTF).
 
 ## Run locally

@@ -1,0 +1,39 @@
+name: Serialized speech quality
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/serialized-quality.yml']
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Run public smoke fixtures with pinned Turbo weights
+        run: CHROMIUM="$(command -v google-chrome)" JOBS=2 node src/serial-run.ts
+      - name: Export counts only
+        run: |
+          node src/serial-score.ts > serialization.json
+          node --input-type=module <<'JS'
+          import { readFileSync } from 'node:fs'
+          const {manifest, requests, rows} = JSON.parse(readFileSync('serialization.json'))
+          console.log('RUN', manifest.browser, requests, rows.length)
+          if (rows.length !== 216 || new Set(rows.map(r => r.id)).size !== 6) throw Error('Incomplete experiment')
+          for (const r of rows) console.log('SCORE',r.id,r.arm,r.n,r.e,r.s,r.d,r.i,r.dominant.hits,r.dominant.total,r.quiet.hits,r.quiet.total,+r.phrase,+r.tail,r.trigrams,r.samples.join(','))
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: serialization-counts
+          path: serialization.json
+          if-no-files-found: error
+          retention-days: 30

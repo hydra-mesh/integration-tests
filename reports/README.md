@@ -4,6 +4,7 @@ Reviewed public counts from one Linux x64 cloud environment (quota equivalent to
 
 | Experiment | Results | Interpretation |
 |---|---|---|
+| [Turbo, eight signal paths](../examples/paired-baseline.json) | [Analysis](turbo-controls.md) · [Counts](paired-baseline.md) · [JSON](paired-baseline.json) | One model load. Separate microphone, mean, mix, mask and hybrid with gain and timestamp controls. |
 | [Tiny, unequal microphones](../examples/paired.json) | [Report](paired.md) · [JSON](paired.json) | [Per-voice comparison and Turbo pilot](paired-study.md). |
 | [Tiny, separation filters](../examples/paired-filters.json) | [Report](paired-filters.md) · [JSON](paired-filters.json) | Mask, gain limit and shorter hold with correction. |
 | [Tiny, low cut](../examples/lowcut.json) | [Report](lowcut.md) · [JSON](lowcut.json) | Same eight original tracks, highpassHz set to zero in B and D. |

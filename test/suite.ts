@@ -225,7 +225,7 @@ test("scheduled blocks match offline PCM including lead-in, seed and drain", () 
   ]);
   assert.throws(() => windows(1, 1000, 1000));
 });
-for (const name of ["tiny", "paired", "paired-filters"]) {
+for (const name of ["tiny", "paired", "paired-filters", "paired-baseline"]) {
   test(`published ${name} diagnostic regenerates without a model`, () => {
     const report = execFileSync(
       process.execPath,
